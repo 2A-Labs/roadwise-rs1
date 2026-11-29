@@ -16,15 +16,15 @@
               <mat-icon>admin_panel_settings</mat-icon>
               {{ 'ADMIN_PANEL.ROLES.ADMIN' | translate }}
             </mat-chip>
-            } @else if (auth.isManager()) {
-            <mat-chip class="role-chip manager">
-              <mat-icon>manage_accounts</mat-icon>
-              {{ 'ADMIN_PANEL.ROLES.MANAGER' | translate }}
+            } @else if (auth.isInstructor()) {
+            <mat-chip class="role-chip instructor">
+              <mat-icon>directions_car</mat-icon>
+              {{ 'ADMIN_PANEL.ROLES.INSTRUCTOR' | translate }}
             </mat-chip>
-            } @else if (auth.isEmployee()) {
-            <mat-chip class="role-chip employee">
-              <mat-icon>badge</mat-icon>
-              {{ 'ADMIN_PANEL.ROLES.EMPLOYEE' | translate }}
+            } @else if (auth.isCandidate()) {
+            <mat-chip class="role-chip candidate">
+              <mat-icon>school</mat-icon>
+              {{ 'ADMIN_PANEL.ROLES.CANDIDATE' | translate }}
             </mat-chip>
             }
           </div>
