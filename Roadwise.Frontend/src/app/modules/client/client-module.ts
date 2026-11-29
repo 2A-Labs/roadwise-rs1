@@ -4,13 +4,17 @@ import {ClientRoutingModule} from './client-routing-module';
 import {SharedModule} from '../shared/shared-module';
 import {ClientLayoutComponent} from './client-layout/client-layout.component';
 import {ClientHomeComponent} from './client-home/client-home.component';
+import {InstructorHomeComponent} from './instructor-home/instructor-home.component';
+import {CandidateHomeComponent} from './candidate-home/candidate-home.component';
 import {AccountModule} from '../account/account-module';
 
 
 @NgModule({
   declarations: [
     ClientLayoutComponent,
-    ClientHomeComponent
+    ClientHomeComponent,
+    InstructorHomeComponent,
+    CandidateHomeComponent
   ],
   imports: [
     SharedModule,
