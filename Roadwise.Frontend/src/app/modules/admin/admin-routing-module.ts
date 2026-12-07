@@ -7,6 +7,7 @@ import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
 import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.component';
 import { QuestionCategoriesComponent } from './theory-tests/question-categories/question-categories.component';
+import { TheoryTestsComponent } from './theory-tests/theory-tests/theory-tests.component';
 
 // Rute ispod /admin (guard u app-routing-module.ts: samo administrator).
 // Nove stranice za Roadwise (kandidati, termini, testovi...) dodaju se kao children.
@@ -29,6 +30,10 @@ const routes: Routes = [
       },
 
       // TEORIJSKI TESTOVI
+      {
+        path: 'theory-tests',
+        component: TheoryTestsComponent,
+      },
       {
         path: 'question-categories',
         component: QuestionCategoriesComponent,

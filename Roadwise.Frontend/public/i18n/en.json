@@ -151,6 +151,7 @@
       "LOGOUT": "Logout",
       "EXCHANGE_RATES": "Exchange rates",
       "THEORY_TESTS": "THEORY TESTS",
+      "TESTS": "Tests",
       "QUESTION_CATEGORIES": "Question categories"
     }
   },
@@ -199,6 +200,23 @@
     "DELETED": "The category was deleted.",
     "DELETE_TITLE": "Delete category",
     "DELETE_MESSAGE": "Are you sure you want to delete the category “{{name}}”?"
+  },
+  "THEORY_TESTS": {
+    "TITLE": "Theory tests",
+    "SUBTITLE": "Tests that candidates take. A new test starts as a draft; questions are added and the test is published later.",
+    "ADD_TITLE": "New test",
+    "TEST_TITLE": "Title",
+    "DESCRIPTION": "Description",
+    "PASS_PERCENTAGE": "Pass threshold",
+    "PASS_PERCENTAGE_HINT": "Percentage of points needed to pass (1–100).",
+    "STATUS": "Status",
+    "STATUS_DRAFT": "Draft",
+    "STATUS_PUBLISHED": "Published",
+    "STATUS_UNPUBLISHED": "Unpublished",
+    "CREATED_AT": "Created",
+    "CREATE_DRAFT": "Create draft",
+    "NO_DATA": "No tests to display",
+    "CREATED": "The test was created as a draft."
   },
   "COMMON": {
     "YES": "Yes",
