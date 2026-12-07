@@ -67,6 +67,11 @@
         {{ 'ADMIN_PANEL.MENU.THEORY_TESTS' | translate }}
       </div>
 
+      <a mat-list-item routerLink="/admin/theory-tests" routerLinkActive="active">
+        <mat-icon matListItemIcon>quiz</mat-icon>
+        <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.TESTS' | translate }}</span>
+      </a>
+
       <a mat-list-item routerLink="/admin/question-categories" routerLinkActive="active">
         <mat-icon matListItemIcon>category</mat-icon>
         <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.QUESTION_CATEGORIES' | translate }}</span>

@@ -13,6 +13,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<CurrencyEntity> Currencies => Set<CurrencyEntity>();
     public DbSet<ExchangeRateEntity> ExchangeRates => Set<ExchangeRateEntity>();
     public DbSet<QuestionCategoryEntity> QuestionCategories => Set<QuestionCategoryEntity>();
+    public DbSet<TheoryTestEntity> TheoryTests => Set<TheoryTestEntity>();
 
     private readonly TimeProvider _clock;
     public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock) : base(options)

@@ -151,6 +151,7 @@
       "LOGOUT": "Odjava",
       "EXCHANGE_RATES": "Kursna lista",
       "THEORY_TESTS": "TEORIJSKI TESTOVI",
+      "TESTS": "Testovi",
       "QUESTION_CATEGORIES": "Kategorije pitanja"
     }
   },
@@ -199,6 +200,23 @@
     "DELETED": "Kategorija je obrisana.",
     "DELETE_TITLE": "Brisanje kategorije",
     "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati kategoriju „{{name}}”?"
+  },
+  "THEORY_TESTS": {
+    "TITLE": "Teorijski testovi",
+    "SUBTITLE": "Testovi koje kandidati polažu. Novi test nastaje kao nacrt; pitanja se dodaju i test se objavljuje kasnije.",
+    "ADD_TITLE": "Novi test",
+    "TEST_TITLE": "Naziv",
+    "DESCRIPTION": "Opis",
+    "PASS_PERCENTAGE": "Prag prolaznosti",
+    "PASS_PERCENTAGE_HINT": "Procenat bodova potreban za prolaz (1–100).",
+    "STATUS": "Status",
+    "STATUS_DRAFT": "Nacrt",
+    "STATUS_PUBLISHED": "Objavljen",
+    "STATUS_UNPUBLISHED": "Povučen",
+    "CREATED_AT": "Kreiran",
+    "CREATE_DRAFT": "Kreiraj nacrt",
+    "NO_DATA": "Nema testova za prikaz",
+    "CREATED": "Test je kreiran kao nacrt."
   },
   "COMMON": {
     "YES": "Da",
