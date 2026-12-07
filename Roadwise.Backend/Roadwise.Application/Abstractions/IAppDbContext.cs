@@ -13,6 +13,7 @@ public interface IAppDbContext
     DbSet<CurrencyEntity> Currencies { get; }
     DbSet<ExchangeRateEntity> ExchangeRates { get; }
     DbSet<QuestionCategoryEntity> QuestionCategories { get; }
+    DbSet<TheoryTestEntity> TheoryTests { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

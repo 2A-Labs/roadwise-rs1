@@ -1,0 +1,136 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="title-section">
+      <div class="title-icon"><mat-icon>quiz</mat-icon></div>
+      <div>
+        <h1>{{ 'THEORY_TESTS.TITLE' | translate }}</h1>
+        <p class="subtitle">{{ 'THEORY_TESTS.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Novi test (uvijek nacrt) -->
+  <section class="section-card">
+    <h2>{{ 'THEORY_TESTS.ADD_TITLE' | translate }}</h2>
+
+    @if (formError) {
+      <div class="error-banner" role="alert">
+        <mat-icon>error</mat-icon>
+        <span>{{ formError }}</span>
+      </div>
+    }
+
+    <form [formGroup]="form" #formDirective="ngForm" (ngSubmit)="save(formDirective)" class="test-form">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'THEORY_TESTS.TEST_TITLE' | translate }}</mat-label>
+        <input matInput formControlName="title" [maxlength]="constraints.titleMaxLength" />
+        <mat-hint align="end">{{ form.controls.title.value.length }} / {{ constraints.titleMaxLength }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.title" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'THEORY_TESTS.PASS_PERCENTAGE' | translate }}</mat-label>
+        <input
+          matInput
+          type="number"
+          formControlName="passPercentage"
+          [min]="constraints.passPercentageMin"
+          [max]="constraints.passPercentageMax"
+        />
+        <span matTextSuffix>%</span>
+        <mat-hint>{{ 'THEORY_TESTS.PASS_PERCENTAGE_HINT' | translate }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.passPercentage" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'THEORY_TESTS.DESCRIPTION' | translate }}</mat-label>
+        <textarea matInput rows="3" formControlName="description" [maxlength]="constraints.descriptionMaxLength"></textarea>
+        <mat-hint align="end">{{ form.controls.description.value.length }} / {{ constraints.descriptionMaxLength }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
+      </mat-form-field>
+
+      <div class="form-actions full-width">
+        <button mat-raised-button color="primary" type="submit" [disabled]="isSaving">
+          @if (isSaving) {
+            <mat-spinner diameter="18"></mat-spinner>
+          } @else {
+            <mat-icon>add</mat-icon>
+          }
+          {{ 'THEORY_TESTS.CREATE_DRAFT' | translate }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Lista -->
+  <section class="table-card">
+    <div class="table-toolbar">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+        <mat-label>{{ 'COMMON.SEARCH' | translate }}</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [formControl]="searchControl" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'THEORY_TESTS.STATUS' | translate }}</mat-label>
+        <mat-select [formControl]="statusFilter">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          @for (s of statuses; track s.value) {
+            <mat-option [value]="s.value">{{ s.key | translate }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (errorMessage) {
+      <div class="state">
+        <p>{{ errorMessage }}</p>
+        <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+          <mat-icon>refresh</mat-icon>
+          {{ 'COMMON.RETRY' | translate }}
+        </button>
+      </div>
+    } @else {
+      <table mat-table [dataSource]="items" [class.loading]="isLoading">
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef>{{ 'THEORY_TESTS.TEST_TITLE' | translate }}</th>
+          <td mat-cell *matCellDef="let t">
+            <div class="title">{{ t.title }}</div>
+            @if (t.description) {
+              <div class="description">{{ t.description }}</div>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="passPercentage">
+          <th mat-header-cell *matHeaderCellDef>{{ 'THEORY_TESTS.PASS_PERCENTAGE' | translate }}</th>
+          <td mat-cell *matCellDef="let t">{{ t.passPercentage }} %</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>{{ 'THEORY_TESTS.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let t">
+            <span class="status" [ngClass]="statusOf(t.status).css">{{ statusOf(t.status).key | translate }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="createdAtUtc">
+          <th mat-header-cell *matHeaderCellDef>{{ 'THEORY_TESTS.CREATED_AT' | translate }}</th>
+          <td mat-cell *matCellDef="let t">{{ t.createdAtUtc | date: 'dd.MM.yyyy.' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            {{ (isLoading ? 'COMMON.LOADING' : 'THEORY_TESTS.NO_DATA') | translate }}
+          </td>
+        </tr>
+      </table>
+
+      <app-fit-paginator-bar [vm]="this" />
+    }
+  </section>
+</div>
