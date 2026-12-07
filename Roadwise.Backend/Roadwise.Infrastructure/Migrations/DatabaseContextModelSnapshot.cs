@@ -368,6 +368,82 @@ namespace Roadwise.Infrastructure.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.QuestionCategoryEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("QuestionCategories", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Opća pravila saobraćaja.",
+                            IsDeleted = false,
+                            IsEnabled = true,
+                            Name = "Teorija"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Prvenstvo prolaza i redoslijed vozila.",
+                            IsDeleted = false,
+                            IsEnabled = true,
+                            Name = "Raskrsnice"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Znakovi opasnosti, izričitih naredbi i obavještenja.",
+                            IsDeleted = false,
+                            IsEnabled = true,
+                            Name = "Saobraćajni znakovi"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Postupci pri saobraćajnoj nezgodi.",
+                            IsDeleted = false,
+                            IsEnabled = true,
+                            Name = "Prva pomoć"
+                        });
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.Finance.ExchangeRateEntity", b =>
                 {
                     b.HasOne("Roadwise.Domain.Entities.Finance.CurrencyEntity", "Currency")

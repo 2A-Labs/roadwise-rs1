@@ -1,4 +1,5 @@
 using Roadwise.Domain.Entities.Finance;
+using Roadwise.Domain.Entities.TheoryTests;
 
 namespace Roadwise.Application.Abstractions;
 
@@ -11,6 +12,7 @@ public interface IAppDbContext
 
     DbSet<CurrencyEntity> Currencies { get; }
     DbSet<ExchangeRateEntity> ExchangeRates { get; }
+    DbSet<QuestionCategoryEntity> QuestionCategories { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

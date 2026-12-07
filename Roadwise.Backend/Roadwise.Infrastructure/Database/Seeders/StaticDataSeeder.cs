@@ -1,4 +1,5 @@
 ﻿using Roadwise.Domain.Entities.Finance;
+using Roadwise.Domain.Entities.TheoryTests;
 
 namespace Roadwise.Infrastructure.Database.Seeders;
 
@@ -15,6 +16,7 @@ public static class StaticDataSeeder
     public static void Seed(ModelBuilder modelBuilder)
     {
         SeedCurrencies(modelBuilder);
+        SeedQuestionCategories(modelBuilder);
     }
 
     /// <summary>
@@ -43,5 +45,17 @@ public static class StaticDataSeeder
                 Source = "CBBiH (fiksni kurs)",
                 CreatedAtUtc = SeedDateUtc
             });
+    }
+
+    /// <summary>
+    /// The four question categories of the driving theory exam.
+    /// </summary>
+    private static void SeedQuestionCategories(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<QuestionCategoryEntity>().HasData(
+            new QuestionCategoryEntity { Id = 1, Name = "Teorija", Description = "Opća pravila saobraćaja.", IsEnabled = true, CreatedAtUtc = SeedDateUtc },
+            new QuestionCategoryEntity { Id = 2, Name = "Raskrsnice", Description = "Prvenstvo prolaza i redoslijed vozila.", IsEnabled = true, CreatedAtUtc = SeedDateUtc },
+            new QuestionCategoryEntity { Id = 3, Name = "Saobraćajni znakovi", Description = "Znakovi opasnosti, izričitih naredbi i obavještenja.", IsEnabled = true, CreatedAtUtc = SeedDateUtc },
+            new QuestionCategoryEntity { Id = 4, Name = "Prva pomoć", Description = "Postupci pri saobraćajnoj nezgodi.", IsEnabled = true, CreatedAtUtc = SeedDateUtc });
     }
 }
