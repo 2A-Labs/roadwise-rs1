@@ -149,7 +149,9 @@
       "SETTINGS": "Settings",
       "MY_PROFILE": "My profile",
       "LOGOUT": "Logout",
-      "EXCHANGE_RATES": "Exchange rates"
+      "EXCHANGE_RATES": "Exchange rates",
+      "THEORY_TESTS": "THEORY TESTS",
+      "QUESTION_CATEGORIES": "Question categories"
     }
   },
   "ADMIN_HOME": {
@@ -180,6 +182,23 @@
     "DELETED": "The rate was deleted.",
     "DELETE_TITLE": "Delete rate",
     "DELETE_MESSAGE": "Are you sure you want to delete this {{code}} rate? Conversions for that period will use the previous rate."
+  },
+  "QUESTION_CATEGORIES": {
+    "TITLE": "Question categories",
+    "SUBTITLE": "Areas of the theory exam that questions belong to (e.g. intersections, traffic signs).",
+    "ADD_TITLE": "New category",
+    "EDIT_TITLE": "Edit category",
+    "NAME": "Name",
+    "DESCRIPTION": "Description",
+    "STATUS": "Status",
+    "ENABLED": "Active",
+    "DISABLED": "Inactive",
+    "NO_DATA": "No categories to display",
+    "CREATED": "The category was added.",
+    "UPDATED": "The category was saved.",
+    "DELETED": "The category was deleted.",
+    "DELETE_TITLE": "Delete category",
+    "DELETE_MESSAGE": "Are you sure you want to delete the category “{{name}}”?"
   },
   "COMMON": {
     "YES": "Yes",

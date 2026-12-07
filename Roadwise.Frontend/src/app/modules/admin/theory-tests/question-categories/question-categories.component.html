@@ -1,0 +1,134 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="title-section">
+      <div class="title-icon"><mat-icon>category</mat-icon></div>
+      <div>
+        <h1>{{ 'QUESTION_CATEGORIES.TITLE' | translate }}</h1>
+        <p class="subtitle">{{ 'QUESTION_CATEGORIES.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nova / uređivanje -->
+  <section class="section-card">
+    <h2>{{ (editingId === null ? 'QUESTION_CATEGORIES.ADD_TITLE' : 'QUESTION_CATEGORIES.EDIT_TITLE') | translate }}</h2>
+
+    @if (formError) {
+      <div class="error-banner" role="alert">
+        <mat-icon>error</mat-icon>
+        <span>{{ formError }}</span>
+      </div>
+    }
+
+    <form [formGroup]="form" #formDirective="ngForm" (ngSubmit)="save(formDirective)" class="category-form">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'QUESTION_CATEGORIES.NAME' | translate }}</mat-label>
+        <input matInput formControlName="name" [maxlength]="constraints.nameMaxLength" />
+        <mat-hint align="end">{{ form.controls.name.value.length }} / {{ constraints.nameMaxLength }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.name" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'QUESTION_CATEGORIES.DESCRIPTION' | translate }}</mat-label>
+        <input matInput formControlName="description" [maxlength]="constraints.descriptionMaxLength" />
+        <mat-hint align="end">{{ form.controls.description.value.length }} / {{ constraints.descriptionMaxLength }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
+      </mat-form-field>
+
+      <mat-slide-toggle formControlName="isEnabled" class="enabled-toggle">
+        {{ 'QUESTION_CATEGORIES.ENABLED' | translate }}
+      </mat-slide-toggle>
+
+      <div class="form-actions">
+        @if (editingId !== null) {
+          <button mat-stroked-button type="button" (click)="cancelEdit(formDirective)">
+            {{ 'COMMON.CANCEL' | translate }}
+          </button>
+        }
+        <button mat-raised-button color="primary" type="submit" [disabled]="isSaving">
+          @if (isSaving) {
+            <mat-spinner diameter="18"></mat-spinner>
+          } @else {
+            <mat-icon>{{ editingId === null ? 'add' : 'save' }}</mat-icon>
+          }
+          {{ (editingId === null ? 'COMMON.ADD' : 'COMMON.SAVE') | translate }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Lista -->
+  <section class="table-card">
+    <div class="table-toolbar">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+        <mat-label>{{ 'COMMON.SEARCH' | translate }}</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [formControl]="searchControl" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'QUESTION_CATEGORIES.STATUS' | translate }}</mat-label>
+        <mat-select [formControl]="enabledFilter">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          <mat-option [value]="true">{{ 'QUESTION_CATEGORIES.ENABLED' | translate }}</mat-option>
+          <mat-option [value]="false">{{ 'QUESTION_CATEGORIES.DISABLED' | translate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (errorMessage) {
+      <div class="state">
+        <p>{{ errorMessage }}</p>
+        <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+          <mat-icon>refresh</mat-icon>
+          {{ 'COMMON.RETRY' | translate }}
+        </button>
+      </div>
+    } @else {
+      <table mat-table [dataSource]="items" [class.loading]="isLoading">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>{{ 'QUESTION_CATEGORIES.NAME' | translate }}</th>
+          <td mat-cell *matCellDef="let c" class="name">{{ c.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef>{{ 'QUESTION_CATEGORIES.DESCRIPTION' | translate }}</th>
+          <td mat-cell *matCellDef="let c" class="description">{{ c.description || '—' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="isEnabled">
+          <th mat-header-cell *matHeaderCellDef>{{ 'QUESTION_CATEGORIES.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let c">
+            <span class="status" [class.off]="!c.isEnabled">
+              {{ (c.isEnabled ? 'QUESTION_CATEGORIES.ENABLED' : 'QUESTION_CATEGORIES.DISABLED') | translate }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let c">
+            <button mat-icon-button type="button" (click)="onEdit(c)" [matTooltip]="'COMMON.EDIT' | translate">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" type="button" (click)="onDelete(c)" [matTooltip]="'COMMON.DELETE' | translate">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" [class.editing]="row.id === editingId"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            {{ (isLoading ? 'COMMON.LOADING' : 'QUESTION_CATEGORIES.NO_DATA') | translate }}
+          </td>
+        </tr>
+      </table>
+
+      <app-fit-paginator-bar [vm]="this" />
+    }
+  </section>
+</div>

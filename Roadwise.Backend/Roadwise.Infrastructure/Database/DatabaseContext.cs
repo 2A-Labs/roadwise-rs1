@@ -1,5 +1,6 @@
 using Roadwise.Application.Abstractions;
 using Roadwise.Domain.Entities.Finance;
+using Roadwise.Domain.Entities.TheoryTests;
 
 namespace Roadwise.Infrastructure.Database;
 
@@ -11,6 +12,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
 
     public DbSet<CurrencyEntity> Currencies => Set<CurrencyEntity>();
     public DbSet<ExchangeRateEntity> ExchangeRates => Set<ExchangeRateEntity>();
+    public DbSet<QuestionCategoryEntity> QuestionCategories => Set<QuestionCategoryEntity>();
 
     private readonly TimeProvider _clock;
     public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock) : base(options)

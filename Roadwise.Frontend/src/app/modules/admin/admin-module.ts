@@ -7,6 +7,7 @@ import {SharedModule} from '../shared/shared-module';
 import {AccountModule} from '../account/account-module';
 import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.component';
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
+import { QuestionCategoriesComponent } from './theory-tests/question-categories/question-categories.component';
 
 
 @NgModule({
@@ -15,6 +16,7 @@ import { AdminSettingsComponent } from './admin-settings/admin-settings.componen
     AdminHomeComponent,
     ExchangeRatesComponent,
     AdminSettingsComponent,
+    QuestionCategoriesComponent,
   ],
   imports: [
     AdminRoutingModule,
