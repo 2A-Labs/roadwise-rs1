@@ -149,7 +149,9 @@
       "SETTINGS": "Postavke",
       "MY_PROFILE": "Moj profil",
       "LOGOUT": "Odjava",
-      "EXCHANGE_RATES": "Kursna lista"
+      "EXCHANGE_RATES": "Kursna lista",
+      "THEORY_TESTS": "TEORIJSKI TESTOVI",
+      "QUESTION_CATEGORIES": "Kategorije pitanja"
     }
   },
   "ADMIN_HOME": {
@@ -180,6 +182,23 @@
     "DELETED": "Kurs je obrisan.",
     "DELETE_TITLE": "Brisanje kursa",
     "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati ovaj kurs valute {{code}}? Konverzije za taj period koristiće prethodni kurs."
+  },
+  "QUESTION_CATEGORIES": {
+    "TITLE": "Kategorije pitanja",
+    "SUBTITLE": "Oblasti teorijskog ispita kojima pripadaju pitanja (npr. raskrsnice, saobraćajni znakovi).",
+    "ADD_TITLE": "Nova kategorija",
+    "EDIT_TITLE": "Uređivanje kategorije",
+    "NAME": "Naziv",
+    "DESCRIPTION": "Opis",
+    "STATUS": "Status",
+    "ENABLED": "Aktivna",
+    "DISABLED": "Neaktivna",
+    "NO_DATA": "Nema kategorija za prikaz",
+    "CREATED": "Kategorija je dodana.",
+    "UPDATED": "Kategorija je sačuvana.",
+    "DELETED": "Kategorija je obrisana.",
+    "DELETE_TITLE": "Brisanje kategorije",
+    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati kategoriju „{{name}}”?"
   },
   "COMMON": {
     "YES": "Da",
