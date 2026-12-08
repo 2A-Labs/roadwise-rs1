@@ -148,6 +148,11 @@
                 </button>
               </span>
             }
+            @if (!canEdit(t)) {
+              <button mat-icon-button color="primary" type="button" (click)="onUnpublish(t)" [matTooltip]="'THEORY_TESTS.UNPUBLISH' | translate">
+                <mat-icon>unpublished</mat-icon>
+              </button>
+            }
             <button mat-icon-button color="warn" type="button" (click)="onDelete(t)" [matTooltip]="'COMMON.DELETE' | translate">
               <mat-icon>delete</mat-icon>
             </button>
