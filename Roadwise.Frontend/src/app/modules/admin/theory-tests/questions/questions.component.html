@@ -21,8 +21,8 @@
       <span>{{ 'QUESTIONS.PUBLISHED_NO_ADD' | translate }}</span>
     </div>
   } @else {
-    <section class="section-card">
-      <h2>{{ 'QUESTIONS.ADD_TITLE' | translate }}</h2>
+    <section class="section-card" #formCard>
+      <h2>{{ (editingId === null ? 'QUESTIONS.ADD_TITLE' : 'QUESTIONS.EDIT_TITLE') | translate }}</h2>
 
       @if (formError) {
         <div class="error-banner" role="alert">
@@ -99,13 +99,18 @@
         </div>
 
         <div class="form-actions full-width">
+          @if (editingId !== null) {
+            <button mat-stroked-button type="button" (click)="cancelEdit(formDirective)">
+              {{ 'COMMON.CANCEL' | translate }}
+            </button>
+          }
           <button mat-raised-button color="primary" type="submit" [disabled]="isSaving">
             @if (isSaving) {
               <mat-spinner diameter="18"></mat-spinner>
             } @else {
-              <mat-icon>add</mat-icon>
+              <mat-icon>{{ editingId === null ? 'add' : 'save' }}</mat-icon>
             }
-            {{ 'QUESTIONS.ADD' | translate }}
+            {{ (editingId === null ? 'QUESTIONS.ADD' : 'COMMON.SAVE') | translate }}
           </button>
         </div>
       </form>
@@ -172,8 +177,20 @@
           <td mat-cell *matCellDef="let q">{{ q.points }}</td>
         </ng-container>
 
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let q">
+            <button mat-icon-button type="button" (click)="onEdit(q)" [matTooltip]="'COMMON.EDIT' | translate">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" type="button" (click)="onDelete(q)" [matTooltip]="'COMMON.DELETE' | translate">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" [class.editing]="row.id === editingId"></tr>
 
         <tr class="mat-row" *matNoDataRow>
           <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
