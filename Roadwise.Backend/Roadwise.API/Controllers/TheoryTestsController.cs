@@ -1,12 +1,15 @@
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Create;
+using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Delete;
+using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Update;
+using Roadwise.Application.Modules.TheoryTests.TheoryTests.Queries.GetById;
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Queries.List;
 using Roadwise.Shared.Constants;
 
 namespace Roadwise.API.Controllers;
 
 /// <summary>
-/// Theory tests. Only the owner (Admin) creates them;
-/// the owner and candidates can read them (candidates only see published tests, see the handler).
+/// Theory tests. Only the owner (Admin) creates, edits and deletes them;
+/// the owner and candidates can read them (candidates only see published tests, see the handlers).
 /// </summary>
 [ApiController]
 [Route("[controller]")]
@@ -20,12 +23,35 @@ public class TheoryTestsController(ISender sender) : ControllerBase
         return result;
     }
 
+    [HttpGet("{id:int}")]
+    public async Task<GetTheoryTestByIdQueryDto> GetById(int id, CancellationToken ct)
+    {
+        var result = await sender.Send(new GetTheoryTestByIdQuery { Id = id }, ct);
+        return result;
+    }
+
     [HttpPost]
     [Authorize(Policy = PolicyNames.Admin)]
     public async Task<ActionResult<int>> Create(CreateTheoryTestCommand command, CancellationToken ct)
     {
         int id = await sender.Send(command, ct);
-        // GetById comes with #33 (edit and delete); until then 201 without a Location header.
-        return StatusCode(StatusCodes.Status201Created, new { id });
+        return CreatedAtAction(nameof(GetById), new { id }, new { id });
+    }
+
+    [HttpPut("{id:int}")]
+    [Authorize(Policy = PolicyNames.Admin)]
+    public async Task Update(int id, UpdateTheoryTestCommand command, CancellationToken ct)
+    {
+        // Id from the route wins over anything in the body.
+        command.Id = id;
+        await sender.Send(command, ct);
+        // no return -> 204 No Content
+    }
+
+    [HttpDelete("{id:int}")]
+    [Authorize(Policy = PolicyNames.Admin)]
+    public async Task Delete(int id, CancellationToken ct)
+    {
+        await sender.Send(new DeleteTheoryTestCommand { Id = id }, ct);
     }
 }

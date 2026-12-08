@@ -216,7 +216,13 @@
     "CREATED_AT": "Kreiran",
     "CREATE_DRAFT": "Kreiraj nacrt",
     "NO_DATA": "Nema testova za prikaz",
-    "CREATED": "Test je kreiran kao nacrt."
+    "CREATED": "Test je kreiran kao nacrt.",
+    "EDIT_TITLE": "Uređivanje testa",
+    "UPDATED": "Test je sačuvan.",
+    "DELETED": "Test je obrisan.",
+    "DELETE_TITLE": "Brisanje testa",
+    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati test „{{title}}”? Test više neće biti vidljiv kandidatima, a postojeći rezultati ostaju sačuvani.",
+    "PUBLISHED_NO_EDIT": "Objavljen test se ne može mijenjati. Prvo ga povucite."
   },
   "COMMON": {
     "YES": "Da",

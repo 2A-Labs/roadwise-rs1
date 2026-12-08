@@ -216,7 +216,13 @@
     "CREATED_AT": "Created",
     "CREATE_DRAFT": "Create draft",
     "NO_DATA": "No tests to display",
-    "CREATED": "The test was created as a draft."
+    "CREATED": "The test was created as a draft.",
+    "EDIT_TITLE": "Edit test",
+    "UPDATED": "The test was saved.",
+    "DELETED": "The test was deleted.",
+    "DELETE_TITLE": "Delete test",
+    "DELETE_MESSAGE": "Are you sure you want to delete the test “{{title}}”? Candidates will no longer see it, and existing results are kept.",
+    "PUBLISHED_NO_EDIT": "A published test cannot be edited. Unpublish it first."
   },
   "COMMON": {
     "YES": "Yes",

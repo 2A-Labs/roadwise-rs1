@@ -12,8 +12,8 @@ import {
 } from './question-categories-api.model';
 
 /**
- * Šifarnik kategorija pitanja (Teorija, Raskrsnice, Saobraćajni znakovi, Prva pomoć...).
- * Čitanje: svaki prijavljeni korisnik; izmjene: samo vlasnik (Admin).
+ * Question categories codebook (Teorija, Raskrsnice, Saobraćajni znakovi, Prva pomoć...).
+ * Read: any signed-in user; changes: only the owner (Admin).
  */
 @Injectable({
   providedIn: 'root'
@@ -28,12 +28,12 @@ export class QuestionCategoriesApiService {
     return this.http.get<ListQuestionCategoriesResponse>(this.baseUrl, { params });
   }
 
-  /** GET /QuestionCategories/{id} → 404 ako ne postoji */
+  /** GET /QuestionCategories/{id} → 404 if it does not exist */
   getById(id: number): Observable<GetQuestionCategoryByIdQueryDto> {
     return this.http.get<GetQuestionCategoryByIdQueryDto>(`${this.baseUrl}/${id}`);
   }
 
-  /** POST /QuestionCategories (Admin) → 201 { id }; 409 ako naziv već postoji */
+  /** POST /QuestionCategories (Admin) → 201 { id }; 409 if the name already exists */
   create(payload: SaveQuestionCategoryCommand): Observable<CreatedResponse> {
     return this.http.post<CreatedResponse>(this.baseUrl, payload);
   }
