@@ -24,6 +24,7 @@ public sealed class ListQuestionCategoriesQueryHandler(IAppDbContext ctx)
                 Id = x.Id,
                 Name = x.Name,
                 Description = x.Description,
+                Points = x.Points,
                 IsEnabled = x.IsEnabled
             });
 

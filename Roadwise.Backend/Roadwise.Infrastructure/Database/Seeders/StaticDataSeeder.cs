@@ -53,9 +53,9 @@ public static class StaticDataSeeder
     private static void SeedQuestionCategories(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<QuestionCategoryEntity>().HasData(
-            new QuestionCategoryEntity { Id = 1, Name = "Teorija", Description = "Opća pravila saobraćaja.", IsEnabled = true, CreatedAtUtc = SeedDateUtc },
-            new QuestionCategoryEntity { Id = 2, Name = "Raskrsnice", Description = "Prvenstvo prolaza i redoslijed vozila.", IsEnabled = true, CreatedAtUtc = SeedDateUtc },
-            new QuestionCategoryEntity { Id = 3, Name = "Saobraćajni znakovi", Description = "Znakovi opasnosti, izričitih naredbi i obavještenja.", IsEnabled = true, CreatedAtUtc = SeedDateUtc },
-            new QuestionCategoryEntity { Id = 4, Name = "Prva pomoć", Description = "Postupci pri saobraćajnoj nezgodi.", IsEnabled = true, CreatedAtUtc = SeedDateUtc });
+            new QuestionCategoryEntity { Id = 1, Name = "Teorija", Description = "Opća pravila saobraćaja.", Points = 2, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
+            new QuestionCategoryEntity { Id = 2, Name = "Raskrsnice", Description = "Prvenstvo prolaza i redoslijed vozila.", Points = 5, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
+            new QuestionCategoryEntity { Id = 3, Name = "Saobraćajni znakovi", Description = "Znakovi opasnosti, izričitih naredbi i obavještenja.", Points = 3, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
+            new QuestionCategoryEntity { Id = 4, Name = "Prva pomoć", Description = "Postupci pri saobraćajnoj nezgodi.", Points = 1, IsEnabled = true, CreatedAtUtc = SeedDateUtc });
     }
 }

@@ -4,7 +4,9 @@ import { PageResult } from '../../core/models/paging/page-result';
 /** Same limits as QuestionCategoryEntity.Constraints on the backend. */
 export const QUESTION_CATEGORY_CONSTRAINTS = {
   nameMaxLength: 50,
-  descriptionMaxLength: 300
+  descriptionMaxLength: 300,
+  pointsMin: 1,
+  pointsMax: 5
 } as const;
 
 // === QUERIES (READ) ===
@@ -28,6 +30,8 @@ export interface ListQuestionCategoriesQueryDto {
   id: number;
   name: string;
   description: string | null;
+  /** points every question of this category is worth (1–5) */
+  points: number;
   isEnabled: boolean;
 }
 
@@ -41,6 +45,8 @@ export interface GetQuestionCategoryByIdQueryDto {
   id: number;
   name: string;
   description: string | null;
+  /** points every question of this category is worth (1–5) */
+  points: number;
   isEnabled: boolean;
 }
 
@@ -53,5 +59,7 @@ export interface GetQuestionCategoryByIdQueryDto {
 export interface SaveQuestionCategoryCommand {
   name: string;
   description: string | null;
+  /** points every question of this category is worth (1–5) */
+  points: number;
   isEnabled: boolean;
 }

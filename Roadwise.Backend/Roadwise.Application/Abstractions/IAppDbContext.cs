@@ -14,6 +14,8 @@ public interface IAppDbContext
     DbSet<ExchangeRateEntity> ExchangeRates { get; }
     DbSet<QuestionCategoryEntity> QuestionCategories { get; }
     DbSet<TheoryTestEntity> TheoryTests { get; }
+    DbSet<QuestionEntity> Questions { get; }
+    DbSet<AnswerEntity> Answers { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

@@ -19,5 +19,9 @@ public sealed class UpdateQuestionCategoryCommandValidator : AbstractValidator<U
         RuleFor(x => x.Description)
             .MaximumLength(QuestionCategoryEntity.Constraints.DescriptionMaxLength)
                 .WithMessage($"Opis može imati najviše {QuestionCategoryEntity.Constraints.DescriptionMaxLength} znakova.");
+
+        RuleFor(x => x.Points)
+            .InclusiveBetween(QuestionCategoryEntity.Constraints.PointsMin, QuestionCategoryEntity.Constraints.PointsMax)
+                .WithMessage($"Broj bodova mora biti između {QuestionCategoryEntity.Constraints.PointsMin} i {QuestionCategoryEntity.Constraints.PointsMax}.");
     }
 }
