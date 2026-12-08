@@ -1,0 +1,53 @@
+<div
+  class="drop-zone"
+  role="button"
+  tabindex="0"
+  [class.drag-over]="isDragOver"
+  [class.disabled]="disabled"
+  (click)="!disabled && fileInput.click()"
+  (keydown.enter)="!disabled && fileInput.click()"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  @if (previewUrl) {
+    <!-- Chosen file, not uploaded yet -->
+    <img class="image" [src]="previewUrl" alt="" />
+    <div class="info">
+      <span class="badge">{{ 'IMAGE_UPLOAD.PREVIEW' | translate }}</span>
+      <span class="file-name">{{ file?.name }}</span>
+      <button mat-stroked-button type="button" (click)="clearFile($event)">
+        <mat-icon>close</mat-icon>
+        {{ 'IMAGE_UPLOAD.CANCEL_FILE' | translate }}
+      </button>
+    </div>
+  } @else if (imageUrl && !removed) {
+    <!-- Image already saved on the server -->
+    <img class="image" [src]="imageUrl | apiUrl" alt="" />
+    <div class="info">
+      <span class="hint">{{ 'IMAGE_UPLOAD.REPLACE_HINT' | translate }}</span>
+      <button mat-stroked-button color="warn" type="button" (click)="remove($event)">
+        <mat-icon>delete</mat-icon>
+        {{ 'IMAGE_UPLOAD.REMOVE' | translate }}
+      </button>
+    </div>
+  } @else {
+    <mat-icon class="upload-icon">cloud_upload</mat-icon>
+    <div class="info">
+      <span>{{ 'IMAGE_UPLOAD.DROP_HERE' | translate }}</span>
+      <span class="hint">{{ 'IMAGE_UPLOAD.RULES' | translate: { mb: maxMegabytes } }}</span>
+      @if (removed && imageUrl) {
+        <button mat-button type="button" (click)="undoRemove($event)">
+          <mat-icon>undo</mat-icon>
+          {{ 'IMAGE_UPLOAD.UNDO_REMOVE' | translate }}
+        </button>
+      }
+    </div>
+  }
+
+  <input #fileInput type="file" hidden [accept]="accept" (change)="onFileInput(fileInput)" />
+</div>
+
+@if (errorKey) {
+  <p class="error">{{ errorKey | translate: { mb: maxMegabytes } }}</p>
+}

@@ -8,6 +8,9 @@ public sealed class ListQuestionsQueryDto
     public required int Points { get; init; }
     public required int QuestionCategoryId { get; init; }
     public required string QuestionCategoryName { get; init; }
+
+    /// <summary>Relative URL of the image (e.g. /uploads/questions/x.jpg), or null.</summary>
+    public string? ImageUrl { get; init; }
     public required List<ListQuestionsAnswerDto> Answers { get; init; }
 }
 
