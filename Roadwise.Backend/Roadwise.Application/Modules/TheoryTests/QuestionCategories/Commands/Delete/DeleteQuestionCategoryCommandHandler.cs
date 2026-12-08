@@ -11,7 +11,13 @@ public sealed class DeleteQuestionCategoryCommandHandler(IAppDbContext ctx)
         if (category is null)
             throw new RoadwiseNotFoundException($"Kategorija (ID={request.Id}) nije pronađena.");
 
-        // TODO (#32 questions): block deletion (409) while questions still use this category.
+        // Questions keep pointing to their category, so a category in use cannot be deleted.
+        // Questions of a deleted test do not count: that test is gone for everyone.
+        var isInUse = await ctx.Questions
+            .AnyAsync(x => x.QuestionCategoryId == request.Id && !x.TheoryTest!.IsDeleted, ct);
+
+        if (isInUse)
+            throw new RoadwiseConflictException("Kategorija se koristi u pitanjima i ne može se obrisati. Možete je onemogućiti.");
 
         // Soft delete (see DatabaseContext.ApplyAuditAndSoftDelete): the row stays, IsDeleted = true,
         // and the name becomes free again thanks to the filtered unique index.

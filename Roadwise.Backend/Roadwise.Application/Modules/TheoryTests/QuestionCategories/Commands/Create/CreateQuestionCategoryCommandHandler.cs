@@ -20,6 +20,7 @@ public sealed class CreateQuestionCategoryCommandHandler(IAppDbContext ctx)
         {
             Name = name,
             Description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description.Trim(),
+            Points = request.Points,
             IsEnabled = request.IsEnabled
         };
 

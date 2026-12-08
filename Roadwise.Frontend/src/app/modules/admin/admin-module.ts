@@ -9,6 +9,7 @@ import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
 import { QuestionCategoriesComponent } from './theory-tests/question-categories/question-categories.component';
 import { TheoryTestsComponent } from './theory-tests/theory-tests/theory-tests.component';
+import { QuestionsComponent } from './theory-tests/questions/questions.component';
 
 
 @NgModule({
@@ -19,6 +20,7 @@ import { TheoryTestsComponent } from './theory-tests/theory-tests/theory-tests.c
     AdminSettingsComponent,
     QuestionCategoriesComponent,
     TheoryTestsComponent,
+    QuestionsComponent,
   ],
   imports: [
     AdminRoutingModule,

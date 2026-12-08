@@ -128,6 +128,9 @@
         <ng-container matColumnDef="actions">
           <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
           <td mat-cell *matCellDef="let t">
+            <a mat-icon-button [routerLink]="['/admin/theory-tests', t.id, 'questions']" [matTooltip]="'THEORY_TESTS.QUESTIONS' | translate">
+              <mat-icon>help_outline</mat-icon>
+            </a>
             @if (canEdit(t)) {
               <button mat-icon-button type="button" (click)="onEdit(t)" [matTooltip]="'COMMON.EDIT' | translate">
                 <mat-icon>edit</mat-icon>

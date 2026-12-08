@@ -22,6 +22,8 @@ public sealed class UpdateQuestionCategoryCommandHandler(IAppDbContext ctx)
 
         category.Name = name;
         category.Description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description.Trim();
+        // Existing questions keep their copied points; only new questions get the new value.
+        category.Points = request.Points;
         category.IsEnabled = request.IsEnabled;
 
         await ctx.SaveChangesAsync(ct);
