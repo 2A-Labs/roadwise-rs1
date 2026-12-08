@@ -41,6 +41,7 @@
 
 .form-actions {
   display: flex;
+  gap: 8px;
   justify-content: flex-end;
   margin-top: 8px;
 }
@@ -104,4 +105,8 @@ table {
   padding: 32px;
   text-align: center;
   color: admin-page.$text-secondary;
+}
+
+tr.editing {
+  background: rgba(63, 81, 181, 0.06);
 }

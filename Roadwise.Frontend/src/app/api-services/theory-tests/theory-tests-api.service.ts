@@ -4,11 +4,16 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { buildHttpParams } from '../../core/models/build-http-params';
 import { CreatedResponse } from '../../core/models/created-response';
-import { CreateTheoryTestCommand, ListTheoryTestsRequest, ListTheoryTestsResponse } from './theory-tests-api.model';
+import {
+  GetTheoryTestByIdQueryDto,
+  ListTheoryTestsRequest,
+  ListTheoryTestsResponse,
+  SaveTheoryTestCommand
+} from './theory-tests-api.model';
 
 /**
- * Teorijski testovi. Kreira samo vlasnik (Admin);
- * čitaju vlasnik (svi testovi) i kandidati (samo objavljeni).
+ * Theory tests. Only the owner (Admin) creates, edits and deletes them;
+ * the owner (all tests) and candidates (published only) can read them.
  */
 @Injectable({
   providedIn: 'root'
@@ -23,8 +28,23 @@ export class TheoryTestsApiService {
     return this.http.get<ListTheoryTestsResponse>(this.baseUrl, { params });
   }
 
-  /** POST /TheoryTests (Admin) → 201 { id }; novi test je uvijek nacrt */
-  create(payload: CreateTheoryTestCommand): Observable<CreatedResponse> {
+  /** GET /TheoryTests/{id} → 404 if it does not exist (or, for a candidate, is not published) */
+  getById(id: number): Observable<GetTheoryTestByIdQueryDto> {
+    return this.http.get<GetTheoryTestByIdQueryDto>(`${this.baseUrl}/${id}`);
+  }
+
+  /** POST /TheoryTests (Admin) → 201 { id }; a new test is always a draft */
+  create(payload: SaveTheoryTestCommand): Observable<CreatedResponse> {
     return this.http.post<CreatedResponse>(this.baseUrl, payload);
+  }
+
+  /** PUT /TheoryTests/{id} (Admin) → 204; 404; 409 if the test is published */
+  update(id: number, payload: SaveTheoryTestCommand): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/${id}`, payload);
+  }
+
+  /** DELETE /TheoryTests/{id} (Admin) → 204 (soft delete, allowed in every status) */
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 }
