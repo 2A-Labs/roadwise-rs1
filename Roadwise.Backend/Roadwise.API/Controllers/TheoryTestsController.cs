@@ -1,5 +1,6 @@
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Create;
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Delete;
+using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Publish;
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Update;
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Queries.GetById;
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Queries.List;
@@ -53,5 +54,13 @@ public class TheoryTestsController(ISender sender) : ControllerBase
     public async Task Delete(int id, CancellationToken ct)
     {
         await sender.Send(new DeleteTheoryTestCommand { Id = id }, ct);
+    }
+
+    /// <summary>Publishes a draft or unpublished test (needs at least one question).</summary>
+    [HttpPost("{id:int}/Publish")]
+    [Authorize(Policy = PolicyNames.Admin)]
+    public async Task Publish(int id, CancellationToken ct)
+    {
+        await sender.Send(new PublishTheoryTestCommand { Id = id }, ct);
     }
 }

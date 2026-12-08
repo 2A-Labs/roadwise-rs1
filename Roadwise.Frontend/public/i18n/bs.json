@@ -225,7 +225,12 @@
     "DELETE_TITLE": "Brisanje testa",
     "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati test „{{title}}”? Test više neće biti vidljiv kandidatima, a postojeći rezultati ostaju sačuvani.",
     "PUBLISHED_NO_EDIT": "Objavljen test se ne može mijenjati. Prvo ga povucite.",
-    "QUESTIONS": "Pitanja"
+    "QUESTIONS": "Pitanja",
+    "PUBLISH": "Objavi",
+    "PUBLISH_TITLE": "Objava testa",
+    "PUBLISH_MESSAGE": "Objaviti test \"{{title}}\"?",
+    "PUBLISHED": "Test je objavljen.",
+    "PUBLISH_NO_QUESTIONS": "Test bez pitanja se ne može objaviti"
   },
   "QUESTIONS": {
     "TITLE": "Pitanja",
@@ -256,7 +261,6 @@
   "IMAGE_UPLOAD": {
     "DROP_HERE": "Prevucite sliku ovdje ili kliknite za odabir",
     "RULES": "JPG, PNG ili WEBP, najviše {{mb}} MB.",
-    "PREVIEW": "Pregled: slika se šalje kad sačuvate",
     "CANCEL_FILE": "Poništi odabir",
     "REPLACE_HINT": "Prevucite novu sliku ili kliknite da je zamijenite.",
     "REMOVE": "Ukloni sliku",
