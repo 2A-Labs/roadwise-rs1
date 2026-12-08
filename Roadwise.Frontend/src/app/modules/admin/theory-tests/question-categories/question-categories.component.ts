@@ -23,14 +23,14 @@ interface QuestionCategoryForm {
   isEnabled: FormControl<boolean>;
 }
 
-/** Validators.required propušta "   "; backend ga odbija, pa ga odbijamo i ovdje. */
+/** Validators.required lets "   " through; the backend rejects it, so we reject it here too. */
 function notBlank(control: AbstractControl): ValidationErrors | null {
   return typeof control.value === 'string' && control.value.trim().length === 0 ? { required: true } : null;
 }
 
 /**
- * Kategorije pitanja (/admin/question-categories): lista sa pretragom i filterom,
- * jedna forma za dodavanje i uređivanje, brisanje uz potvrdu.
+ * Question categories (/admin/question-categories): list with search and filter,
+ * one form for adding and editing, delete with confirmation.
  */
 @Component({
   selector: 'app-question-categories',
@@ -66,7 +66,7 @@ export class QuestionCategoriesComponent
     isEnabled: new FormControl(true, { nonNullable: true })
   });
 
-  /** null = dodavanje nove kategorije, broj = uređivanje te kategorije */
+  /** null = adding a new category, a number = editing that category */
   editingId: number | null = null;
   isSaving = false;
   formError: string | null = null;
@@ -111,7 +111,7 @@ export class QuestionCategoriesComponent
       });
   }
 
-  /** Puni formu podacima reda; ista forma se onda šalje kao PUT. */
+  /** Fills the form with the row's data; the same form is then sent as PUT. */
   onEdit(category: ListQuestionCategoriesQueryDto): void {
     this.editingId = category.id;
     this.formError = null;
@@ -129,8 +129,8 @@ export class QuestionCategoriesComponent
   }
 
   /**
-   * FormGroupDirective je potreban za resetForm(): reset() ne briše "submitted" stanje,
-   * pa bi prazna obavezna polja odmah bila crvena.
+   * FormGroupDirective is needed for resetForm(): reset() keeps the "submitted" state,
+   * so empty required fields would turn red straight away.
    */
   save(formDirective: FormGroupDirective): void {
     if (this.form.invalid || this.isSaving) {
@@ -161,7 +161,7 @@ export class QuestionCategoriesComponent
       },
       error: (err) => {
         this.isSaving = false;
-        // 400 → greške ispod polja; 404 / 409 → poruka iznad forme
+        // 400 → errors under the fields; 404 / 409 → message above the form
         this.formError = applyServerErrors(this.form, err);
       }
     });

@@ -2,12 +2,12 @@ import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, FormGroupDirective, ValidationErrors, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, Observable, switchMap, tap } from 'rxjs';
 import { TheoryTestsApiService } from '../../../../api-services/theory-tests/theory-tests-api.service';
 import {
-  CreateTheoryTestCommand,
   ListTheoryTestsQueryDto,
   ListTheoryTestsRequest,
+  SaveTheoryTestCommand,
   THEORY_TEST_CONSTRAINTS,
   TheoryTestStatus
 } from '../../../../api-services/theory-tests/theory-tests-api.model';
@@ -15,6 +15,8 @@ import { BaseListPagedComponent } from '../../../../core/components/base-classes
 import { applyServerErrors } from '../../../../core/forms/server-errors';
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
+import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
+import { DialogButton } from '../../../shared/models/dialog-config.model';
 
 interface TheoryTestForm {
   title: FormControl<string>;
@@ -22,14 +24,17 @@ interface TheoryTestForm {
   passPercentage: FormControl<number | null>;
 }
 
-/** Validators.required propušta "   "; backend ga odbija, pa ga odbijamo i ovdje. */
+const EMPTY_FORM = { title: '', description: '', passPercentage: null };
+
+/** Validators.required lets "   " through; the backend rejects it, so we reject it here too. */
 function notBlank(control: AbstractControl): ValidationErrors | null {
   return typeof control.value === 'string' && control.value.trim().length === 0 ? { required: true } : null;
 }
 
 /**
- * Teorijski testovi (/admin/theory-tests): lista sa pretragom i filterom po statusu,
- * forma za novi test (uvijek nastaje kao nacrt). Izmjena i brisanje dolaze u #33.
+ * Theory tests (/admin/theory-tests): list with search and status filter,
+ * one form for creating (always a draft) and editing, delete with confirmation.
+ * A published test cannot be edited (the backend returns 409), so its edit button is hidden.
  */
 @Component({
   selector: 'app-theory-tests',
@@ -42,14 +47,15 @@ export class TheoryTestsComponent
   implements OnInit
 {
   private api = inject(TheoryTestsApiService);
+  private dialogHelper = inject(DialogHelperService);
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
 
   readonly constraints = THEORY_TEST_CONSTRAINTS;
-  readonly displayedColumns = ['title', 'passPercentage', 'status', 'createdAtUtc'];
+  readonly displayedColumns = ['title', 'passPercentage', 'status', 'createdAtUtc', 'actions'];
 
-  /** Za filter i oznaku statusa; ključ prevoda je THEORY_TESTS.STATUS_<NAZIV>. */
+  /** For the filter and the status badge; the translation key is THEORY_TESTS.STATUS_<NAME>. */
   readonly statuses = [
     { value: TheoryTestStatus.Draft, key: 'THEORY_TESTS.STATUS_DRAFT', css: 'draft' },
     { value: TheoryTestStatus.Published, key: 'THEORY_TESTS.STATUS_PUBLISHED', css: 'published' },
@@ -77,6 +83,8 @@ export class TheoryTestsComponent
     })
   });
 
+  /** null = creating a new test, a number = editing that test */
+  editingId: number | null = null;
   isSaving = false;
   formError: string | null = null;
 
@@ -124,9 +132,30 @@ export class TheoryTestsComponent
     return this.statuses.find((s) => s.value === status) ?? this.statuses[0];
   }
 
+  canEdit(test: ListTheoryTestsQueryDto): boolean {
+    return test.status !== TheoryTestStatus.Published;
+  }
+
+  /** Fills the form with the row's data; the same form is then sent as PUT. */
+  onEdit(test: ListTheoryTestsQueryDto): void {
+    this.editingId = test.id;
+    this.formError = null;
+    this.form.reset({
+      title: test.title,
+      description: test.description ?? '',
+      passPercentage: test.passPercentage
+    });
+  }
+
+  cancelEdit(formDirective: FormGroupDirective): void {
+    this.editingId = null;
+    this.formError = null;
+    formDirective.resetForm(EMPTY_FORM);
+  }
+
   /**
-   * FormGroupDirective je potreban za resetForm(): reset() ne briše "submitted" stanje,
-   * pa bi prazna obavezna polja odmah bila crvena.
+   * FormGroupDirective is needed for resetForm(): reset() keeps the "submitted" state,
+   * so empty required fields would turn red straight away.
    */
   save(formDirective: FormGroupDirective): void {
     if (this.form.invalid || this.isSaving) {
@@ -135,27 +164,55 @@ export class TheoryTestsComponent
     }
 
     const value = this.form.getRawValue();
-    const command: CreateTheoryTestCommand = {
+    const command: SaveTheoryTestCommand = {
       title: value.title.trim(),
       description: value.description.trim() || null,
       passPercentage: value.passPercentage!
     };
 
+    const isEdit = this.editingId !== null;
+    const request$: Observable<unknown> = isEdit ? this.api.update(this.editingId!, command) : this.api.create(command);
+
     this.isSaving = true;
     this.formError = null;
 
-    this.api.create(command).subscribe({
+    request$.subscribe({
       next: () => {
         this.isSaving = false;
-        this.toaster.success(this.translate.instant('THEORY_TESTS.CREATED'));
-        formDirective.resetForm({ title: '', description: '', passPercentage: null });
+        this.toaster.success(this.translate.instant(isEdit ? 'THEORY_TESTS.UPDATED' : 'THEORY_TESTS.CREATED'));
+        this.editingId = null;
+        formDirective.resetForm(EMPTY_FORM);
         this.loadPagedData();
       },
       error: (err) => {
         this.isSaving = false;
-        // 400 → greške ispod polja; ostalo → poruka iznad forme
+        // 400 → errors under the fields; 404 / 409 → message above the form
         this.formError = applyServerErrors(this.form, err);
       }
     });
+  }
+
+  onDelete(test: ListTheoryTestsQueryDto): void {
+    this.dialogHelper
+      .confirm('THEORY_TESTS.DELETE_TITLE', 'THEORY_TESTS.DELETE_MESSAGE', { title: test.title })
+      .pipe(
+        filter((result) => result?.button === DialogButton.YES),
+        tap(() => this.startLoading()),
+        switchMap(() => this.api.delete(test.id))
+      )
+      .subscribe({
+        next: () => {
+          this.toaster.success(this.translate.instant('THEORY_TESTS.DELETED'));
+          if (this.editingId === test.id) {
+            this.editingId = null;
+            this.form.reset(EMPTY_FORM);
+          }
+          this.loadPagedData();
+        },
+        error: (err) => {
+          this.stopLoading();
+          this.toaster.error(getErrorMessage(err));
+        }
+      });
   }
 }
