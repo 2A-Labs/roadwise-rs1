@@ -250,7 +250,19 @@
     "UPDATED": "Pitanje je sačuvano.",
     "DELETED": "Pitanje je obrisano.",
     "DELETE_TITLE": "Brisanje pitanja",
-    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati pitanje {{number}}? Ostala pitanja će se prenumerisati."
+    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati pitanje {{number}}? Ostala pitanja će se prenumerisati.",
+    "IMAGE": "Slika (opcionalno)"
+  },
+  "IMAGE_UPLOAD": {
+    "DROP_HERE": "Prevucite sliku ovdje ili kliknite za odabir",
+    "RULES": "JPG, PNG ili WEBP, najviše {{mb}} MB.",
+    "PREVIEW": "Pregled: slika se šalje kad sačuvate",
+    "CANCEL_FILE": "Poništi odabir",
+    "REPLACE_HINT": "Prevucite novu sliku ili kliknite da je zamijenite.",
+    "REMOVE": "Ukloni sliku",
+    "UNDO_REMOVE": "Vrati sliku",
+    "WRONG_TYPE": "Dozvoljene su samo slike JPG, PNG i WEBP.",
+    "TOO_LARGE": "Slika može imati najviše {{mb}} MB."
   },
   "COMMON": {
     "YES": "Da",

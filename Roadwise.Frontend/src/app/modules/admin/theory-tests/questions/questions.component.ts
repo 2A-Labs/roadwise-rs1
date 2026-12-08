@@ -11,7 +11,7 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { debounceTime, distinctUntilChanged, filter, Observable, switchMap, tap } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, map, Observable, of, switchMap, tap } from 'rxjs';
 import { QuestionsApiService } from '../../../../api-services/questions/questions-api.service';
 import {
   ListQuestionsQueryDto,
@@ -103,6 +103,13 @@ export class QuestionsComponent
   /** null = adding a new question, a number = editing that question */
   editingId: number | null = null;
   private editingCategoryId: number | null = null;
+
+  /** Image of the question being edited (already on the server), or null. */
+  editingImageUrl: string | null = null;
+  /** Image chosen in the drop zone; uploaded after the question is saved. */
+  imageFile: File | null = null;
+  /** true = remove the saved image when the question is saved. */
+  removeImage = false;
 
   readonly searchControl = new FormControl<string>('', { nonNullable: true });
   readonly categoryFilter = new FormControl<number | null>(null);
@@ -229,6 +236,8 @@ export class QuestionsComponent
   onEdit(question: ListQuestionsQueryDto): void {
     this.editingId = question.id;
     this.editingCategoryId = question.questionCategoryId;
+    this.editingImageUrl = question.imageUrl;
+    this.resetImage();
     this.formError = null;
 
     this.answers.clear();
@@ -245,6 +254,8 @@ export class QuestionsComponent
   cancelEdit(formDirective: FormGroupDirective): void {
     this.editingId = null;
     this.editingCategoryId = null;
+    this.editingImageUrl = null;
+    this.resetImage();
     this.formError = null;
     this.resetAnswers();
     formDirective.resetForm({ questionCategoryId: null, text: '', answers: this.answers.getRawValue() });
@@ -269,9 +280,21 @@ export class QuestionsComponent
     };
 
     const isEdit = this.editingId !== null;
-    const request$: Observable<unknown> = isEdit
-      ? this.api.update(this.testId, this.editingId!, command)
-      : this.api.create(this.testId, command);
+    const save$: Observable<number> = isEdit
+      ? this.api.update(this.testId, this.editingId!, command).pipe(map(() => this.editingId!))
+      : this.api.create(this.testId, command).pipe(map((created) => created.id));
+
+    // The image needs the question's id, so it goes in a second request, after the question is saved.
+    const imageFile = this.imageFile;
+    const removeImage = this.removeImage && this.editingImageUrl !== null;
+    const request$ = save$.pipe(
+      switchMap((id) => {
+        if (imageFile) {
+          return this.api.uploadImage(this.testId, id, imageFile);
+        }
+        return removeImage ? this.api.deleteImage(this.testId, id) : of(null);
+      })
+    );
 
     this.isSaving = true;
     this.formError = null;
@@ -282,6 +305,8 @@ export class QuestionsComponent
         this.toaster.success(this.translate.instant(isEdit ? 'QUESTIONS.UPDATED' : 'QUESTIONS.CREATED'));
         this.editingId = null;
         this.editingCategoryId = null;
+        this.editingImageUrl = null;
+        this.resetImage();
         this.resetAnswers();
         formDirective.resetForm({
           questionCategoryId: value.questionCategoryId,
@@ -292,6 +317,8 @@ export class QuestionsComponent
       },
       error: (err) => {
         this.isSaving = false;
+        // The question may already be saved when only the image failed, so refresh the list anyway.
+        this.loadPagedData();
         // 400 → errors under the fields (also "answers[1].text"); 404 / 409 → message above the form
         this.formError = applyServerErrors(this.form, err);
       }
@@ -312,6 +339,8 @@ export class QuestionsComponent
           if (this.editingId === question.id) {
             this.editingId = null;
             this.editingCategoryId = null;
+            this.editingImageUrl = null;
+            this.resetImage();
             this.resetAnswers();
             this.form.reset({ questionCategoryId: null, text: '', answers: this.answers.getRawValue() });
           }
@@ -322,5 +351,10 @@ export class QuestionsComponent
           this.toaster.error(getErrorMessage(err));
         }
       });
+  }
+
+  private resetImage(): void {
+    this.imageFile = null;
+    this.removeImage = false;
   }
 }

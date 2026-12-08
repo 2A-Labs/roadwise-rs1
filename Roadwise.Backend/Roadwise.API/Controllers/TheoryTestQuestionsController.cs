@@ -1,5 +1,7 @@
 using Roadwise.Application.Modules.TheoryTests.Questions.Commands.Create;
 using Roadwise.Application.Modules.TheoryTests.Questions.Commands.Delete;
+using Roadwise.Application.Modules.TheoryTests.Questions.Commands.DeleteImage;
+using Roadwise.Application.Modules.TheoryTests.Questions.Commands.UploadImage;
 using Roadwise.Application.Modules.TheoryTests.Questions.Commands.Update;
 using Roadwise.Application.Modules.TheoryTests.Questions.Queries.List;
 using Roadwise.Shared.Constants;
@@ -46,5 +48,31 @@ public class TheoryTestQuestionsController(ISender sender) : ControllerBase
     public async Task Delete(int testId, int id, CancellationToken ct)
     {
         await sender.Send(new DeleteQuestionCommand { TheoryTestId = testId, Id = id }, ct);
+    }
+
+    /// <summary>
+    /// Uploads (or replaces) the question image: multipart/form-data with one field "file" (JPG, PNG or WEBP, max 2 MB).
+    /// Returns the relative URL of the image, served by the static files middleware.
+    /// </summary>
+    [HttpPut("{id:int}/Image")]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(3 * 1024 * 1024)] // a bit above the 2 MB image limit, the rest is the multipart envelope
+    public async Task<ActionResult<object>> UploadImage(int testId, int id, IFormFile? file, CancellationToken ct)
+    {
+        await using var content = file?.OpenReadStream() ?? Stream.Null;
+        var imageUrl = await sender.Send(new UploadQuestionImageCommand
+        {
+            TheoryTestId = testId,
+            Id = id,
+            Content = content,
+            Length = file?.Length ?? 0
+        }, ct);
+        return Ok(new { imageUrl });
+    }
+
+    [HttpDelete("{id:int}/Image")]
+    public async Task DeleteImage(int testId, int id, CancellationToken ct)
+    {
+        await sender.Send(new DeleteQuestionImageCommand { TheoryTestId = testId, Id = id }, ct);
     }
 }

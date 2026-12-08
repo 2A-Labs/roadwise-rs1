@@ -6,7 +6,9 @@ export const QUESTION_CONSTRAINTS = {
   textMaxLength: 1000,
   answersMin: 2,
   answersMax: 4,
-  answerTextMaxLength: 500
+  answerTextMaxLength: 500,
+  /** QuestionEntity.Constraints.ImageMaxBytes */
+  imageMaxBytes: 2 * 1024 * 1024
 } as const;
 
 // === QUERIES (READ) ===
@@ -37,6 +39,8 @@ export interface ListQuestionsQueryDto {
   points: number;
   questionCategoryId: number;
   questionCategoryName: string;
+  /** relative URL, e.g. /uploads/questions/x.jpg (use the apiUrl pipe), or null */
+  imageUrl: string | null;
   answers: ListQuestionsAnswerDto[];
 }
 
@@ -58,4 +62,9 @@ export interface SaveQuestionCommand {
   questionCategoryId: number;
   text: string;
   answers: SaveQuestionAnswerItem[];
+}
+
+/** Response of PUT /TheoryTests/{testId}/Questions/{id}/Image */
+export interface UploadQuestionImageResponse {
+  imageUrl: string;
 }
