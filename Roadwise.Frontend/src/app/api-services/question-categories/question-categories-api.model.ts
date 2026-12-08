@@ -1,7 +1,7 @@
 import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
 import { PageResult } from '../../core/models/paging/page-result';
 
-/** Ista ograničenja kao QuestionCategoryEntity.Constraints na backendu. */
+/** Same limits as QuestionCategoryEntity.Constraints on the backend. */
 export const QUESTION_CATEGORY_CONSTRAINTS = {
   nameMaxLength: 50,
   descriptionMaxLength: 300
@@ -14,9 +14,9 @@ export const QUESTION_CATEGORY_CONSTRAINTS = {
  * Corresponds to: ListQuestionCategoriesQuery.cs
  */
 export class ListQuestionCategoriesRequest extends BasePagedQuery {
-  /** dio naziva */
+  /** part of the name */
   search?: string | null;
-  /** true = samo uključene, false = samo isključene, null = sve */
+  /** true = enabled only, false = disabled only, null = all */
   isEnabled?: boolean | null;
 }
 

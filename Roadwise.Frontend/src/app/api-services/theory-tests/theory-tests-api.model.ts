@@ -1,7 +1,7 @@
 import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
 import { PageResult } from '../../core/models/paging/page-result';
 
-/** Ista ograničenja kao TheoryTestEntity.Constraints na backendu. */
+/** Same limits as TheoryTestEntity.Constraints on the backend. */
 export const THEORY_TEST_CONSTRAINTS = {
   titleMaxLength: 100,
   descriptionMaxLength: 500,
@@ -9,7 +9,7 @@ export const THEORY_TEST_CONSTRAINTS = {
   passPercentageMax: 100
 } as const;
 
-/** Isti brojevi kao TheoryTestStatus.cs (backend ga šalje kao broj). */
+/** Same numbers as TheoryTestStatus.cs (the backend sends it as a number). */
 export enum TheoryTestStatus {
   Draft = 0,
   Published = 1,
@@ -23,9 +23,9 @@ export enum TheoryTestStatus {
  * Corresponds to: ListTheoryTestsQuery.cs
  */
 export class ListTheoryTestsRequest extends BasePagedQuery {
-  /** dio naziva */
+  /** part of the title */
   search?: string | null;
-  /** samo testovi u ovom statusu; kandidat uvijek dobija samo objavljene */
+  /** only tests in this status; a candidate always gets published ones only */
   status?: TheoryTestStatus | null;
 }
 
@@ -45,13 +45,27 @@ export interface ListTheoryTestsQueryDto {
 
 export type ListTheoryTestsResponse = PageResult<ListTheoryTestsQueryDto>;
 
+/**
+ * Response for GET /TheoryTests/{id}
+ * Corresponds to: GetTheoryTestByIdQueryDto.cs
+ */
+export interface GetTheoryTestByIdQueryDto {
+  id: number;
+  title: string;
+  description: string | null;
+  passPercentage: number;
+  status: TheoryTestStatus;
+  publishedAtUtc: string | null;
+  createdAtUtc: string;
+}
+
 // === COMMANDS (WRITE) ===
 
 /**
- * Body for POST /TheoryTests (Admin)
- * Corresponds to: CreateTheoryTestCommand.cs
+ * Body for POST /TheoryTests and PUT /TheoryTests/{id} (Admin)
+ * Corresponds to: CreateTheoryTestCommand.cs / UpdateTheoryTestCommand.cs
  */
-export interface CreateTheoryTestCommand {
+export interface SaveTheoryTestCommand {
   title: string;
   description: string | null;
   passPercentage: number;
