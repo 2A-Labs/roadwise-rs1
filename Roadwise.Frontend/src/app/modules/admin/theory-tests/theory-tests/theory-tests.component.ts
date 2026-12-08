@@ -222,6 +222,26 @@ export class TheoryTestsComponent
       });
   }
 
+  onUnpublish(test: ListTheoryTestsQueryDto): void {
+    this.dialogHelper
+      .confirm('THEORY_TESTS.UNPUBLISH_TITLE', 'THEORY_TESTS.UNPUBLISH_MESSAGE', { title: test.title })
+      .pipe(
+        filter((result) => result?.button === DialogButton.YES),
+        tap(() => this.startLoading()),
+        switchMap(() => this.api.unpublish(test.id))
+      )
+      .subscribe({
+        next: () => {
+          this.toaster.success(this.translate.instant('THEORY_TESTS.UNPUBLISHED'));
+          this.loadPagedData();
+        },
+        error: (err) => {
+          this.stopLoading();
+          this.toaster.error(getErrorMessage(err));
+        }
+      });
+  }
+
   onDelete(test: ListTheoryTestsQueryDto): void {
     this.dialogHelper
       .confirm('THEORY_TESTS.DELETE_TITLE', 'THEORY_TESTS.DELETE_MESSAGE', { title: test.title })

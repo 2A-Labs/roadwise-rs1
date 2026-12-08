@@ -230,7 +230,11 @@
     "PUBLISH_TITLE": "Objava testa",
     "PUBLISH_MESSAGE": "Objaviti test \"{{title}}\"?",
     "PUBLISHED": "Test je objavljen.",
-    "PUBLISH_NO_QUESTIONS": "Test bez pitanja se ne može objaviti"
+    "PUBLISH_NO_QUESTIONS": "Test bez pitanja se ne može objaviti",
+    "UNPUBLISH": "Povuci",
+    "UNPUBLISH_TITLE": "Povlačenje testa",
+    "UNPUBLISH_MESSAGE": "Povući test \"{{title}}\"? Kandidati ga više neće vidjeti.",
+    "UNPUBLISHED": "Test je povučen."
   },
   "QUESTIONS": {
     "TITLE": "Pitanja",
