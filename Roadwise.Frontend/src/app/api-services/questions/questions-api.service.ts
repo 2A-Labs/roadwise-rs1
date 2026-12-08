@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { buildHttpParams } from '../../core/models/build-http-params';
 import { CreatedResponse } from '../../core/models/created-response';
-import { CreateQuestionCommand, ListQuestionsRequest, ListQuestionsResponse } from './questions-api.model';
+import { ListQuestionsRequest, ListQuestionsResponse, SaveQuestionCommand } from './questions-api.model';
 
 /** Questions of one theory test, with their answers. Owner (Admin) only. */
 @Injectable({
@@ -24,7 +24,17 @@ export class QuestionsApiService {
   }
 
   /** POST /TheoryTests/{testId}/Questions → { id }; 409 if the test is published or the category is disabled */
-  create(testId: number, payload: CreateQuestionCommand): Observable<CreatedResponse> {
+  create(testId: number, payload: SaveQuestionCommand): Observable<CreatedResponse> {
     return this.http.post<CreatedResponse>(this.url(testId), payload);
+  }
+
+  /** PUT /TheoryTests/{testId}/Questions/{id} → 204; replaces the answers; 409 if the test is published */
+  update(testId: number, id: number, payload: SaveQuestionCommand): Observable<void> {
+    return this.http.put<void>(`${this.url(testId)}/${id}`, payload);
+  }
+
+  /** DELETE /TheoryTests/{testId}/Questions/{id} → 204 (soft delete, the rest are renumbered); 409 if published */
+  delete(testId: number, id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url(testId)}/${id}`);
   }
 }

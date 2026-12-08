@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -11,13 +11,13 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, Observable, switchMap, tap } from 'rxjs';
 import { QuestionsApiService } from '../../../../api-services/questions/questions-api.service';
 import {
-  CreateQuestionCommand,
   ListQuestionsQueryDto,
   ListQuestionsRequest,
-  QUESTION_CONSTRAINTS
+  QUESTION_CONSTRAINTS,
+  SaveQuestionCommand
 } from '../../../../api-services/questions/questions-api.model';
 import { QuestionCategoriesApiService } from '../../../../api-services/question-categories/question-categories-api.service';
 import {
@@ -31,6 +31,8 @@ import { applyServerErrors } from '../../../../core/forms/server-errors';
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
 import { allItemsPaging } from '../../../../core/models/paging/paging-utils';
 import { ToasterService } from '../../../../core/services/toaster.service';
+import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
+import { DialogButton } from '../../../shared/models/dialog-config.model';
 
 interface AnswerForm {
   text: FormControl<string>;
@@ -57,8 +59,9 @@ function atLeastOneCorrect(control: AbstractControl): ValidationErrors | null {
 /**
  * Questions of one theory test (/admin/theory-tests/:id/questions):
  * list with answers (correct ones marked), search and category filter,
- * and a form for adding a question with 2–4 answers. Points come from the chosen category.
- * A published test cannot get new questions (the backend returns 409), so the form is hidden.
+ * one form for adding and editing a question with 2–4 answers (points come from the chosen category),
+ * and delete with confirmation.
+ * Questions of a published test cannot be changed (the backend returns 409), so the form and actions are hidden.
  */
 @Component({
   selector: 'app-questions',
@@ -75,20 +78,31 @@ export class QuestionsComponent
   private testsApi = inject(TheoryTestsApiService);
   private categoriesApi = inject(QuestionCategoriesApiService);
   private toaster = inject(ToasterService);
+  private dialogHelper = inject(DialogHelperService);
   private translate = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
 
   readonly constraints = QUESTION_CONSTRAINTS;
-  readonly displayedColumns = ['orderNumber', 'text', 'category', 'points'];
+  readonly columns = ['orderNumber', 'text', 'category', 'points'];
+  get displayedColumns(): string[] {
+    return this.isPublished ? this.columns : [...this.columns, 'actions'];
+  }
 
   readonly testId = Number(this.route.snapshot.paramMap.get('id'));
   test: GetTheoryTestByIdQueryDto | null = null;
 
-  /** All categories for the filter; only enabled ones can be chosen for a new question. */
+  /**
+   * All categories for the filter. The form offers only enabled ones,
+   * plus the current category of the question being edited (it may stay even if it was disabled).
+   */
   categories: ListQuestionCategoriesQueryDto[] = [];
   get enabledCategories(): ListQuestionCategoriesQueryDto[] {
-    return this.categories.filter((c) => c.isEnabled);
+    return this.categories.filter((c) => c.isEnabled || c.id === this.editingCategoryId);
   }
+
+  /** null = adding a new question, a number = editing that question */
+  editingId: number | null = null;
+  private editingCategoryId: number | null = null;
 
   readonly searchControl = new FormControl<string>('', { nonNullable: true });
   readonly categoryFilter = new FormControl<number | null>(null);
@@ -101,6 +115,8 @@ export class QuestionsComponent
     }),
     answers: new FormArray<FormGroup<AnswerForm>>([], { validators: [atLeastOneCorrect] })
   });
+
+  @ViewChild('formCard') private formCard?: ElementRef<HTMLElement>;
 
   isSaving = false;
   formError: string | null = null;
@@ -209,6 +225,31 @@ export class QuestionsComponent
     }
   }
 
+  /** Fills the form with the row's data (answers included); the same form is then sent as PUT. */
+  onEdit(question: ListQuestionsQueryDto): void {
+    this.editingId = question.id;
+    this.editingCategoryId = question.questionCategoryId;
+    this.formError = null;
+
+    this.answers.clear();
+    question.answers.forEach(() => this.answers.push(this.createAnswer()));
+    this.form.reset({
+      questionCategoryId: question.questionCategoryId,
+      text: question.text,
+      answers: question.answers.map((a) => ({ text: a.text, isCorrect: a.isCorrect }))
+    });
+    // The admin layout scrolls its own container, not the window, so scroll the form itself into view.
+    this.formCard?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  cancelEdit(formDirective: FormGroupDirective): void {
+    this.editingId = null;
+    this.editingCategoryId = null;
+    this.formError = null;
+    this.resetAnswers();
+    formDirective.resetForm({ questionCategoryId: null, text: '', answers: this.answers.getRawValue() });
+  }
+
   /**
    * FormGroupDirective is needed for resetForm(): reset() keeps the "submitted" state,
    * so empty required fields would turn red straight away.
@@ -221,19 +262,26 @@ export class QuestionsComponent
     }
 
     const value = this.form.getRawValue();
-    const command: CreateQuestionCommand = {
+    const command: SaveQuestionCommand = {
       questionCategoryId: value.questionCategoryId!,
       text: value.text.trim(),
       answers: value.answers.map((a) => ({ text: a.text.trim(), isCorrect: a.isCorrect }))
     };
 
+    const isEdit = this.editingId !== null;
+    const request$: Observable<unknown> = isEdit
+      ? this.api.update(this.testId, this.editingId!, command)
+      : this.api.create(this.testId, command);
+
     this.isSaving = true;
     this.formError = null;
 
-    this.api.create(this.testId, command).subscribe({
+    request$.subscribe({
       next: () => {
         this.isSaving = false;
-        this.toaster.success(this.translate.instant('QUESTIONS.CREATED'));
+        this.toaster.success(this.translate.instant(isEdit ? 'QUESTIONS.UPDATED' : 'QUESTIONS.CREATED'));
+        this.editingId = null;
+        this.editingCategoryId = null;
         this.resetAnswers();
         formDirective.resetForm({
           questionCategoryId: value.questionCategoryId,
@@ -248,5 +296,31 @@ export class QuestionsComponent
         this.formError = applyServerErrors(this.form, err);
       }
     });
+  }
+
+  onDelete(question: ListQuestionsQueryDto): void {
+    this.dialogHelper
+      .confirm('QUESTIONS.DELETE_TITLE', 'QUESTIONS.DELETE_MESSAGE', { number: question.orderNumber })
+      .pipe(
+        filter((result) => result?.button === DialogButton.YES),
+        tap(() => this.startLoading()),
+        switchMap(() => this.api.delete(this.testId, question.id))
+      )
+      .subscribe({
+        next: () => {
+          this.toaster.success(this.translate.instant('QUESTIONS.DELETED'));
+          if (this.editingId === question.id) {
+            this.editingId = null;
+            this.editingCategoryId = null;
+            this.resetAnswers();
+            this.form.reset({ questionCategoryId: null, text: '', answers: this.answers.getRawValue() });
+          }
+          this.loadPagedData();
+        },
+        error: (err) => {
+          this.stopLoading();
+          this.toaster.error(getErrorMessage(err));
+        }
+      });
   }
 }
