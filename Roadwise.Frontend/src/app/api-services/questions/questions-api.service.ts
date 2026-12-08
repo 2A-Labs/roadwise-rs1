@@ -4,7 +4,12 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { buildHttpParams } from '../../core/models/build-http-params';
 import { CreatedResponse } from '../../core/models/created-response';
-import { ListQuestionsRequest, ListQuestionsResponse, SaveQuestionCommand } from './questions-api.model';
+import {
+  ListQuestionsRequest,
+  ListQuestionsResponse,
+  SaveQuestionCommand,
+  UploadQuestionImageResponse
+} from './questions-api.model';
 
 /** Questions of one theory test, with their answers. Owner (Admin) only. */
 @Injectable({
@@ -36,5 +41,17 @@ export class QuestionsApiService {
   /** DELETE /TheoryTests/{testId}/Questions/{id} → 204 (soft delete, the rest are renumbered); 409 if published */
   delete(testId: number, id: number): Observable<void> {
     return this.http.delete<void>(`${this.url(testId)}/${id}`);
+  }
+
+  /** PUT /TheoryTests/{testId}/Questions/{id}/Image (multipart, field "file") → { imageUrl }; replaces the old image */
+  uploadImage(testId: number, id: number, file: File): Observable<UploadQuestionImageResponse> {
+    const body = new FormData();
+    body.append('file', file);
+    return this.http.put<UploadQuestionImageResponse>(`${this.url(testId)}/${id}/Image`, body);
+  }
+
+  /** DELETE /TheoryTests/{testId}/Questions/{id}/Image → 204 (the file is deleted too) */
+  deleteImage(testId: number, id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url(testId)}/${id}/Image`);
   }
 }

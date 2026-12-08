@@ -25,6 +25,11 @@ public class QuestionEntity : BaseEntity
     /// <summary>Position of the question inside its test (1, 2, 3...).</summary>
     public int OrderNumber { get; set; }
 
+    /// <summary>
+    /// Optional image (e.g. a traffic sign), as the relative URL returned by IFileStorage, e.g. /uploads/questions/x.jpg.
+    /// </summary>
+    public string? ImagePath { get; set; }
+
     public ICollection<AnswerEntity> Answers { get; set; } = new List<AnswerEntity>();
 
     public static class Constraints
@@ -32,5 +37,7 @@ public class QuestionEntity : BaseEntity
         public const int TextMaxLength = 1000;
         public const int AnswersMin = 2;
         public const int AnswersMax = 4;
+        public const int ImagePathMaxLength = 300;
+        public const long ImageMaxBytes = 2 * 1024 * 1024; // 2 MB
     }
 }

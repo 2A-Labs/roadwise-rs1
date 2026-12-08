@@ -14,6 +14,9 @@ public sealed class QuestionConfiguration : IEntityTypeConfiguration<QuestionEnt
             .IsRequired()
             .HasMaxLength(QuestionEntity.Constraints.TextMaxLength);
 
+        b.Property(x => x.ImagePath)
+            .HasMaxLength(QuestionEntity.Constraints.ImagePathMaxLength);
+
         // Questions are always read per test, in their order.
         b.HasIndex(x => new { x.TheoryTestId, x.OrderNumber });
 

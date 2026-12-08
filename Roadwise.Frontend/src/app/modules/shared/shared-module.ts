@@ -14,6 +14,7 @@ import { CurrencySelectorComponent } from './components/currency-selector/curren
 import { AppHeaderComponent } from './components/app-header/app-header.component';
 import { MoneyPipe } from './pipes/money.pipe';
 import { ApiUrlPipe } from './pipes/api-url.pipe';
+import { ImageDropZoneComponent } from './components/image-drop-zone/image-drop-zone.component';
 
 
 
@@ -27,7 +28,8 @@ import { ApiUrlPipe } from './pipes/api-url.pipe';
     CurrencySelectorComponent,
     AppHeaderComponent,
     MoneyPipe,
-    ApiUrlPipe
+    ApiUrlPipe,
+    ImageDropZoneComponent
   ],
   imports: [
     CommonModule,
@@ -54,6 +56,7 @@ import { ApiUrlPipe } from './pipes/api-url.pipe';
     AppHeaderComponent,
     MoneyPipe,
     ApiUrlPipe,
+    ImageDropZoneComponent,
     materialModules
   ]
 })
