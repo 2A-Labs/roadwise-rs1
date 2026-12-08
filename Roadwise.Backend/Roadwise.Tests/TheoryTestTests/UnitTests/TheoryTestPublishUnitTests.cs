@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Time.Testing;
 using Roadwise.Application.Common.Exceptions;
-using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Publish;
+using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.PublishTest;
 using Roadwise.Domain.Entities.TheoryTests;
 
 namespace Roadwise.Tests.TheoryTestTests.UnitTests;
