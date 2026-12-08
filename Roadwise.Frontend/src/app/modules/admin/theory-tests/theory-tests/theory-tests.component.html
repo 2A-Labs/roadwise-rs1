@@ -140,6 +140,14 @@
                 <mat-icon>edit_off</mat-icon>
               </button>
             }
+            @if (canEdit(t)) {
+              <!-- span: a disabled button shows no tooltip -->
+              <span [matTooltip]="(canPublish(t) ? 'THEORY_TESTS.PUBLISH' : 'THEORY_TESTS.PUBLISH_NO_QUESTIONS') | translate">
+                <button mat-icon-button color="primary" type="button" [disabled]="!canPublish(t)" (click)="onPublish(t)">
+                  <mat-icon>publish</mat-icon>
+                </button>
+              </span>
+            }
             <button mat-icon-button color="warn" type="button" (click)="onDelete(t)" [matTooltip]="'COMMON.DELETE' | translate">
               <mat-icon>delete</mat-icon>
             </button>
