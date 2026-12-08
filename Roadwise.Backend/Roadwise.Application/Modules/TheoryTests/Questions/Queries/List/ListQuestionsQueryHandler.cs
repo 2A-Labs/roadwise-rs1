@@ -34,6 +34,7 @@ public sealed class ListQuestionsQueryHandler(IAppDbContext ctx)
                 QuestionCategoryId = x.QuestionCategoryId,
                 // IgnoreQueryFilters is not needed: a category in use cannot be deleted (see DeleteQuestionCategoryCommandHandler).
                 QuestionCategoryName = x.QuestionCategory!.Name,
+                ImageUrl = x.ImagePath,
                 Answers = x.Answers
                     .OrderBy(a => a.OrderNumber)
                     .Select(a => new ListQuestionsAnswerDto
