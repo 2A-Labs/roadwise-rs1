@@ -230,7 +230,11 @@
     "PUBLISH_TITLE": "Publish test",
     "PUBLISH_MESSAGE": "Publish test \"{{title}}\"?",
     "PUBLISHED": "The test has been published.",
-    "PUBLISH_NO_QUESTIONS": "A test without questions cannot be published"
+    "PUBLISH_NO_QUESTIONS": "A test without questions cannot be published",
+    "UNPUBLISH": "Unpublish",
+    "UNPUBLISH_TITLE": "Unpublish test",
+    "UNPUBLISH_MESSAGE": "Unpublish test \"{{title}}\"? Candidates will no longer see it.",
+    "UNPUBLISHED": "The test has been unpublished."
   },
   "QUESTIONS": {
     "TITLE": "Questions",
