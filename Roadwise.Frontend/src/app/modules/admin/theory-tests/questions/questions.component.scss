@@ -144,3 +144,11 @@ table {
   text-align: center;
   color: admin-page.$text-secondary;
 }
+
+.form-actions {
+  gap: 8px;
+}
+
+tr.editing {
+  background: rgba(63, 81, 181, 0.06);
+}
