@@ -225,7 +225,12 @@
     "DELETE_TITLE": "Delete test",
     "DELETE_MESSAGE": "Are you sure you want to delete the test “{{title}}”? Candidates will no longer see it, and existing results are kept.",
     "PUBLISHED_NO_EDIT": "A published test cannot be edited. Unpublish it first.",
-    "QUESTIONS": "Questions"
+    "QUESTIONS": "Questions",
+    "PUBLISH": "Publish",
+    "PUBLISH_TITLE": "Publish test",
+    "PUBLISH_MESSAGE": "Publish test \"{{title}}\"?",
+    "PUBLISHED": "The test has been published.",
+    "PUBLISH_NO_QUESTIONS": "A test without questions cannot be published"
   },
   "QUESTIONS": {
     "TITLE": "Questions",
@@ -256,7 +261,6 @@
   "IMAGE_UPLOAD": {
     "DROP_HERE": "Drag an image here or click to choose one",
     "RULES": "JPG, PNG or WEBP, at most {{mb}} MB.",
-    "PREVIEW": "Preview: the image is sent when you save",
     "CANCEL_FILE": "Cancel selection",
     "REPLACE_HINT": "Drag a new image or click to replace it.",
     "REMOVE": "Remove image",

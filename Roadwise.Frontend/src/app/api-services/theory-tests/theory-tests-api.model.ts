@@ -41,6 +41,8 @@ export interface ListTheoryTestsQueryDto {
   status: TheoryTestStatus;
   publishedAtUtc: string | null;
   createdAtUtc: string;
+  /** a test without questions cannot be published */
+  questionCount: number;
 }
 
 export type ListTheoryTestsResponse = PageResult<ListTheoryTestsQueryDto>;

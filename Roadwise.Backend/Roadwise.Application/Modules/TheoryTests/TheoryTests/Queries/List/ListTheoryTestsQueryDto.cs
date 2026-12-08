@@ -11,4 +11,7 @@ public sealed class ListTheoryTestsQueryDto
     public required TheoryTestStatus Status { get; init; }
     public DateTime? PublishedAtUtc { get; init; }
     public required DateTime CreatedAtUtc { get; init; }
+
+    /// <summary>Number of questions; a test without questions cannot be published.</summary>
+    public required int QuestionCount { get; init; }
 }

@@ -35,7 +35,8 @@ public sealed class ListTheoryTestsQueryHandler(IAppDbContext ctx, IAppCurrentUs
                 PassPercentage = x.PassPercentage,
                 Status = x.Status,
                 PublishedAtUtc = x.PublishedAtUtc,
-                CreatedAtUtc = x.CreatedAtUtc
+                CreatedAtUtc = x.CreatedAtUtc,
+                QuestionCount = ctx.Questions.Count(q => q.TheoryTestId == x.Id)
             });
 
         return await PageResult<ListTheoryTestsQueryDto>.FromQueryableAsync(projectedQuery, request.Paging, ct);
