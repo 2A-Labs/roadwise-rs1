@@ -199,7 +199,9 @@
     "UPDATED": "The category was saved.",
     "DELETED": "The category was deleted.",
     "DELETE_TITLE": "Delete category",
-    "DELETE_MESSAGE": "Are you sure you want to delete the category “{{name}}”?"
+    "DELETE_MESSAGE": "Are you sure you want to delete the category “{{name}}”?",
+    "POINTS": "Points",
+    "POINTS_HINT": "Per question, 1–5."
   },
   "THEORY_TESTS": {
     "TITLE": "Theory tests",
@@ -222,7 +224,28 @@
     "DELETED": "The test was deleted.",
     "DELETE_TITLE": "Delete test",
     "DELETE_MESSAGE": "Are you sure you want to delete the test “{{title}}”? Candidates will no longer see it, and existing results are kept.",
-    "PUBLISHED_NO_EDIT": "A published test cannot be edited. Unpublish it first."
+    "PUBLISHED_NO_EDIT": "A published test cannot be edited. Unpublish it first.",
+    "QUESTIONS": "Questions"
+  },
+  "QUESTIONS": {
+    "TITLE": "Questions",
+    "SUBTITLE": "Total questions: {{count}}. Each question has 2–4 answers, at least one of them correct.",
+    "ADD_TITLE": "New question",
+    "CATEGORY": "Category",
+    "NO_ENABLED_CATEGORIES": "There are no enabled categories. Enable or add a category.",
+    "POINTS": "Points",
+    "POINTS_HINT": "The question gets the points of its category.",
+    "TEXT": "Question text",
+    "ANSWERS": "Answers",
+    "ANSWER": "Answer",
+    "CORRECT": "Correct",
+    "ADD_ANSWER": "Add answer",
+    "NO_CORRECT_ANSWER": "Mark at least one answer as correct.",
+    "ADD": "Add question",
+    "CREATED": "The question was added.",
+    "NO_DATA": "The test has no questions yet",
+    "PUBLISHED_NO_ADD": "The test is published, so no questions can be added. Unpublish it first.",
+    "POINTS_COUNT": "{{points}} pts"
   },
   "COMMON": {
     "YES": "Yes",

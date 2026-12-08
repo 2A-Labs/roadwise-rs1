@@ -36,6 +36,13 @@
         <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
       </mat-form-field>
 
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'QUESTION_CATEGORIES.POINTS' | translate }}</mat-label>
+        <input matInput type="number" formControlName="points" [min]="constraints.pointsMin" [max]="constraints.pointsMax" />
+        <mat-hint>{{ 'QUESTION_CATEGORIES.POINTS_HINT' | translate }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="form.controls.points" /></mat-error>
+      </mat-form-field>
+
       <mat-slide-toggle formControlName="isEnabled" class="enabled-toggle">
         {{ 'QUESTION_CATEGORIES.ENABLED' | translate }}
       </mat-slide-toggle>
@@ -95,6 +102,11 @@
         <ng-container matColumnDef="description">
           <th mat-header-cell *matHeaderCellDef>{{ 'QUESTION_CATEGORIES.DESCRIPTION' | translate }}</th>
           <td mat-cell *matCellDef="let c" class="description">{{ c.description || '—' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="points">
+          <th mat-header-cell *matHeaderCellDef>{{ 'QUESTION_CATEGORIES.POINTS' | translate }}</th>
+          <td mat-cell *matCellDef="let c">{{ c.points }}</td>
         </ng-container>
 
         <ng-container matColumnDef="isEnabled">

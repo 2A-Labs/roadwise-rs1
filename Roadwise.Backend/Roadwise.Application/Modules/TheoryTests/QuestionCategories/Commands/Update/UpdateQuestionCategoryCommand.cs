@@ -8,5 +8,8 @@ public sealed class UpdateQuestionCategoryCommand : IRequest<Unit>
 
     public string Name { get; set; } = string.Empty;
     public string? Description { get; set; }
+
+    /// <summary>Points every question of this category is worth (1–5).</summary>
+    public int Points { get; set; }
     public bool IsEnabled { get; set; }
 }

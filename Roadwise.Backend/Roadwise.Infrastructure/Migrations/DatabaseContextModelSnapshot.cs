@@ -368,6 +368,44 @@ namespace Roadwise.Infrastructure.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.AnswerEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsCorrect")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("OrderNumber")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("Answers", (string)null);
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.QuestionCategoryEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -397,6 +435,9 @@ namespace Roadwise.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Name")
@@ -413,7 +454,8 @@ namespace Roadwise.Infrastructure.Migrations
                             Description = "Opća pravila saobraćaja.",
                             IsDeleted = false,
                             IsEnabled = true,
-                            Name = "Teorija"
+                            Name = "Teorija",
+                            Points = 2
                         },
                         new
                         {
@@ -422,7 +464,8 @@ namespace Roadwise.Infrastructure.Migrations
                             Description = "Prvenstvo prolaza i redoslijed vozila.",
                             IsDeleted = false,
                             IsEnabled = true,
-                            Name = "Raskrsnice"
+                            Name = "Raskrsnice",
+                            Points = 5
                         },
                         new
                         {
@@ -431,7 +474,8 @@ namespace Roadwise.Infrastructure.Migrations
                             Description = "Znakovi opasnosti, izričitih naredbi i obavještenja.",
                             IsDeleted = false,
                             IsEnabled = true,
-                            Name = "Saobraćajni znakovi"
+                            Name = "Saobraćajni znakovi",
+                            Points = 3
                         },
                         new
                         {
@@ -440,8 +484,52 @@ namespace Roadwise.Infrastructure.Migrations
                             Description = "Postupci pri saobraćajnoj nezgodi.",
                             IsDeleted = false,
                             IsEnabled = true,
-                            Name = "Prva pomoć"
+                            Name = "Prva pomoć",
+                            Points = 1
                         });
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.QuestionEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("OrderNumber")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuestionCategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int>("TheoryTestId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestionCategoryId");
+
+                    b.HasIndex("TheoryTestId", "OrderNumber");
+
+                    b.ToTable("Questions", (string)null);
                 });
 
             modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.TheoryTestEntity", b =>
@@ -519,6 +607,36 @@ namespace Roadwise.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.AnswerEntity", b =>
+                {
+                    b.HasOne("Roadwise.Domain.Entities.TheoryTests.QuestionEntity", "Question")
+                        .WithMany("Answers")
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Question");
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.QuestionEntity", b =>
+                {
+                    b.HasOne("Roadwise.Domain.Entities.TheoryTests.QuestionCategoryEntity", "QuestionCategory")
+                        .WithMany()
+                        .HasForeignKey("QuestionCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Roadwise.Domain.Entities.TheoryTests.TheoryTestEntity", "TheoryTest")
+                        .WithMany()
+                        .HasForeignKey("TheoryTestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("QuestionCategory");
+
+                    b.Navigation("TheoryTest");
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.Finance.CurrencyEntity", b =>
                 {
                     b.Navigation("ExchangeRates");
@@ -527,6 +645,11 @@ namespace Roadwise.Infrastructure.Migrations
             modelBuilder.Entity("Roadwise.Domain.Entities.Identity.RoadwiseUserEntity", b =>
                 {
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.QuestionEntity", b =>
+                {
+                    b.Navigation("Answers");
                 });
 #pragma warning restore 612, 618
         }

@@ -199,7 +199,9 @@
     "UPDATED": "Kategorija je sačuvana.",
     "DELETED": "Kategorija je obrisana.",
     "DELETE_TITLE": "Brisanje kategorije",
-    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati kategoriju „{{name}}”?"
+    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati kategoriju „{{name}}”?",
+    "POINTS": "Bodovi",
+    "POINTS_HINT": "Po pitanju, 1–5."
   },
   "THEORY_TESTS": {
     "TITLE": "Teorijski testovi",
@@ -222,7 +224,28 @@
     "DELETED": "Test je obrisan.",
     "DELETE_TITLE": "Brisanje testa",
     "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati test „{{title}}”? Test više neće biti vidljiv kandidatima, a postojeći rezultati ostaju sačuvani.",
-    "PUBLISHED_NO_EDIT": "Objavljen test se ne može mijenjati. Prvo ga povucite."
+    "PUBLISHED_NO_EDIT": "Objavljen test se ne može mijenjati. Prvo ga povucite.",
+    "QUESTIONS": "Pitanja"
+  },
+  "QUESTIONS": {
+    "TITLE": "Pitanja",
+    "SUBTITLE": "Ukupno pitanja: {{count}}. Svako pitanje ima 2–4 odgovora, a bar jedan je tačan.",
+    "ADD_TITLE": "Novo pitanje",
+    "CATEGORY": "Kategorija",
+    "NO_ENABLED_CATEGORIES": "Nema omogućenih kategorija. Omogućite ili dodajte kategoriju.",
+    "POINTS": "Bodovi",
+    "POINTS_HINT": "Pitanje dobija bodove svoje kategorije.",
+    "TEXT": "Tekst pitanja",
+    "ANSWERS": "Odgovori",
+    "ANSWER": "Odgovor",
+    "CORRECT": "Tačan",
+    "ADD_ANSWER": "Dodaj odgovor",
+    "NO_CORRECT_ANSWER": "Označite bar jedan tačan odgovor.",
+    "ADD": "Dodaj pitanje",
+    "CREATED": "Pitanje je dodano.",
+    "NO_DATA": "Test još nema pitanja",
+    "PUBLISHED_NO_ADD": "Test je objavljen, pa mu se ne mogu dodavati pitanja. Prvo ga povucite.",
+    "POINTS_COUNT": "{{points}} b."
   },
   "COMMON": {
     "YES": "Da",
