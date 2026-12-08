@@ -1,6 +1,6 @@
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Create;
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Delete;
-using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Publish;
+using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.PublishTest;
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Update;
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Queries.GetById;
 using Roadwise.Application.Modules.TheoryTests.TheoryTests.Queries.List;
