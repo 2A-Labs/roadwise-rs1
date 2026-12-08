@@ -192,6 +192,36 @@ export class TheoryTestsComponent
     });
   }
 
+  /** Draft or unpublished, and has at least one question (the backend checks the same). */
+  canPublish(test: ListTheoryTestsQueryDto): boolean {
+    return test.status !== TheoryTestStatus.Published && test.questionCount > 0;
+  }
+
+  onPublish(test: ListTheoryTestsQueryDto): void {
+    this.dialogHelper
+      .confirm('THEORY_TESTS.PUBLISH_TITLE', 'THEORY_TESTS.PUBLISH_MESSAGE', { title: test.title })
+      .pipe(
+        filter((result) => result?.button === DialogButton.YES),
+        tap(() => this.startLoading()),
+        switchMap(() => this.api.publish(test.id))
+      )
+      .subscribe({
+        next: () => {
+          this.toaster.success(this.translate.instant('THEORY_TESTS.PUBLISHED'));
+          // a published test cannot be edited, so close its form
+          if (this.editingId === test.id) {
+            this.editingId = null;
+            this.form.reset(EMPTY_FORM);
+          }
+          this.loadPagedData();
+        },
+        error: (err) => {
+          this.stopLoading();
+          this.toaster.error(getErrorMessage(err));
+        }
+      });
+  }
+
   onDelete(test: ListTheoryTestsQueryDto): void {
     this.dialogHelper
       .confirm('THEORY_TESTS.DELETE_TITLE', 'THEORY_TESTS.DELETE_MESSAGE', { title: test.title })

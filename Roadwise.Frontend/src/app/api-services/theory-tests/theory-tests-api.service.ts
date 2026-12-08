@@ -43,6 +43,11 @@ export class TheoryTestsApiService {
     return this.http.put<void>(`${this.baseUrl}/${id}`, payload);
   }
 
+  /** POST /TheoryTests/{id}/Publish (Admin) → 204; 404; 409 if already published or it has no questions */
+  publish(id: number): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/${id}/Publish`, null);
+  }
+
   /** DELETE /TheoryTests/{id} (Admin) → 204 (soft delete, allowed in every status) */
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
