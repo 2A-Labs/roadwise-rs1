@@ -1,4 +1,6 @@
 using Roadwise.Application.Modules.TheoryTests.Questions.Commands.Create;
+using Roadwise.Application.Modules.TheoryTests.Questions.Commands.Delete;
+using Roadwise.Application.Modules.TheoryTests.Questions.Commands.Update;
 using Roadwise.Application.Modules.TheoryTests.Questions.Queries.List;
 using Roadwise.Shared.Constants;
 
@@ -28,5 +30,21 @@ public class TheoryTestQuestionsController(ISender sender) : ControllerBase
         command.TheoryTestId = testId;
         int id = await sender.Send(command, ct);
         return Ok(new { id });
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task Update(int testId, int id, UpdateQuestionCommand command, CancellationToken ct)
+    {
+        // Ids from the route win over anything in the body.
+        command.TheoryTestId = testId;
+        command.Id = id;
+        await sender.Send(command, ct);
+        // no return -> 204 No Content
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task Delete(int testId, int id, CancellationToken ct)
+    {
+        await sender.Send(new DeleteQuestionCommand { TheoryTestId = testId, Id = id }, ct);
     }
 }

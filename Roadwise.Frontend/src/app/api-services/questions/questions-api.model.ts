@@ -44,18 +44,18 @@ export type ListQuestionsResponse = PageResult<ListQuestionsQueryDto>;
 
 // === COMMANDS (WRITE) ===
 
-/** Corresponds to: CreateQuestionAnswerItem (CreateQuestionCommand.cs) */
-export interface CreateQuestionAnswerItem {
+/** Corresponds to: CreateQuestionAnswerItem / UpdateQuestionAnswerItem */
+export interface SaveQuestionAnswerItem {
   text: string;
   isCorrect: boolean;
 }
 
 /**
- * Body for POST /TheoryTests/{testId}/Questions (Admin)
- * Corresponds to: CreateQuestionCommand.cs
+ * Body for POST /TheoryTests/{testId}/Questions and PUT /TheoryTests/{testId}/Questions/{id} (Admin)
+ * Corresponds to: CreateQuestionCommand.cs / UpdateQuestionCommand.cs
  */
-export interface CreateQuestionCommand {
+export interface SaveQuestionCommand {
   questionCategoryId: number;
   text: string;
-  answers: CreateQuestionAnswerItem[];
+  answers: SaveQuestionAnswerItem[];
 }

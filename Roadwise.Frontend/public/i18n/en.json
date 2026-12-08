@@ -245,7 +245,12 @@
     "CREATED": "The question was added.",
     "NO_DATA": "The test has no questions yet",
     "PUBLISHED_NO_ADD": "The test is published, so no questions can be added. Unpublish it first.",
-    "POINTS_COUNT": "{{points}} pts"
+    "POINTS_COUNT": "{{points}} pts",
+    "EDIT_TITLE": "Edit question",
+    "UPDATED": "The question was saved.",
+    "DELETED": "The question was deleted.",
+    "DELETE_TITLE": "Delete question",
+    "DELETE_MESSAGE": "Are you sure you want to delete question {{number}}? The remaining questions will be renumbered."
   },
   "COMMON": {
     "YES": "Yes",
