@@ -1,0 +1,61 @@
+import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
+import { PageResult } from '../../core/models/paging/page-result';
+
+/** Same limits as QuestionEntity.Constraints and AnswerEntity.Constraints on the backend. */
+export const QUESTION_CONSTRAINTS = {
+  textMaxLength: 1000,
+  answersMin: 2,
+  answersMax: 4,
+  answerTextMaxLength: 500
+} as const;
+
+// === QUERIES (READ) ===
+
+/**
+ * Query parameters for GET /TheoryTests/{testId}/Questions (Admin)
+ * Corresponds to: ListQuestionsQuery.cs (the test id goes in the URL)
+ */
+export class ListQuestionsRequest extends BasePagedQuery {
+  /** part of the question text */
+  search?: string | null;
+  /** only questions of this category */
+  questionCategoryId?: number | null;
+}
+
+/** Corresponds to: ListQuestionsAnswerDto (ListQuestionsQueryDto.cs) */
+export interface ListQuestionsAnswerDto {
+  id: number;
+  text: string;
+  isCorrect: boolean;
+}
+
+/** Corresponds to: ListQuestionsQueryDto.cs */
+export interface ListQuestionsQueryDto {
+  id: number;
+  orderNumber: number;
+  text: string;
+  points: number;
+  questionCategoryId: number;
+  questionCategoryName: string;
+  answers: ListQuestionsAnswerDto[];
+}
+
+export type ListQuestionsResponse = PageResult<ListQuestionsQueryDto>;
+
+// === COMMANDS (WRITE) ===
+
+/** Corresponds to: CreateQuestionAnswerItem (CreateQuestionCommand.cs) */
+export interface CreateQuestionAnswerItem {
+  text: string;
+  isCorrect: boolean;
+}
+
+/**
+ * Body for POST /TheoryTests/{testId}/Questions (Admin)
+ * Corresponds to: CreateQuestionCommand.cs
+ */
+export interface CreateQuestionCommand {
+  questionCategoryId: number;
+  text: string;
+  answers: CreateQuestionAnswerItem[];
+}

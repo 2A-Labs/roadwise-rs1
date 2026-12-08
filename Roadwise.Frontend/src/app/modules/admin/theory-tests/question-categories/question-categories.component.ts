@@ -20,6 +20,7 @@ import { DialogButton } from '../../../shared/models/dialog-config.model';
 interface QuestionCategoryForm {
   name: FormControl<string>;
   description: FormControl<string>;
+  points: FormControl<number | null>;
   isEnabled: FormControl<boolean>;
 }
 
@@ -49,7 +50,7 @@ export class QuestionCategoriesComponent
   private destroyRef = inject(DestroyRef);
 
   readonly constraints = QUESTION_CATEGORY_CONSTRAINTS;
-  readonly displayedColumns = ['name', 'description', 'isEnabled', 'actions'];
+  readonly displayedColumns = ['name', 'description', 'points', 'isEnabled', 'actions'];
 
   readonly searchControl = new FormControl<string>('', { nonNullable: true });
   readonly enabledFilter = new FormControl<boolean | null>(null);
@@ -62,6 +63,13 @@ export class QuestionCategoriesComponent
     description: new FormControl('', {
       nonNullable: true,
       validators: [Validators.maxLength(QUESTION_CATEGORY_CONSTRAINTS.descriptionMaxLength)]
+    }),
+    points: new FormControl<number | null>(null, {
+      validators: [
+        Validators.required,
+        Validators.min(QUESTION_CATEGORY_CONSTRAINTS.pointsMin),
+        Validators.max(QUESTION_CATEGORY_CONSTRAINTS.pointsMax)
+      ]
     }),
     isEnabled: new FormControl(true, { nonNullable: true })
   });
@@ -118,6 +126,7 @@ export class QuestionCategoriesComponent
     this.form.reset({
       name: category.name,
       description: category.description ?? '',
+      points: category.points,
       isEnabled: category.isEnabled
     });
   }
@@ -125,7 +134,7 @@ export class QuestionCategoriesComponent
   cancelEdit(formDirective: FormGroupDirective): void {
     this.editingId = null;
     this.formError = null;
-    formDirective.resetForm({ name: '', description: '', isEnabled: true });
+    formDirective.resetForm({ name: '', description: '', points: null, isEnabled: true });
   }
 
   /**
@@ -142,6 +151,7 @@ export class QuestionCategoriesComponent
     const command: SaveQuestionCategoryCommand = {
       name: value.name.trim(),
       description: value.description.trim() || null,
+      points: value.points!,
       isEnabled: value.isEnabled
     };
 
@@ -156,7 +166,7 @@ export class QuestionCategoriesComponent
         this.isSaving = false;
         this.toaster.success(this.translate.instant(isEdit ? 'QUESTION_CATEGORIES.UPDATED' : 'QUESTION_CATEGORIES.CREATED'));
         this.editingId = null;
-        formDirective.resetForm({ name: '', description: '', isEnabled: true });
+        formDirective.resetForm({ name: '', description: '', points: null, isEnabled: true });
         this.loadPagedData();
       },
       error: (err) => {
@@ -180,7 +190,7 @@ export class QuestionCategoriesComponent
           this.toaster.success(this.translate.instant('QUESTION_CATEGORIES.DELETED'));
           if (this.editingId === category.id) {
             this.editingId = null;
-            this.form.reset({ name: '', description: '', isEnabled: true });
+            this.form.reset({ name: '', description: '', points: null, isEnabled: true });
           }
           this.loadPagedData();
         },
