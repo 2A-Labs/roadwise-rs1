@@ -454,6 +454,12 @@
     "NEW_SUBTITLE": "Kandidat se može prijaviti ovim emailom i lozinkom.",
     "SAVE": "Dodaj kandidata",
     "CANCEL": "Odustani",
-    "CREATED": "Kandidat je dodan."
+    "CREATED": "Kandidat je dodan.",
+    "LIST_TITLE": "Kandidati",
+    "SEARCH": "Pretraga po imenu ili emailu",
+    "NO_DATA": "Nema kandidata za prikaz",
+    "NAME": "Ime i prezime",
+    "CREATED_AT": "Dodan",
+    "BACK_TO_LIST": "Nazad na kandidate"
   }
 }

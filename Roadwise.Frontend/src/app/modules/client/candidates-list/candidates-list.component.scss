@@ -1,0 +1,29 @@
+.candidates-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.search {
+  width: 100%;
+}
+
+table {
+  width: 100%;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.error-message {
+  color: #c62828;
+}

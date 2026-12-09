@@ -7,6 +7,8 @@ import {ClientHomeComponent} from './client-home/client-home.component';
 import {InstructorHomeComponent} from './instructor-home/instructor-home.component';
 import {CandidateHomeComponent} from './candidate-home/candidate-home.component';
 import {CreateCandidateComponent} from './create-candidate/create-candidate.component';
+import {CandidatesListComponent} from './candidates-list/candidates-list.component';
+import {CandidateDetailsComponent} from './candidate-details/candidate-details.component';
 import {AccountModule} from '../account/account-module';
 
 
@@ -16,7 +18,9 @@ import {AccountModule} from '../account/account-module';
     ClientHomeComponent,
     InstructorHomeComponent,
     CandidateHomeComponent,
-    CreateCandidateComponent
+    CreateCandidateComponent,
+    CandidatesListComponent,
+    CandidateDetailsComponent
   ],
   imports: [
     SharedModule,
