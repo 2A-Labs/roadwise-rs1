@@ -496,5 +496,13 @@
     "SAVE": "Dodaj paket",
     "NO_DATA": "Nema paketa za prikaz",
     "CREATED": "Paket je dodan."
+  },
+  "ENROLLMENTS": {
+    "TITLE": "Paketi obuke",
+    "NONE": "Kandidat još nije upisan ni u jedan paket.",
+    "ENROLLED_AT": "upisan",
+    "PACKAGE": "Paket",
+    "ENROLL": "Upiši u paket",
+    "CREATED": "Kandidat je upisan."
   }
 }

@@ -1,6 +1,8 @@
-using Roadwise.Application.Modules.Candidates.Commands.Create;
+﻿using Roadwise.Application.Modules.Candidates.Commands.Create;
 using Roadwise.Application.Modules.Candidates.Queries.GetById;
 using Roadwise.Application.Modules.Candidates.Queries.List;
+using Roadwise.Application.Modules.Training.Enrollments.Commands.Create;
+using Roadwise.Application.Modules.Training.Enrollments.Queries.ListForCandidate;
 using Roadwise.Shared.Constants;
 
 namespace Roadwise.API.Controllers;
@@ -32,5 +34,23 @@ public class CandidatesController(ISender sender) : ControllerBase
     {
         int id = await sender.Send(command, ct);
         return CreatedAtAction(nameof(GetById), new { id }, new { id });
+    }
+
+    /// <summary>Packages the candidate is enrolled in.</summary>
+    [HttpGet("{id:int}/enrollments")]
+    public async Task<List<ListCandidateEnrollmentsQueryDto>> ListEnrollments(int id, CancellationToken ct)
+    {
+        var result = await sender.Send(new ListCandidateEnrollmentsQuery { CandidateId = id }, ct);
+        return result;
+    }
+
+    /// <summary>Enrolls the candidate in a training package.</summary>
+    [HttpPost("{id:int}/enrollments")]
+    public async Task<ActionResult<int>> Enroll(int id, CreateEnrollmentCommand command, CancellationToken ct)
+    {
+        // Id from the route wins over anything in the body.
+        command.CandidateId = id;
+        int enrollmentId = await sender.Send(command, ct);
+        return StatusCode(StatusCodes.Status201Created, new { id = enrollmentId });
     }
 }
