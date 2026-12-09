@@ -496,5 +496,13 @@
     "SAVE": "Add package",
     "NO_DATA": "No packages to display",
     "CREATED": "The package was added."
+  },
+  "ENROLLMENTS": {
+    "TITLE": "Training packages",
+    "NONE": "Not enrolled in any package yet.",
+    "ENROLLED_AT": "enrolled on",
+    "PACKAGE": "Package",
+    "ENROLL": "Enroll in package",
+    "CREATED": "The candidate was enrolled."
   }
 }
