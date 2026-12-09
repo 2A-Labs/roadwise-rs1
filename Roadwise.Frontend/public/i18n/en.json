@@ -160,7 +160,9 @@
       "EXCHANGE_RATES": "Exchange rates",
       "THEORY_TESTS": "THEORY TESTS",
       "TESTS": "Tests",
-      "QUESTION_CATEGORIES": "Question categories"
+      "QUESTION_CATEGORIES": "Question categories",
+      "TRAINING": "Training",
+      "LICENSE_CATEGORIES": "License categories"
     }
   },
   "ADMIN_HOME": {
@@ -448,6 +450,25 @@
     "CONFLICT": "This action conflicts with existing data.",
     "VALIDATION": "Please check the form for errors.",
     "UNKNOWN": "Unknown error occurred."
+  },
+  "LICENSE_CATEGORIES": {
+    "TITLE": "License categories",
+    "SUBTITLE": "Driving licence categories that training packages are offered for (e.g. B, C).",
+    "ADD_TITLE": "New category",
+    "EDIT_TITLE": "Edit category",
+    "NAME": "Name",
+    "DESCRIPTION": "Description",
+    "STATUS": "Status",
+    "ENABLED": "Active",
+    "DISABLED": "Inactive",
+    "NO_DATA": "No categories to display",
+    "CREATED": "The category was added.",
+    "UPDATED": "The category was saved.",
+    "DELETED": "The category was deleted.",
+    "DELETE_TITLE": "Delete category",
+    "DELETE_MESSAGE": "Are you sure you want to delete the category “{{name}}”?",
+    "MINIMUM_AGE": "Minimum age",
+    "MINIMUM_AGE_HINT": "Years, 16–24."
   },
   "CANDIDATES": {
     "NEW_TITLE": "New candidate",
