@@ -1,0 +1,30 @@
+<div class="client-home">
+  <mat-card class="client-card">
+    @if (candidate) {
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="avatar-icon">school</mat-icon>
+        <mat-card-title>{{ candidate.firstname }} {{ candidate.lastname }}</mat-card-title>
+        <mat-card-subtitle>{{ candidate.email }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p>{{ 'ACCOUNT.FIELDS.ADDRESS' | translate }}: {{ candidate.address ?? '–' }}</p>
+        <p>{{ 'ACCOUNT.FIELDS.CITY' | translate }}: {{ candidate.city ?? '–' }}</p>
+        <p>{{ 'CANDIDATES.CREATED_AT' | translate }}: {{ candidate.createdAtUtc | date: 'dd.MM.yyyy.' }}</p>
+      </mat-card-content>
+    }
+
+    @if (errorMessage) {
+      <mat-card-content>
+        <p class="error-message" role="alert">{{ errorMessage }}</p>
+      </mat-card-content>
+    }
+
+    <mat-card-actions align="end">
+      <a mat-button routerLink="/client/instructor/candidates">
+        <mat-icon>arrow_back</mat-icon>
+        {{ 'CANDIDATES.BACK_TO_LIST' | translate }}
+      </a>
+    </mat-card-actions>
+  </mat-card>
+</div>
