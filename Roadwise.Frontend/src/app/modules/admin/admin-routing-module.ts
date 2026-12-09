@@ -6,6 +6,7 @@ import { AdminHomeComponent } from './admin-home/admin-home.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
 import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.component';
+import { LicenseCategoriesComponent } from './training/license-categories/license-categories.component';
 import { QuestionCategoriesComponent } from './theory-tests/question-categories/question-categories.component';
 import { TheoryTestsComponent } from './theory-tests/theory-tests/theory-tests.component';
 import { QuestionsComponent } from './theory-tests/questions/questions.component';
@@ -42,6 +43,10 @@ const routes: Routes = [
       {
         path: 'question-categories',
         component: QuestionCategoriesComponent,
+      },
+      {
+        path: 'license-categories',
+        component: LicenseCategoriesComponent,
       },
 
       // POSTAVKE APLIKACIJE (prazna stranica – ovdje idu postavke aplikacije)

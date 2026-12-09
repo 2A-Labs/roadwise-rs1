@@ -1,5 +1,6 @@
-using Roadwise.Domain.Entities.Finance;
+﻿using Roadwise.Domain.Entities.Finance;
 using Roadwise.Domain.Entities.TheoryTests;
+using Roadwise.Domain.Entities.Training;
 
 namespace Roadwise.Application.Abstractions;
 
@@ -13,6 +14,7 @@ public interface IAppDbContext
     DbSet<CurrencyEntity> Currencies { get; }
     DbSet<ExchangeRateEntity> ExchangeRates { get; }
     DbSet<QuestionCategoryEntity> QuestionCategories { get; }
+    DbSet<LicenseCategoryEntity> LicenseCategories { get; }
     DbSet<TheoryTestEntity> TheoryTests { get; }
     DbSet<QuestionEntity> Questions { get; }
     DbSet<AnswerEntity> Answers { get; }
