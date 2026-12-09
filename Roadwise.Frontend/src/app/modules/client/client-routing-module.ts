@@ -4,6 +4,9 @@ import { ClientLayoutComponent } from './client-layout/client-layout.component';
 import { ClientHomeComponent } from './client-home/client-home.component';
 import { InstructorHomeComponent } from './instructor-home/instructor-home.component';
 import { CandidateHomeComponent } from './candidate-home/candidate-home.component';
+import { CreateCandidateComponent } from './create-candidate/create-candidate.component';
+import { CandidatesListComponent } from './candidates-list/candidates-list.component';
+import { CandidateDetailsComponent } from './candidate-details/candidate-details.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 
@@ -22,6 +25,27 @@ const routes: Routes = [
         canActivate: [myAuthGuard],
         data: myAuthData({ requireInstructor: true }),
         component: InstructorHomeComponent
+      },
+      // /client/instructor/candidates → lista kandidata
+      {
+        path: 'instructor/candidates',
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireInstructor: true }),
+        component: CandidatesListComponent
+      },
+      // /client/instructor/candidates/new (mora biti prije ':id', inače bi "new" bio id) → instruktor dodaje kandidata
+      {
+        path: 'instructor/candidates/new',
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireInstructor: true }),
+        component: CreateCandidateComponent
+      },
+      // /client/instructor/candidates/5 → detalji kandidata
+      {
+        path: 'instructor/candidates/:id',
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireInstructor: true }),
+        component: CandidateDetailsComponent
       },
       // /client/candidate → samo kandidati
       {

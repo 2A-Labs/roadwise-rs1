@@ -448,5 +448,18 @@
     "CONFLICT": "This action conflicts with existing data.",
     "VALIDATION": "Please check the form for errors.",
     "UNKNOWN": "Unknown error occurred."
+  },
+  "CANDIDATES": {
+    "NEW_TITLE": "New candidate",
+    "NEW_SUBTITLE": "The candidate can sign in with this email and password.",
+    "SAVE": "Add candidate",
+    "CANCEL": "Cancel",
+    "CREATED": "The candidate was added.",
+    "LIST_TITLE": "Candidates",
+    "SEARCH": "Search by name or email",
+    "NO_DATA": "No candidates to display",
+    "NAME": "Name",
+    "CREATED_AT": "Added on",
+    "BACK_TO_LIST": "Back to candidates"
   }
 }
