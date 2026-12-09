@@ -28,3 +28,12 @@ mat-card-actions {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+// polja forme (npr. CreateCandidateComponent) zauzimaju cijelu širinu kartice
+.full-width {
+  width: 100%;
+}
+
+.error-message {
+  color: #c62828;
+}

@@ -4,6 +4,7 @@ import { ClientLayoutComponent } from './client-layout/client-layout.component';
 import { ClientHomeComponent } from './client-home/client-home.component';
 import { InstructorHomeComponent } from './instructor-home/instructor-home.component';
 import { CandidateHomeComponent } from './candidate-home/candidate-home.component';
+import { CreateCandidateComponent } from './create-candidate/create-candidate.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 
@@ -22,6 +23,13 @@ const routes: Routes = [
         canActivate: [myAuthGuard],
         data: myAuthData({ requireInstructor: true }),
         component: InstructorHomeComponent
+      },
+      // /client/instructor/candidates/new → instruktor dodaje kandidata
+      {
+        path: 'instructor/candidates/new',
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireInstructor: true }),
+        component: CreateCandidateComponent
       },
       // /client/candidate → samo kandidati
       {

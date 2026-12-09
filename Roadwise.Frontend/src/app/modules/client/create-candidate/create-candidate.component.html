@@ -1,0 +1,64 @@
+<div class="client-home">
+  <mat-card class="client-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="avatar-icon">person_add</mat-icon>
+      <mat-card-title>{{ 'CANDIDATES.NEW_TITLE' | translate }}</mat-card-title>
+      <mat-card-subtitle>{{ 'CANDIDATES.NEW_SUBTITLE' | translate }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (errorMessage) {
+        <p class="error-message" role="alert">{{ errorMessage }}</p>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ACCOUNT.FIELDS.FIRSTNAME' | translate }}</mat-label>
+          <input matInput formControlName="firstname" />
+          <mat-error><app-fit-field-error [control]="form.controls.firstname" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ACCOUNT.FIELDS.LASTNAME' | translate }}</mat-label>
+          <input matInput formControlName="lastname" />
+          <mat-error><app-fit-field-error [control]="form.controls.lastname" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ACCOUNT.FIELDS.EMAIL' | translate }}</mat-label>
+          <input matInput formControlName="email" type="email" />
+          <mat-error><app-fit-field-error [control]="form.controls.email" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ACCOUNT.FIELDS.PASSWORD' | translate }}</mat-label>
+          <input matInput formControlName="password" type="text" autocomplete="off" />
+          <mat-hint>{{ 'ACCOUNT.FIELDS.PASSWORD_HINT' | translate: { min: passwordMinLength } }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.password" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ACCOUNT.FIELDS.ADDRESS' | translate }}</mat-label>
+          <input matInput formControlName="address" />
+          <mat-hint>{{ 'COMMON.OPTIONAL' | translate }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.address" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ACCOUNT.FIELDS.CITY' | translate }}</mat-label>
+          <input matInput formControlName="city" />
+          <mat-hint>{{ 'COMMON.OPTIONAL' | translate }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.city" /></mat-error>
+        </mat-form-field>
+
+        <mat-card-actions align="end">
+          <a mat-button routerLink="/client/instructor">{{ 'CANDIDATES.CANCEL' | translate }}</a>
+          <button mat-flat-button type="submit" [disabled]="isLoading">
+            <mat-icon>person_add</mat-icon>
+            {{ 'CANDIDATES.SAVE' | translate }}
+          </button>
+        </mat-card-actions>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
