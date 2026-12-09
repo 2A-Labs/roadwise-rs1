@@ -27,3 +27,14 @@ table {
 .error-message {
   color: #c62828;
 }
+
+.package-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 16px 0 32px;
+
+  h2 {
+    width: 100%;
+  }
+}
