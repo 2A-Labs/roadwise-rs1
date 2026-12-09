@@ -578,6 +578,99 @@ namespace Roadwise.Infrastructure.Migrations
                     b.ToTable("TheoryTests", (string)null);
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.Training.LicenseCategoryEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MinimumAge")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("LicenseCategories", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Mopedi.",
+                            IsDeleted = false,
+                            IsEnabled = true,
+                            MinimumAge = 16,
+                            Name = "AM"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Motocikli.",
+                            IsDeleted = false,
+                            IsEnabled = true,
+                            MinimumAge = 24,
+                            Name = "A"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Putnička vozila do 3.500 kg.",
+                            IsDeleted = false,
+                            IsEnabled = true,
+                            MinimumAge = 18,
+                            Name = "B"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Teretna vozila preko 3.500 kg.",
+                            IsDeleted = false,
+                            IsEnabled = true,
+                            MinimumAge = 21,
+                            Name = "C"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Autobusi.",
+                            IsDeleted = false,
+                            IsEnabled = true,
+                            MinimumAge = 24,
+                            Name = "D"
+                        });
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.Finance.ExchangeRateEntity", b =>
                 {
                     b.HasOne("Roadwise.Domain.Entities.Finance.CurrencyEntity", "Currency")

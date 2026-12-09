@@ -7,6 +7,7 @@ import {SharedModule} from '../shared/shared-module';
 import {AccountModule} from '../account/account-module';
 import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.component';
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
+import { LicenseCategoriesComponent } from './training/license-categories/license-categories.component';
 import { QuestionCategoriesComponent } from './theory-tests/question-categories/question-categories.component';
 import { TheoryTestsComponent } from './theory-tests/theory-tests/theory-tests.component';
 import { QuestionsComponent } from './theory-tests/questions/questions.component';
@@ -19,6 +20,7 @@ import { QuestionsComponent } from './theory-tests/questions/questions.component
     ExchangeRatesComponent,
     AdminSettingsComponent,
     QuestionCategoriesComponent,
+    LicenseCategoriesComponent,
     TheoryTestsComponent,
     QuestionsComponent,
   ],
