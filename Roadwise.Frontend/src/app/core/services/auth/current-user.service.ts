@@ -11,19 +11,21 @@ export class CurrentUserService {
 
   isAuthenticated = computed(() => this.auth.isAuthenticated());
   isAdmin = computed(() => this.auth.isAdmin());
-  isManager = computed(() => this.auth.isManager());
-  isEmployee = computed(() => this.auth.isEmployee());
+  isInstructor = computed(() => this.auth.isInstructor());
+  isCandidate = computed(() => this.auth.isCandidate());
 
   get snapshot() {
     return this.auth.currentUser();
   }
 
-  /** Pravilo: admin > ostali → client */
+  /** Pravilo: admin > instruktor > kandidat > korisnik bez uloge (/client) */
   getDefaultRoute(): string {
     const user = this.snapshot;
     if (!user) return '/auth/login';
 
     if (user.isAdmin) return '/admin';
+    if (user.isInstructor) return '/client/instructor';
+    if (user.isCandidate) return '/client/candidate';
     return '/client';
   }
 }
