@@ -482,5 +482,19 @@
     "NAME": "Ime i prezime",
     "CREATED_AT": "Dodan",
     "BACK_TO_LIST": "Nazad na kandidate"
+  },
+  "TRAINING_PACKAGES": {
+    "TITLE": "Paketi obuke",
+    "NEW_TITLE": "Novi paket",
+    "NAME": "Naziv",
+    "CATEGORY": "Kategorija",
+    "PRICE": "Cijena",
+    "CURRENCY": "Valuta",
+    "DRIVING_LESSONS": "Časovi vožnje",
+    "THEORY_LESSONS": "Časovi teorije",
+    "LESSONS": "Časovi vožnje / teorije",
+    "SAVE": "Dodaj paket",
+    "NO_DATA": "Nema paketa za prikaz",
+    "CREATED": "Paket je dodan."
   }
 }

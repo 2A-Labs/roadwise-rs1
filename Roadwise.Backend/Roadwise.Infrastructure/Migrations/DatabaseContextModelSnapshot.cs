@@ -671,6 +671,60 @@ namespace Roadwise.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.Training.TrainingPackageEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CurrencyId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DrivingLessons")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("LicenseCategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("TheoryLessons")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CurrencyId");
+
+                    b.HasIndex("LicenseCategoryId");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("TrainingPackages", (string)null);
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.Finance.ExchangeRateEntity", b =>
                 {
                     b.HasOne("Roadwise.Domain.Entities.Finance.CurrencyEntity", "Currency")
@@ -732,6 +786,25 @@ namespace Roadwise.Infrastructure.Migrations
                     b.Navigation("QuestionCategory");
 
                     b.Navigation("TheoryTest");
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.Training.TrainingPackageEntity", b =>
+                {
+                    b.HasOne("Roadwise.Domain.Entities.Finance.CurrencyEntity", "Currency")
+                        .WithMany()
+                        .HasForeignKey("CurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Roadwise.Domain.Entities.Training.LicenseCategoryEntity", "LicenseCategory")
+                        .WithMany()
+                        .HasForeignKey("LicenseCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Currency");
+
+                    b.Navigation("LicenseCategory");
                 });
 
             modelBuilder.Entity("Roadwise.Domain.Entities.Finance.CurrencyEntity", b =>
