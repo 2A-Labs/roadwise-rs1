@@ -160,7 +160,9 @@
       "EXCHANGE_RATES": "Kursna lista",
       "THEORY_TESTS": "TEORIJSKI TESTOVI",
       "TESTS": "Testovi",
-      "QUESTION_CATEGORIES": "Kategorije pitanja"
+      "QUESTION_CATEGORIES": "Kategorije pitanja",
+      "TRAINING": "Obuka",
+      "LICENSE_CATEGORIES": "Kategorije dozvole"
     }
   },
   "ADMIN_HOME": {
@@ -448,5 +450,24 @@
     "CONFLICT": "Ova akcija je u konfliktu sa postojećim podacima.",
     "VALIDATION": "Provjerite formu za greške.",
     "UNKNOWN": "Nepoznata greška."
+  },
+  "LICENSE_CATEGORIES": {
+    "TITLE": "Kategorije vozačke dozvole",
+    "SUBTITLE": "Kategorije za koje se nude paketi obuke (npr. B, C).",
+    "ADD_TITLE": "Nova kategorija",
+    "EDIT_TITLE": "Uredi kategoriju",
+    "NAME": "Naziv",
+    "DESCRIPTION": "Opis",
+    "STATUS": "Status",
+    "ENABLED": "Aktivna",
+    "DISABLED": "Neaktivna",
+    "NO_DATA": "Nema kategorija za prikaz",
+    "CREATED": "Kategorija je dodana.",
+    "UPDATED": "Kategorija je sačuvana.",
+    "DELETED": "Kategorija je obrisana.",
+    "DELETE_TITLE": "Brisanje kategorije",
+    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati kategoriju „{{name}}”?",
+    "MINIMUM_AGE": "Minimalna dob",
+    "MINIMUM_AGE_HINT": "Godine, 16–24."
   }
 }

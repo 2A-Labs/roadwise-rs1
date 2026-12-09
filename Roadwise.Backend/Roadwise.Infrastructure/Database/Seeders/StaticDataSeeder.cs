@@ -1,5 +1,6 @@
 ﻿using Roadwise.Domain.Entities.Finance;
 using Roadwise.Domain.Entities.TheoryTests;
+using Roadwise.Domain.Entities.Training;
 
 namespace Roadwise.Infrastructure.Database.Seeders;
 
@@ -17,6 +18,7 @@ public static class StaticDataSeeder
     {
         SeedCurrencies(modelBuilder);
         SeedQuestionCategories(modelBuilder);
+        SeedLicenseCategories(modelBuilder);
     }
 
     /// <summary>
@@ -50,6 +52,16 @@ public static class StaticDataSeeder
     /// <summary>
     /// The four question categories of the driving theory exam.
     /// </summary>
+    private static void SeedLicenseCategories(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<LicenseCategoryEntity>().HasData(
+            new LicenseCategoryEntity { Id = 1, Name = "AM", Description = "Mopedi.", MinimumAge = 16, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
+            new LicenseCategoryEntity { Id = 2, Name = "A", Description = "Motocikli.", MinimumAge = 24, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
+            new LicenseCategoryEntity { Id = 3, Name = "B", Description = "Putnička vozila do 3.500 kg.", MinimumAge = 18, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
+            new LicenseCategoryEntity { Id = 4, Name = "C", Description = "Teretna vozila preko 3.500 kg.", MinimumAge = 21, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
+            new LicenseCategoryEntity { Id = 5, Name = "D", Description = "Autobusi.", MinimumAge = 24, IsEnabled = true, CreatedAtUtc = SeedDateUtc });
+    }
+
     private static void SeedQuestionCategories(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<QuestionCategoryEntity>().HasData(
