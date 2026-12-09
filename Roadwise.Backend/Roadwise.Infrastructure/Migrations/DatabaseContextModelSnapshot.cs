@@ -578,6 +578,47 @@ namespace Roadwise.Infrastructure.Migrations
                     b.ToTable("TheoryTests", (string)null);
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.Training.EnrollmentEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CandidateId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("EnrolledAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("TrainingPackageId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TrainingPackageId");
+
+                    b.HasIndex("CandidateId", "TrainingPackageId")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("Enrollments", (string)null);
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.Training.LicenseCategoryEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -786,6 +827,25 @@ namespace Roadwise.Infrastructure.Migrations
                     b.Navigation("QuestionCategory");
 
                     b.Navigation("TheoryTest");
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.Training.EnrollmentEntity", b =>
+                {
+                    b.HasOne("Roadwise.Domain.Entities.Identity.RoadwiseUserEntity", "Candidate")
+                        .WithMany()
+                        .HasForeignKey("CandidateId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Roadwise.Domain.Entities.Training.TrainingPackageEntity", "TrainingPackage")
+                        .WithMany()
+                        .HasForeignKey("TrainingPackageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Candidate");
+
+                    b.Navigation("TrainingPackage");
                 });
 
             modelBuilder.Entity("Roadwise.Domain.Entities.Training.TrainingPackageEntity", b =>
