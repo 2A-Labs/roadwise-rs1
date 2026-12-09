@@ -134,14 +134,22 @@
       "DESCRIPTION": "Your driving lessons, tests and materials will be here.",
       "MY_PROFILE": "My profile",
       "LOGOUT": "Log out"
+    },
+    "INSTRUCTOR": {
+      "TITLE": "Welcome, instructor",
+      "DESCRIPTION": "Your driving lessons and candidates will be here."
+    },
+    "CANDIDATE": {
+      "TITLE": "Welcome, candidate",
+      "DESCRIPTION": "Your driving lessons, payments, tests and materials will be here."
     }
   },
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
     "ROLES": {
       "ADMIN": "Administrator",
-      "MANAGER": "Manager",
-      "EMPLOYEE": "Employee"
+      "INSTRUCTOR": "Instructor",
+      "CANDIDATE": "Candidate"
     },
     "MENU": {
       "HOME": "Home",

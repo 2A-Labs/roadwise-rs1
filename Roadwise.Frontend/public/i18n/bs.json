@@ -134,14 +134,22 @@
       "DESCRIPTION": "Ovdje će biti vaši termini vožnje, testovi i materijali.",
       "MY_PROFILE": "Moj profil",
       "LOGOUT": "Odjava"
+    },
+    "INSTRUCTOR": {
+      "TITLE": "Dobrodošli, instruktore",
+      "DESCRIPTION": "Ovdje će biti vaši termini vožnje i kandidati."
+    },
+    "CANDIDATE": {
+      "TITLE": "Dobrodošli, kandidate",
+      "DESCRIPTION": "Ovdje će biti vaši termini vožnje, uplate, testovi i materijali."
     }
   },
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
     "ROLES": {
       "ADMIN": "Administrator",
-      "MANAGER": "Menadžer",
-      "EMPLOYEE": "Zaposlenik"
+      "INSTRUCTOR": "Instruktor",
+      "CANDIDATE": "Kandidat"
     },
     "MENU": {
       "HOME": "Početna",

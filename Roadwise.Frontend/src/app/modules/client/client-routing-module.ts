@@ -2,17 +2,34 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ClientLayoutComponent } from './client-layout/client-layout.component';
 import { ClientHomeComponent } from './client-home/client-home.component';
+import { InstructorHomeComponent } from './instructor-home/instructor-home.component';
+import { CandidateHomeComponent } from './candidate-home/candidate-home.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
+import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 
 // Rute ispod /client (guard u app-routing-module.ts: bilo koji prijavljeni korisnik).
-// Nove stranice za Roadwise (termini, testovi, materijali...) dodaju se kao children.
+// Stranice za instruktore idu ispod 'instructor', a stranice za kandidate ispod 'candidate'.
 const routes: Routes = [
   {
     path: '',
     component: ClientLayoutComponent,
     children: [
-      // default → /client
+      // /client → korisnik bez uloge
       { path: '', component: ClientHomeComponent, pathMatch: 'full' },
+      // /client/instructor → samo instruktori
+      {
+        path: 'instructor',
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireInstructor: true }),
+        component: InstructorHomeComponent
+      },
+      // /client/candidate → samo kandidati
+      {
+        path: 'candidate',
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireCandidate: true }),
+        component: CandidateHomeComponent
+      },
       // ista stranica kao /admin/profile (deklarisana u AccountModule)
       { path: 'profile', component: MyProfileComponent },
     ]
