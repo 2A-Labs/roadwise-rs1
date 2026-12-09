@@ -78,7 +78,7 @@ export class CreateCandidateComponent extends BaseComponent {
       next: () => {
         this.stopLoading();
         this.toaster.success(this.translate.instant('CANDIDATES.CREATED'));
-        this.router.navigate(['/client/instructor']);
+        this.router.navigate(['/client/instructor/candidates']);
       },
       // npr. zauzet email (409) → poruka u banneru iznad forme
       error: (err) => this.stopLoading(applyServerErrors(this.form, err))
