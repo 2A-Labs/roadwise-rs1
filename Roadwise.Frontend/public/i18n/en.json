@@ -469,6 +469,7 @@
     "DELETE_MESSAGE": "Are you sure you want to delete the category “{{name}}”?",
     "MINIMUM_AGE": "Minimum age",
     "MINIMUM_AGE_HINT": "Years, 16–24."
+  },
   "CANDIDATES": {
     "NEW_TITLE": "New candidate",
     "NEW_SUBTITLE": "The candidate can sign in with this email and password.",
