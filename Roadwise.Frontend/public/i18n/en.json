@@ -5,12 +5,12 @@
   },
   "AUTH": {
     "LOGIN": {
-      "TITLE": "Login",
+      "TITLE": "Sign in to continue",
       "EMAIL_LABEL": "Email",
-      "EMAIL_PLACEHOLDER": "Enter email",
+      "EMAIL_PLACEHOLDER": "your@email.com",
       "PASSWORD_LABEL": "Password",
-      "PASSWORD_PLACEHOLDER": "Enter password",
-      "BUTTON": "Login",
+      "PASSWORD_PLACEHOLDER": "Enter your password",
+      "BUTTON": "Sign in",
       "LOADING": "Logging in...",
       "WELCOME_BACK": "Welcome back",
       "SUBTITLE": "Enter your credentials to access your account",
@@ -19,7 +19,7 @@
       "FORGOT_PASSWORD": "Forgot your password?",
       "OR": "or",
       "NO_ACCOUNT": "Don't have an account?",
-      "REGISTER": "Register",
+      "REGISTER": "Activate it",
       "BACK_TO_HOME": "Back to home"
     },
     "LOGOUT": {
@@ -28,15 +28,8 @@
       "REDIRECT_IN": "Redirecting in {{seconds}}s"
     },
     "REGISTER": {
-      "TAGLINE": "Create an account",
-      "TITLE": "Create an account",
-      "SUBTITLE": "Enter your details to create a new account",
-      "BUTTON": "Register",
-      "LOADING": "Registering...",
-      "OR": "or",
       "HAVE_ACCOUNT": "Already have an account?",
-      "LOGIN": "Log in",
-      "BACK_TO_HOME": "Back to home"
+      "LOGIN": "Sign in"
     },
     "FORGOT_PASSWORD": {
       "TAGLINE": "Get back into your account",
@@ -61,6 +54,16 @@
       "INVALID_LINK": "The password reset link is invalid or has expired.",
       "REQUEST_NEW": "Request a new link",
       "BACK_TO_LOGIN": "Back to login"
+    },
+    "ACTIVATE": {
+      "TAGLINE": "Invited by your driving school?",
+      "TITLE": "Activate your account",
+      "CODE": "Invitation code",
+      "CODE_PLACEHOLDER": "e.g. RW-4821",
+      "PASSWORD": "Create password",
+      "PASSWORD_PLACEHOLDER": "At least 8 characters",
+      "BUTTON": "Activate account",
+      "NOT_AVAILABLE": "Account activation is not available yet."
     }
   },
   "ACCOUNT": {
@@ -101,14 +104,6 @@
       "ADMIN_PANEL": "Admin panel",
       "LOGOUT": "Log out"
     }
-  },
-  "LANDING": {
-    "HERO_TITLE": "Your driving school in one place",
-    "HERO_DESCRIPTION": "Book driving lessons, prepare for the theory exam with tests and learning materials, and track your progress towards a driving licence.",
-    "CONTINUE": "Continue to the app",
-    "FEATURE_LESSONS": "Driving lessons",
-    "FEATURE_TESTS": "Theory tests",
-    "FEATURE_MATERIALS": "Video lessons and documents"
   },
   "CURRENCY": {
     "SELECT": "Currency for prices",
@@ -351,7 +346,8 @@
     "UNKNOWN": "Unknown",
     "N_A": "N/A",
     "OPTIONAL": "Optional",
-    "REQUIRED": "Required"
+    "REQUIRED": "Required",
+    "COMING_SOON": "This page is coming soon."
   },
   "DIALOGS": {
     "TYPES": {
@@ -482,5 +478,147 @@
     "NAME": "Name",
     "CREATED_AT": "Added on",
     "BACK_TO_LIST": "Back to candidates"
+  },
+  "CANDIDATE": {
+    "NAV": {
+      "PORTAL": "Student portal",
+      "HOME": "Home",
+      "BOOK_LESSON": "Book a lesson",
+      "THEORY": "Theory",
+      "PROGRESS": "My progress",
+      "SIGN_OUT": "Sign out"
+    },
+    "HOME": {
+      "TITLE": "Welcome",
+      "SUBTITLE": "Here's where you are with your driving course.",
+      "DRIVING_LESSONS": "Driving lessons",
+      "THEORY_MATERIAL": "Theory material",
+      "AVERAGE_SCORE": "Average test score",
+      "THEORY_EXAM": "Theory exam",
+      "NO_DATA": "No data yet",
+      "NEXT_LESSON": "Next lesson",
+      "NO_LESSONS": "No lessons booked",
+      "NOTIFICATIONS": "Notifications",
+      "NO_NOTIFICATIONS": "No notifications",
+      "CONTINUE_LEARNING": "Continue learning",
+      "NO_MATERIALS": "No lessons started",
+      "OPEN_THEORY": "Open theory",
+      "UPCOMING_LESSONS": "Upcoming lessons",
+      "BOOK_MORE": "Book more"
+    }
+  },
+  "INSTRUCTOR": {
+    "NAV": {
+      "PORTAL": "Instructor portal",
+      "HOME": "Home",
+      "PLANNER": "Planner",
+      "STUDENTS": "Students",
+      "LESSON_LOG": "Lesson log"
+    },
+    "HOME": {
+      "SUBTITLE": "Here's what's happening at your driving school today.",
+      "DAILY_OVERVIEW": "Your daily overview",
+      "LESSONS_TODAY": "Lessons today",
+      "ACTIVE_STUDENTS": "Active students",
+      "BOOKING_REQUESTS": "Booking requests",
+      "TEACHING_HOURS": "Teaching hours this week",
+      "TODAYS_LESSONS": "Today's lessons",
+      "OPEN_PLANNER": "Open planner",
+      "TIME": "Time",
+      "STUDENT": "Student",
+      "LESSON": "Lesson",
+      "CATEGORY": "Category",
+      "STATUS": "Status",
+      "NO_LESSONS_TODAY": "No lessons today",
+      "NO_REQUESTS": "No requests",
+      "STUDENTS_BY_STAGE": "Students by stage",
+      "STAGE_THEORY": "Theoretical lessons",
+      "STAGE_DRIVING": "Driving lessons",
+      "STAGE_NOT_STARTED": "Not started",
+      "STAGE_COMPLETED": "Completed"
+    },
+    "STUDENTS": {
+      "TITLE": "My students",
+      "SUBTITLE": "Open a profile to see progress, test results and lesson history.",
+      "COUNT": "Total: {{count}}",
+      "DRIVING_LESSONS": "Driving lessons",
+      "CATEGORIES": "Categories",
+      "STATUS": "Status",
+      "VIEW_PROFILE": "View profile",
+      "SHOWING": "Showing {{from}}–{{to}} of {{total}}"
+    },
+    "PROFILE": {
+      "RECORD_LESSON": "Record lesson",
+      "DRIVING_LESSONS": "Driving lessons",
+      "AVERAGE_SCORE": "Average theory score",
+      "TESTS_PASSED": "Practice tests passed",
+      "THEORY_EXAM": "Theory exam",
+      "PRACTICAL": "Practical progress",
+      "THEORY": "Theory results by area",
+      "RECENT_TESTS": "Recent tests",
+      "NO_TESTS": "No tests yet",
+      "HISTORY": "Lesson history",
+      "NO_HISTORY": "No lessons yet",
+      "DATE": "Date",
+      "LESSON": "Lesson",
+      "MANEUVERS": "Maneuvers practised",
+      "NOTE": "Instructor note",
+      "STATUS": "Status",
+      "MANEUVER_GEARS": "Starting, stopping and gears",
+      "MANEUVER_CITY": "City traffic and intersections",
+      "MANEUVER_ROUNDABOUTS": "Roundabouts",
+      "MANEUVER_PARALLEL": "Parallel parking",
+      "MANEUVER_REVERSE": "Reverse parking into a space",
+      "MANEUVER_HILL": "Hill start",
+      "MANEUVER_HIGHWAY": "Highway driving",
+      "AREA_SIGNS": "Traffic signs",
+      "AREA_RIGHT_OF_WAY": "Right of way",
+      "AREA_RULES": "Traffic rules",
+      "AREA_SAFETY": "Vehicle and safety",
+      "AREA_FIRST_AID": "First aid"
+    }
+  },
+  "OWNER": {
+    "NAV": {
+      "PORTAL": "Owner portal",
+      "DASHBOARD": "Dashboard",
+      "CANDIDATES": "Candidates",
+      "FINANCES": "Finances",
+      "LEARNING": "Learning content",
+      "INSTRUCTORS": "Instructors"
+    },
+    "HOME": {
+      "SUBTITLE": "Candidates, instructors and finances in one place.",
+      "ACTIVE": "Active candidates",
+      "PAID": "Paid this month",
+      "DEBT": "Outstanding debt",
+      "PASS_RATE": "Exam pass rate",
+      "EXAMS": "Upcoming exams",
+      "ALL_CANDIDATES": "All candidates",
+      "DATE": "Date",
+      "CANDIDATE": "Candidate",
+      "EXAM": "Exam",
+      "INSTRUCTOR": "Instructor",
+      "READINESS": "Readiness",
+      "NO_EXAMS": "No upcoming exams",
+      "OVERDUE": "Overdue payments",
+      "NO_OVERDUE": "No overdue payments",
+      "WORKLOAD": "Instructor workload this week",
+      "NO_WORKLOAD": "No lessons yet",
+      "ACTIVITY": "Recent activity",
+      "NO_ACTIVITY": "No activity yet"
+    },
+    "LEARNING": {
+      "SUBTITLE": "Question bank, practice tests and theory materials that candidates see in the app.",
+      "TAB_TESTS": "Tests & questions",
+      "TAB_MATERIALS": "Videos & documents",
+      "BANK": "Question bank",
+      "CHOOSE_TEST": "Choose a test below to see its questions.",
+      "QUESTION_COUNT": "Questions: {{count}}",
+      "IMAGE": "Image",
+      "MARK_CORRECT": "mark the correct ones",
+      "TESTS": "Practice tests",
+      "TEST_META": "Questions: {{count}} · pass {{pass}} %"
+    }
   }
 }

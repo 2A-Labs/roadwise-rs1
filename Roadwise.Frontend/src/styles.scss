@@ -5,6 +5,13 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+@use './styles/roadwise' as rw;
+
+// Redesigned parts of the app (auth pages, candidate area) have this class on their root element.
+// It is global because component styles do not reach child components.
+.rw-theme {
+  @include rw.theme;
+}
 
 html {
   @include mat.theme((

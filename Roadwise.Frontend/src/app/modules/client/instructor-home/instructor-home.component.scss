@@ -1,0 +1,35 @@
+@use '../../../../styles/roadwise' as rw;
+
+.week {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  color: rw.$muted;
+  font-size: 12px;
+  text-align: center;
+}
+
+.day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .bar {
+    flex: 1;
+    width: 26px;
+    min-height: 60px;
+    margin: 0 auto;
+    border-bottom: 2px solid #dbe1ea;
+  }
+
+  &.today {
+    color: rw.$blue;
+    font-weight: 600;
+
+    .bar {
+      border-color: rw.$blue;
+    }
+  }
+}

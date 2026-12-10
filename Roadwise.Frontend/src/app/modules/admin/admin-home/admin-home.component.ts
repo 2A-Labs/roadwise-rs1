@@ -9,8 +9,17 @@ import { CurrentUserService } from '../../../core/services/auth/current-user.ser
   selector: 'app-admin-home',
   standalone: false,
   templateUrl: './admin-home.component.html',
-  styleUrl: './admin-home.component.scss',
+  styleUrl: '../../../../styles/portal.scss',
 })
 export class AdminHomeComponent {
   protected currentUser = inject(CurrentUserService).currentUser;
+  protected readonly today = new Date();
+  protected readonly weekStart = this.dayOfWeek(0);
+  protected readonly weekEnd = this.dayOfWeek(6);
+
+  /** 0 = Monday, 6 = Sunday of the current week */
+  private dayOfWeek(day: number): Date {
+    const d = this.today;
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7) + day);
+  }
 }

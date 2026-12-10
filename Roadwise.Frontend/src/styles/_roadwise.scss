@@ -1,0 +1,35 @@
+// Roadwise design tokens (from Figma).
+// Usage: @use '<relative path>/styles/roadwise' as rw;
+
+$blue: #254edb;
+$ink: #191d27;
+$background: #f4f6fa;
+$border: #a8b5c8;
+$muted: #5a5f6b;
+$amber: #d8ad4a;
+$red: #dc2626;
+$green: #10b981;
+$black: #000;
+$white: #fff;
+
+$font: 'Poppins', Roboto, 'Helvetica Neue', sans-serif;
+
+// Applies Poppins and the brand color to an element and everything inside it,
+// Angular Material components included. Pages without this mixin keep the old look.
+@mixin theme {
+  --mat-sys-primary: #{$blue};
+  --mat-sys-on-primary: #{$white};
+  --mat-sys-error: #{$red};
+  @each $type in (body-small, body-medium, body-large, label-small, label-medium, label-large, title-small, title-medium, title-large) {
+    --mat-sys-#{$type}-font: #{$font};
+  }
+
+  font-family: $font;
+  color: $ink;
+
+  // long hints and errors push the next field down instead of overlapping it
+  .mat-mdc-form-field-hint-wrapper,
+  .mat-mdc-form-field-error-wrapper {
+    position: static;
+  }
+}

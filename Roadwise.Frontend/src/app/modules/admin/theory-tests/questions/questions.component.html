@@ -1,221 +1,229 @@
-<div class="container">
-  <!-- Header -->
-  <div class="header-card">
-    <div class="title-section">
-      <div class="title-icon"><mat-icon>help_outline</mat-icon></div>
-      <div>
-        <h1>{{ 'QUESTIONS.TITLE' | translate }}{{ test ? ': ' + test.title : '' }}</h1>
-        <p class="subtitle">{{ 'QUESTIONS.SUBTITLE' | translate: { count: totalItems } }}</p>
-      </div>
-    </div>
-    <a mat-stroked-button routerLink="/admin/theory-tests">
-      <mat-icon>arrow_back</mat-icon>
-      {{ 'COMMON.BACK' | translate }}
-    </a>
+<!-- QUESTION BANK of the chosen test -->
+<section class="card bank">
+  <div class="card-header">
+    <h2>
+      {{ test?.title }}
+      <span class="note">{{ 'OWNER.LEARNING.QUESTION_COUNT' | translate: { count: totalItems } }}</span>
+    </h2>
+    @if (test && !isPublished) {
+      <button class="button primary" type="button" (click)="onNew()">+ {{ 'QUESTIONS.ADD_TITLE' | translate }}</button>
+    }
   </div>
 
-  <!-- New question (not for a published test) -->
-  @if (isPublished) {
-    <div class="info-banner" role="status">
-      <mat-icon>lock</mat-icon>
-      <span>{{ 'QUESTIONS.PUBLISHED_NO_ADD' | translate }}</span>
+  <div class="filters">
+    <div class="search">
+      <input
+        type="search"
+        [formControl]="searchControl"
+        [placeholder]="'COMMON.SEARCH' | translate"
+        [attr.aria-label]="'COMMON.SEARCH' | translate"
+      />
+      <mat-icon>search</mat-icon>
     </div>
-  } @else {
-    <section class="section-card" #formCard>
-      <h2>{{ (editingId === null ? 'QUESTIONS.ADD_TITLE' : 'QUESTIONS.EDIT_TITLE') | translate }}</h2>
-
-      @if (formError) {
-        <div class="error-banner" role="alert">
-          <mat-icon>error</mat-icon>
-          <span>{{ formError }}</span>
-        </div>
+    <div class="pills">
+      <button type="button" [class.active]="categoryFilter.value === null" (click)="categoryFilter.setValue(null)">
+        {{ 'COMMON.ALL' | translate }}
+      </button>
+      @for (c of categories; track c.id) {
+        <button type="button" [class.active]="categoryFilter.value === c.id" (click)="categoryFilter.setValue(c.id)">
+          {{ c.name }}
+        </button>
       }
+    </div>
+  </div>
 
-      <form [formGroup]="form" #formDirective="ngForm" (ngSubmit)="save(formDirective)" class="question-form">
-        <mat-form-field appearance="outline">
-          <mat-label>{{ 'QUESTIONS.CATEGORY' | translate }}</mat-label>
-          <mat-select formControlName="questionCategoryId">
-            @for (c of enabledCategories; track c.id) {
-              <mat-option [value]="c.id">{{ c.name }} ({{ 'QUESTIONS.POINTS_COUNT' | translate: { points: c.points } }})</mat-option>
-            }
-          </mat-select>
-          @if (categories.length > 0 && enabledCategories.length === 0) {
-            <mat-hint>{{ 'QUESTIONS.NO_ENABLED_CATEGORIES' | translate }}</mat-hint>
-          }
-          @if (categories.length > 0 && enabledCategories.length > 0) {
-            <mat-hint>{{ 'QUESTIONS.POINTS_HINT' | translate }}</mat-hint>
-          }
-          <mat-error><app-fit-field-error [control]="form.controls.questionCategoryId" /></mat-error>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>{{ 'QUESTIONS.TEXT' | translate }}</mat-label>
-          <textarea matInput rows="3" formControlName="text" [maxlength]="constraints.textMaxLength"></textarea>
-          <mat-hint align="end">{{ form.controls.text.value.length }} / {{ constraints.textMaxLength }}</mat-hint>
-          <mat-error><app-fit-field-error [control]="form.controls.text" /></mat-error>
-        </mat-form-field>
-
-        <!-- Image (optional): drag and drop with a preview, uploaded after the question is saved -->
-        <div class="image-field full-width">
-          <h3>{{ 'QUESTIONS.IMAGE' | translate }}</h3>
-          <app-image-drop-zone
-            [imageUrl]="editingImageUrl"
-            [file]="imageFile"
-            (fileChange)="imageFile = $event"
-            [removed]="removeImage"
-            (removedChange)="removeImage = $event"
-            [maxBytes]="constraints.imageMaxBytes"
-          />
-        </div>
-
-        <!-- Answers: 2–4, at least one marked as correct -->
-        <div class="answers full-width" formArrayName="answers">
-          <h3>{{ 'QUESTIONS.ANSWERS' | translate }}</h3>
-
-          @for (answer of answers.controls; track answer; let i = $index) {
-            <div class="answer-row" [formGroupName]="i">
-              <mat-checkbox formControlName="isCorrect" [matTooltip]="'QUESTIONS.CORRECT' | translate">
-                {{ 'QUESTIONS.CORRECT' | translate }}
-              </mat-checkbox>
-
-              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="answer-text">
-                <mat-label>{{ 'QUESTIONS.ANSWER' | translate }} {{ i + 1 }}</mat-label>
-                <input matInput formControlName="text" [maxlength]="constraints.answerTextMaxLength" />
-                <mat-error><app-fit-field-error [control]="answer.controls.text" /></mat-error>
-              </mat-form-field>
-
-              <button
-                mat-icon-button
-                type="button"
-                (click)="removeAnswer(i)"
-                [disabled]="answers.length <= constraints.answersMin"
-                [matTooltip]="'COMMON.REMOVE' | translate"
-              >
-                <mat-icon>remove_circle_outline</mat-icon>
-              </button>
-            </div>
-          }
-
-          @if (answers.touched && answers.hasError('noCorrectAnswer')) {
-            <p class="array-error">{{ 'QUESTIONS.NO_CORRECT_ANSWER' | translate }}</p>
-          }
-
-          <button
-            mat-stroked-button
-            type="button"
-            (click)="addAnswer()"
-            [disabled]="answers.length >= constraints.answersMax"
-          >
-            <mat-icon>add</mat-icon>
-            {{ 'QUESTIONS.ADD_ANSWER' | translate }} ({{ answers.length }} / {{ constraints.answersMax }})
-          </button>
-        </div>
-
-        <div class="form-actions full-width">
-          @if (editingId !== null) {
-            <button mat-stroked-button type="button" (click)="cancelEdit(formDirective)">
-              {{ 'COMMON.CANCEL' | translate }}
-            </button>
-          }
-          <button mat-raised-button color="primary" type="submit" [disabled]="isSaving">
-            @if (isSaving) {
-              <mat-spinner diameter="18"></mat-spinner>
-            } @else {
-              <mat-icon>{{ editingId === null ? 'add' : 'save' }}</mat-icon>
-            }
-            {{ (editingId === null ? 'QUESTIONS.ADD' : 'COMMON.SAVE') | translate }}
-          </button>
-        </div>
-      </form>
-    </section>
+  @if (errorMessage) {
+    <p class="error" role="alert">
+      {{ errorMessage }}
+      <button class="button" type="button" (click)="loadPagedData()">{{ 'COMMON.RETRY' | translate }}</button>
+    </p>
   }
 
-  <!-- List -->
-  <section class="table-card">
-    <div class="table-toolbar">
-      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
-        <mat-label>{{ 'COMMON.SEARCH' | translate }}</mat-label>
-        <mat-icon matPrefix>search</mat-icon>
-        <input matInput [formControl]="searchControl" />
-      </mat-form-field>
-
-      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
-        <mat-label>{{ 'QUESTIONS.CATEGORY' | translate }}</mat-label>
-        <mat-select [formControl]="categoryFilter">
-          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
-          @for (c of categories; track c.id) {
-            <mat-option [value]="c.id">{{ c.name }}</mat-option>
+  <div class="table-scroll">
+    <table [class.loading]="isLoading">
+      <thead>
+        <tr>
+          <th>{{ 'QUESTIONS.TEXT' | translate }}</th>
+          <th>{{ 'OWNER.LEARNING.IMAGE' | translate }}</th>
+          <th>{{ 'QUESTIONS.CATEGORY' | translate }}</th>
+          <th>{{ 'QUESTIONS.POINTS' | translate }}</th>
+          @if (!isPublished) {
+            <th>{{ 'COMMON.ACTIONS' | translate }}</th>
           }
-        </mat-select>
-      </mat-form-field>
-    </div>
+        </tr>
+      </thead>
+      <tbody>
+        @for (q of items; track q.id) {
+          <tr [class.editing]="q.id === editingId">
+            <td class="question">
+              <!-- click on the question shows its image and answers -->
+              <details>
+                <summary>{{ q.orderNumber }}. {{ q.text }}</summary>
+                @if (q.imageUrl | apiUrl; as src) {
+                  <img class="question-image" [src]="src" alt="" />
+                }
+                <ul>
+                  @for (a of q.answers; track a.id) {
+                    <li [class.correct]="a.isCorrect">
+                      <mat-icon>{{ a.isCorrect ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+                      {{ a.text }}
+                    </li>
+                  }
+                </ul>
+              </details>
+            </td>
+            <td>{{ q.imageUrl ? ('COMMON.YES' | translate) : '–' }}</td>
+            <td>{{ q.questionCategoryName }}</td>
+            <td>{{ q.points }}</td>
+            @if (!isPublished) {
+              <td>
+                <button class="button icon" type="button" (click)="onEdit(q)" [matTooltip]="'COMMON.EDIT' | translate" [attr.aria-label]="'COMMON.EDIT' | translate">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button class="button icon danger" type="button" (click)="onDelete(q)" [matTooltip]="'COMMON.DELETE' | translate" [attr.aria-label]="'COMMON.DELETE' | translate">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 
-    @if (errorMessage) {
-      <div class="state">
-        <p>{{ errorMessage }}</p>
-        <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
-          <mat-icon>refresh</mat-icon>
-          {{ 'COMMON.RETRY' | translate }}
+  @if (items.length === 0 && !errorMessage) {
+    <p class="note no-data">{{ (isLoading ? 'COMMON.LOADING' : 'QUESTIONS.NO_DATA') | translate }}</p>
+  }
+
+  @if (totalPages > 1) {
+    <footer class="list-footer">
+      <span class="note">{{ 'PAGINATION.PAGE' | translate }} {{ paging.page }} {{ 'PAGINATION.OF' | translate }} {{ totalPages }}</span>
+      <div class="pages">
+        <button class="button" type="button" (click)="prevPage()" [disabled]="paging.page <= 1 || isLoading">{{ 'PAGINATION.PREVIOUS' | translate }}</button>
+        <button class="button" type="button" (click)="nextPage()" [disabled]="paging.page >= totalPages || isLoading">{{ 'PAGINATION.NEXT' | translate }}</button>
+      </div>
+    </footer>
+  }
+</section>
+
+<!-- QUESTION FORM (not for a published test) -->
+<section class="card editor" #formCard>
+  <div class="card-header">
+    <h2>{{ (editingId === null ? 'QUESTIONS.ADD_TITLE' : 'QUESTIONS.EDIT_TITLE') | translate }}</h2>
+    @if (test) {
+      <span class="badge" [class.published]="isPublished" [class.unpublished]="test.status === TestStatus.Unpublished">
+        {{
+          (isPublished
+            ? 'THEORY_TESTS.STATUS_PUBLISHED'
+            : test.status === TestStatus.Unpublished
+              ? 'THEORY_TESTS.STATUS_UNPUBLISHED'
+              : 'THEORY_TESTS.STATUS_DRAFT'
+          ) | translate
+        }}
+      </span>
+    }
+  </div>
+
+  @if (isPublished) {
+    <p class="note" role="status">{{ 'QUESTIONS.PUBLISHED_NO_ADD' | translate }}</p>
+  } @else {
+    <form [formGroup]="form" #formDirective="ngForm" (ngSubmit)="save(formDirective)">
+      @if (formError) {
+        <p class="error" role="alert">{{ formError }}</p>
+      }
+
+      <div class="field">
+        <label for="question-text">{{ 'QUESTIONS.TEXT' | translate }}</label>
+        <textarea id="question-text" rows="3" formControlName="text" [maxlength]="constraints.textMaxLength"></textarea>
+        @if (form.controls.text.touched) {
+          <span class="field-error"><app-fit-field-error [control]="form.controls.text" /></span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="question-category">{{ 'QUESTIONS.CATEGORY' | translate }}</label>
+        <select id="question-category" formControlName="questionCategoryId">
+          <option [ngValue]="null">–</option>
+          @for (c of enabledCategories; track c.id) {
+            <option [ngValue]="c.id">
+              {{ c.name }} ({{ 'QUESTIONS.POINTS_COUNT' | translate: { points: c.points } }})
+            </option>
+          }
+        </select>
+        @if (categories.length > 0) {
+          <span class="note">
+            {{ (enabledCategories.length === 0 ? 'QUESTIONS.NO_ENABLED_CATEGORIES' : 'QUESTIONS.POINTS_HINT') | translate }}
+          </span>
+        }
+        @if (form.controls.questionCategoryId.touched) {
+          <span class="field-error"><app-fit-field-error [control]="form.controls.questionCategoryId" /></span>
+        }
+      </div>
+
+      <!-- drag and drop with a preview, uploaded after the question is saved -->
+      <div class="field">
+        <span class="label">{{ 'QUESTIONS.IMAGE' | translate }}</span>
+        <app-image-drop-zone
+          [imageUrl]="editingImageUrl"
+          [file]="imageFile"
+          (fileChange)="imageFile = $event"
+          [removed]="removeImage"
+          (removedChange)="removeImage = $event"
+          [maxBytes]="constraints.imageMaxBytes"
+        />
+      </div>
+
+      <!-- 2–4 answers, at least one marked as correct -->
+      <div class="field" formArrayName="answers">
+        <span class="label">{{ 'QUESTIONS.ANSWERS' | translate }} · {{ 'OWNER.LEARNING.MARK_CORRECT' | translate }}</span>
+
+        @for (answer of answers.controls; track answer; let i = $index) {
+          <div class="answer" [formGroupName]="i" [class.correct]="answer.controls.isCorrect.value">
+            <input
+              type="checkbox"
+              formControlName="isCorrect"
+              [matTooltip]="'QUESTIONS.CORRECT' | translate"
+              [attr.aria-label]="'QUESTIONS.CORRECT' | translate"
+            />
+            <span>{{ 'ABCD'[i] }}.</span>
+            <input
+              type="text"
+              formControlName="text"
+              [maxlength]="constraints.answerTextMaxLength"
+              [attr.aria-label]="('QUESTIONS.ANSWER' | translate) + ' ' + (i + 1)"
+            />
+            <button
+              type="button"
+              class="remove"
+              (click)="removeAnswer(i)"
+              [disabled]="answers.length <= constraints.answersMin"
+              [attr.aria-label]="'COMMON.REMOVE' | translate"
+            >
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+          @if (answer.controls.text.touched) {
+            <span class="field-error"><app-fit-field-error [control]="answer.controls.text" /></span>
+          }
+        }
+
+        @if (answers.touched && answers.hasError('noCorrectAnswer')) {
+          <span class="field-error">{{ 'QUESTIONS.NO_CORRECT_ANSWER' | translate }}</span>
+        }
+
+        @if (answers.length < constraints.answersMax) {
+          <button class="button" type="button" (click)="addAnswer()">+ {{ 'QUESTIONS.ADD_ANSWER' | translate }}</button>
+        }
+      </div>
+
+      <div class="form-actions">
+        @if (editingId !== null) {
+          <button class="button" type="button" (click)="cancelEdit(formDirective)">{{ 'COMMON.CANCEL' | translate }}</button>
+        }
+        <button class="button primary" type="submit" [disabled]="isSaving">
+          {{ (editingId === null ? 'QUESTIONS.ADD' : 'COMMON.SAVE') | translate }}
         </button>
       </div>
-    } @else {
-      <table mat-table [dataSource]="items" [class.loading]="isLoading">
-        <ng-container matColumnDef="orderNumber">
-          <th mat-header-cell *matHeaderCellDef>#</th>
-          <td mat-cell *matCellDef="let q">{{ q.orderNumber }}.</td>
-        </ng-container>
-
-        <ng-container matColumnDef="text">
-          <th mat-header-cell *matHeaderCellDef>{{ 'QUESTIONS.TEXT' | translate }}</th>
-          <td mat-cell *matCellDef="let q">
-            <div class="question-text">{{ q.text }}</div>
-            @if (q.imageUrl | apiUrl; as src) {
-              <img class="question-image" [src]="src" alt="" />
-            }
-            <ul class="answer-list">
-              @for (a of q.answers; track a.id) {
-                <li [class.correct]="a.isCorrect">
-                  <mat-icon>{{ a.isCorrect ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
-                  <span>{{ a.text }}</span>
-                </li>
-              }
-            </ul>
-          </td>
-        </ng-container>
-
-        <ng-container matColumnDef="category">
-          <th mat-header-cell *matHeaderCellDef>{{ 'QUESTIONS.CATEGORY' | translate }}</th>
-          <td mat-cell *matCellDef="let q">{{ q.questionCategoryName }}</td>
-        </ng-container>
-
-        <ng-container matColumnDef="points">
-          <th mat-header-cell *matHeaderCellDef>{{ 'QUESTIONS.POINTS' | translate }}</th>
-          <td mat-cell *matCellDef="let q">{{ q.points }}</td>
-        </ng-container>
-
-        <ng-container matColumnDef="actions">
-          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
-          <td mat-cell *matCellDef="let q">
-            <button mat-icon-button type="button" (click)="onEdit(q)" [matTooltip]="'COMMON.EDIT' | translate">
-              <mat-icon>edit</mat-icon>
-            </button>
-            <button mat-icon-button color="warn" type="button" (click)="onDelete(q)" [matTooltip]="'COMMON.DELETE' | translate">
-              <mat-icon>delete</mat-icon>
-            </button>
-          </td>
-        </ng-container>
-
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns" [class.editing]="row.id === editingId"></tr>
-
-        <tr class="mat-row" *matNoDataRow>
-          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
-            {{ (isLoading ? 'COMMON.LOADING' : 'QUESTIONS.NO_DATA') | translate }}
-          </td>
-        </tr>
-      </table>
-
-      <app-fit-paginator-bar [vm]="this" />
-    }
-  </section>
-</div>
+    </form>
+  }
+</section>

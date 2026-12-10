@@ -4,6 +4,7 @@ import { ClientLayoutComponent } from './client-layout/client-layout.component';
 import { ClientHomeComponent } from './client-home/client-home.component';
 import { InstructorHomeComponent } from './instructor-home/instructor-home.component';
 import { CandidateHomeComponent } from './candidate-home/candidate-home.component';
+import { BlankPageComponent } from '../shared/components/blank-page/blank-page.component';
 import { CreateCandidateComponent } from './create-candidate/create-candidate.component';
 import { CandidatesListComponent } from './candidates-list/candidates-list.component';
 import { CandidateDetailsComponent } from './candidate-details/candidate-details.component';
@@ -53,6 +54,37 @@ const routes: Routes = [
         canActivate: [myAuthGuard],
         data: myAuthData({ requireCandidate: true }),
         component: CandidateHomeComponent
+      },
+      // empty pages linked from the sidebar
+      {
+        path: 'instructor/planner',
+        canActivate: [myAuthGuard],
+        data: { ...myAuthData({ requireInstructor: true }), titleKey: 'INSTRUCTOR.NAV.PLANNER' },
+        component: BlankPageComponent
+      },
+      {
+        path: 'instructor/lesson-log',
+        canActivate: [myAuthGuard],
+        data: { ...myAuthData({ requireInstructor: true }), titleKey: 'INSTRUCTOR.NAV.LESSON_LOG' },
+        component: BlankPageComponent
+      },
+      {
+        path: 'candidate/book-lesson',
+        canActivate: [myAuthGuard],
+        data: { ...myAuthData({ requireCandidate: true }), titleKey: 'CANDIDATE.NAV.BOOK_LESSON' },
+        component: BlankPageComponent
+      },
+      {
+        path: 'candidate/theory',
+        canActivate: [myAuthGuard],
+        data: { ...myAuthData({ requireCandidate: true }), titleKey: 'CANDIDATE.NAV.THEORY' },
+        component: BlankPageComponent
+      },
+      {
+        path: 'candidate/progress',
+        canActivate: [myAuthGuard],
+        data: { ...myAuthData({ requireCandidate: true }), titleKey: 'CANDIDATE.NAV.PROGRESS' },
+        component: BlankPageComponent
       },
       // ista stranica kao /admin/profile (deklarisana u AccountModule)
       { path: 'profile', component: MyProfileComponent },
