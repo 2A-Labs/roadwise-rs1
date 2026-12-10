@@ -1,30 +1,101 @@
-<div class="client-home">
-  <mat-card class="client-card">
-    <mat-card-header>
-      <mat-icon mat-card-avatar class="avatar-icon">directions_car</mat-icon>
-      <mat-card-title>{{ 'CLIENT.INSTRUCTOR.TITLE' | translate }}</mat-card-title>
-      <mat-card-subtitle>
-        {{ 'CLIENT.HOME.LOGGED_IN_AS' | translate: { email: currentUser()?.email } }}
-      </mat-card-subtitle>
-    </mat-card-header>
+<!-- Design only: cards show an empty state until their features (bookings, lessons) exist -->
+<div class="dashboard">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'CANDIDATE.HOME.TITLE' | translate }}</h1>
+      <p>{{ 'INSTRUCTOR.HOME.SUBTITLE' | translate }}</p>
+    </div>
+    <div class="date">
+      <strong>{{ today | date: 'EEEE, d. MMMM y.' }}</strong>
+      <span>{{ 'INSTRUCTOR.HOME.DAILY_OVERVIEW' | translate }}</span>
+    </div>
+  </header>
 
-    <mat-card-content>
-      <p>{{ 'CLIENT.INSTRUCTOR.DESCRIPTION' | translate }}</p>
-    </mat-card-content>
+  <div class="stats">
+    <article class="card stat">
+      <h2>{{ 'INSTRUCTOR.HOME.LESSONS_TODAY' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+    <article class="card stat">
+      <h2>{{ 'INSTRUCTOR.HOME.ACTIVE_STUDENTS' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+    <article class="card stat">
+      <h2>{{ 'INSTRUCTOR.HOME.BOOKING_REQUESTS' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+    <article class="card stat">
+      <h2>{{ 'INSTRUCTOR.HOME.TEACHING_HOURS' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+  </div>
 
-    <mat-card-actions align="end">
-      <a mat-flat-button routerLink="/client/instructor/candidates">
-        <mat-icon>groups</mat-icon>
-        {{ 'CANDIDATES.LIST_TITLE' | translate }}
-      </a>
-      <a mat-flat-button routerLink="/client/profile">
-        <mat-icon>manage_accounts</mat-icon>
-        {{ 'CLIENT.HOME.MY_PROFILE' | translate }}
-      </a>
-      <a mat-button routerLink="/auth/logout">
-        <mat-icon>logout</mat-icon>
-        {{ 'CLIENT.HOME.LOGOUT' | translate }}
-      </a>
-    </mat-card-actions>
-  </mat-card>
+  <div class="cards">
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'INSTRUCTOR.HOME.TODAYS_LESSONS' | translate }}</h2>
+        <a class="button" routerLink="/client/instructor/planner">{{ 'INSTRUCTOR.HOME.OPEN_PLANNER' | translate }}</a>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ 'INSTRUCTOR.HOME.TIME' | translate }}</th>
+              <th>{{ 'INSTRUCTOR.HOME.STUDENT' | translate }}</th>
+              <th>{{ 'INSTRUCTOR.HOME.LESSON' | translate }}</th>
+              <th>{{ 'INSTRUCTOR.HOME.CATEGORY' | translate }}</th>
+              <th>{{ 'INSTRUCTOR.HOME.STATUS' | translate }}</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+      <div class="empty">
+        <mat-icon>directions_car</mat-icon>
+        <p>{{ 'INSTRUCTOR.HOME.NO_LESSONS_TODAY' | translate }}</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'INSTRUCTOR.HOME.BOOKING_REQUESTS' | translate }}</h2>
+      </div>
+      <div class="empty">
+        <mat-icon>event_available</mat-icon>
+        <p>{{ 'INSTRUCTOR.HOME.NO_REQUESTS' | translate }}</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="cards narrow-left">
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'INSTRUCTOR.HOME.STUDENTS_BY_STAGE' | translate }}</h2>
+      </div>
+      @for (key of stages; track key) {
+        <div class="track-row">
+          <span>{{ key | translate }}</span>
+          <span class="note">–</span>
+          <div class="track"></div>
+        </div>
+      }
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'INSTRUCTOR.HOME.TEACHING_HOURS' | translate }}</h2>
+        <span class="note">{{ week[0] | date: 'd. MMM' }} – {{ week[6] | date: 'd. MMM' }}</span>
+      </div>
+      <div class="week">
+        @for (day of week; track day.getTime()) {
+          <div class="day" [class.today]="day.getTime() === todayStart">
+            <span>–</span>
+            <div class="bar"></div>
+            <span>{{ day | date: 'EEE' }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
 </div>

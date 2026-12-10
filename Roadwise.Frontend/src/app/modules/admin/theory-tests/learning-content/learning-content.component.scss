@@ -1,0 +1,50 @@
+@use '../../../../../styles/roadwise' as rw;
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  border-radius: 8px;
+  background: #e9eef8;
+
+  a {
+    padding: 7px 14px;
+    border-radius: 6px;
+    color: rw.$muted;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+
+    &.active {
+      background: rw.$white;
+      color: rw.$blue;
+    }
+
+    &:hover {
+      color: rw.$blue;
+    }
+  }
+}
+
+// children: question bank (left), question form (right), tests (left, below the bank)
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+
+  @media (min-width: 1200px) {
+    &.with-editor {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+
+    .tests {
+      grid-column: 1;
+    }
+  }
+}
+
+.choose {
+  padding: 40px 0;
+}

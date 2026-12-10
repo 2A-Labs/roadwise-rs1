@@ -1,0 +1,35 @@
+<div class="dashboard rw-theme">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'OWNER.NAV.LEARNING' | translate }}</h1>
+      <p>{{ 'OWNER.LEARNING.SUBTITLE' | translate }}</p>
+    </div>
+    <nav class="tabs">
+      <a routerLink="/admin/theory-tests" class="active">{{ 'OWNER.LEARNING.TAB_TESTS' | translate }}</a>
+      <a routerLink="/admin/question-categories">{{ 'ADMIN_PANEL.MENU.QUESTION_CATEGORIES' | translate }}</a>
+      <a routerLink="/admin/materials">{{ 'OWNER.LEARNING.TAB_MATERIALS' | translate }}</a>
+    </nav>
+  </header>
+
+  <div class="content-grid" [class.with-editor]="testId()">
+    @if (testId()) {
+      @for (key of [questionsKey()]; track key) {
+        <app-questions (changed)="onQuestionsChanged()" />
+      }
+    } @else {
+      <section class="card">
+        <div class="card-header">
+          <h2>{{ 'OWNER.LEARNING.BANK' | translate }}</h2>
+        </div>
+        <div class="empty choose">
+          <mat-icon>quiz</mat-icon>
+          <p>{{ 'OWNER.LEARNING.CHOOSE_TEST' | translate }}</p>
+        </div>
+      </section>
+    }
+
+    @for (key of [testsKey()]; track key) {
+      <app-theory-tests class="tests" (changed)="onTestChanged($event)" />
+    }
+  </div>
+</div>

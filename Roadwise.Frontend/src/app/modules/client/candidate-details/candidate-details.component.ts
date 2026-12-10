@@ -12,13 +12,20 @@ import { getErrorMessage } from '../../../core/interceptors/error-logging-interc
   selector: 'app-candidate-details',
   standalone: false,
   templateUrl: './candidate-details.component.html',
-  styleUrl: '../client-home/client-home.component.scss',
+  styleUrls: ['../../../../styles/portal.scss', './candidate-details.component.scss'],
 })
 export class CandidateDetailsComponent extends BaseComponent implements OnInit {
   private api = inject(CandidatesApiService);
   private route = inject(ActivatedRoute);
 
   candidate: GetCandidateByIdQueryDto | null = null;
+
+  protected readonly maneuvers = ['GEARS', 'CITY', 'ROUNDABOUTS', 'PARALLEL', 'REVERSE', 'HILL', 'HIGHWAY'].map(
+    (key) => `INSTRUCTOR.PROFILE.MANEUVER_${key}`
+  );
+  protected readonly areas = ['SIGNS', 'RIGHT_OF_WAY', 'RULES', 'SAFETY', 'FIRST_AID'].map(
+    (key) => `INSTRUCTOR.PROFILE.AREA_${key}`
+  );
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));

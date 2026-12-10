@@ -5,9 +5,9 @@
   },
   "AUTH": {
     "LOGIN": {
-      "TITLE": "Prijava",
+      "TITLE": "Prijavite se za nastavak",
       "EMAIL_LABEL": "Email",
-      "EMAIL_PLACEHOLDER": "Unesite email",
+      "EMAIL_PLACEHOLDER": "vas@email.com",
       "PASSWORD_LABEL": "Lozinka",
       "PASSWORD_PLACEHOLDER": "Unesite lozinku",
       "BUTTON": "Prijavi se",
@@ -19,7 +19,7 @@
       "FORGOT_PASSWORD": "Zaboravili ste lozinku?",
       "OR": "ili",
       "NO_ACCOUNT": "Nemate nalog?",
-      "REGISTER": "Registrujte se",
+      "REGISTER": "Aktivirajte ga",
       "BACK_TO_HOME": "Nazad na početnu"
     },
     "LOGOUT": {
@@ -28,15 +28,8 @@
       "REDIRECT_IN": "Preusmjeravanje za {{seconds}}s"
     },
     "REGISTER": {
-      "TAGLINE": "Napravite nalog",
-      "TITLE": "Registracija",
-      "SUBTITLE": "Unesite podatke za novi nalog",
-      "BUTTON": "Registruj se",
-      "LOADING": "Registracija...",
-      "OR": "ili",
       "HAVE_ACCOUNT": "Već imate nalog?",
-      "LOGIN": "Prijavite se",
-      "BACK_TO_HOME": "Nazad na početnu"
+      "LOGIN": "Prijavite se"
     },
     "FORGOT_PASSWORD": {
       "TAGLINE": "Vratite pristup svom nalogu",
@@ -61,6 +54,16 @@
       "INVALID_LINK": "Link za promjenu lozinke je nevažeći ili je istekao.",
       "REQUEST_NEW": "Zatražite novi link",
       "BACK_TO_LOGIN": "Nazad na prijavu"
+    },
+    "ACTIVATE": {
+      "TAGLINE": "Pozvala vas je autoškola?",
+      "TITLE": "Aktivirajte nalog",
+      "CODE": "Pozivni kod",
+      "CODE_PLACEHOLDER": "npr. RW-4821",
+      "PASSWORD": "Kreirajte lozinku",
+      "PASSWORD_PLACEHOLDER": "Najmanje 8 znakova",
+      "BUTTON": "Aktiviraj nalog",
+      "NOT_AVAILABLE": "Aktivacija naloga još nije dostupna."
     }
   },
   "ACCOUNT": {
@@ -101,14 +104,6 @@
       "ADMIN_PANEL": "Admin panel",
       "LOGOUT": "Odjava"
     }
-  },
-  "LANDING": {
-    "HERO_TITLE": "Autoškola na jednom mjestu",
-    "HERO_DESCRIPTION": "Rezervišite časove vožnje, pripremite se za teorijski ispit kroz testove i materijale i pratite svoj napredak do vozačke dozvole.",
-    "CONTINUE": "Nastavi u aplikaciju",
-    "FEATURE_LESSONS": "Časovi vožnje",
-    "FEATURE_TESTS": "Testovi za teoriju",
-    "FEATURE_MATERIALS": "Video lekcije i dokumenti"
   },
   "CURRENCY": {
     "SELECT": "Valuta za prikaz cijena",
@@ -351,7 +346,8 @@
     "UNKNOWN": "Nepoznato",
     "N_A": "N/D",
     "OPTIONAL": "Opciono",
-    "REQUIRED": "Obavezno"
+    "REQUIRED": "Obavezno",
+    "COMING_SOON": "Ova stranica je u pripremi."
   },
   "DIALOGS": {
     "TYPES": {
@@ -482,5 +478,147 @@
     "NAME": "Ime i prezime",
     "CREATED_AT": "Dodan",
     "BACK_TO_LIST": "Nazad na kandidate"
+  },
+  "CANDIDATE": {
+    "NAV": {
+      "PORTAL": "Portal za kandidate",
+      "HOME": "Početna",
+      "BOOK_LESSON": "Zakaži čas",
+      "THEORY": "Teorija",
+      "PROGRESS": "Moj napredak",
+      "SIGN_OUT": "Odjavi se"
+    },
+    "HOME": {
+      "TITLE": "Dobro došli",
+      "SUBTITLE": "Pregled vaše obuke.",
+      "DRIVING_LESSONS": "Časovi vožnje",
+      "THEORY_MATERIAL": "Teorijski materijali",
+      "AVERAGE_SCORE": "Prosjek na testovima",
+      "THEORY_EXAM": "Teorijski ispit",
+      "NO_DATA": "Još nema podataka",
+      "NEXT_LESSON": "Sljedeći čas",
+      "NO_LESSONS": "Nema zakazanih časova",
+      "NOTIFICATIONS": "Obavještenja",
+      "NO_NOTIFICATIONS": "Nema obavještenja",
+      "CONTINUE_LEARNING": "Nastavi učiti",
+      "NO_MATERIALS": "Nema započetih lekcija",
+      "OPEN_THEORY": "Otvori teoriju",
+      "UPCOMING_LESSONS": "Naredni časovi",
+      "BOOK_MORE": "Zakaži"
+    }
+  },
+  "INSTRUCTOR": {
+    "NAV": {
+      "PORTAL": "Portal za instruktore",
+      "HOME": "Početna",
+      "PLANNER": "Planer",
+      "STUDENTS": "Kandidati",
+      "LESSON_LOG": "Dnevnik časova"
+    },
+    "HOME": {
+      "SUBTITLE": "Šta se danas dešava u autoškoli.",
+      "DAILY_OVERVIEW": "Dnevni pregled",
+      "LESSONS_TODAY": "Časovi danas",
+      "ACTIVE_STUDENTS": "Aktivni kandidati",
+      "BOOKING_REQUESTS": "Zahtjevi za termin",
+      "TEACHING_HOURS": "Sati nastave ove sedmice",
+      "TODAYS_LESSONS": "Današnji časovi",
+      "OPEN_PLANNER": "Otvori planer",
+      "TIME": "Vrijeme",
+      "STUDENT": "Kandidat",
+      "LESSON": "Čas",
+      "CATEGORY": "Kategorija",
+      "STATUS": "Status",
+      "NO_LESSONS_TODAY": "Danas nema časova",
+      "NO_REQUESTS": "Nema zahtjeva",
+      "STUDENTS_BY_STAGE": "Kandidati po fazi",
+      "STAGE_THEORY": "Teorijska nastava",
+      "STAGE_DRIVING": "Časovi vožnje",
+      "STAGE_NOT_STARTED": "Nisu počeli",
+      "STAGE_COMPLETED": "Završili"
+    },
+    "STUDENTS": {
+      "TITLE": "Moji kandidati",
+      "SUBTITLE": "Otvorite profil za pregled napretka, rezultata i časova.",
+      "COUNT": "Ukupno: {{count}}",
+      "DRIVING_LESSONS": "Časovi vožnje",
+      "CATEGORIES": "Kategorije",
+      "STATUS": "Status",
+      "VIEW_PROFILE": "Pogledaj profil",
+      "SHOWING": "Prikazano {{from}}–{{to}} od {{total}}"
+    },
+    "PROFILE": {
+      "RECORD_LESSON": "Evidentiraj čas",
+      "DRIVING_LESSONS": "Časovi vožnje",
+      "AVERAGE_SCORE": "Prosjek iz teorije",
+      "TESTS_PASSED": "Položeni testovi",
+      "THEORY_EXAM": "Teorijski ispit",
+      "PRACTICAL": "Napredak u vožnji",
+      "THEORY": "Teorija po oblastima",
+      "RECENT_TESTS": "Posljednji testovi",
+      "NO_TESTS": "Još nema testova",
+      "HISTORY": "Historija časova",
+      "NO_HISTORY": "Još nema časova",
+      "DATE": "Datum",
+      "LESSON": "Čas",
+      "MANEUVERS": "Vježbane radnje",
+      "NOTE": "Bilješka instruktora",
+      "STATUS": "Status",
+      "MANEUVER_GEARS": "Kretanje, zaustavljanje i brzine",
+      "MANEUVER_CITY": "Gradska vožnja i raskrsnice",
+      "MANEUVER_ROUNDABOUTS": "Kružni tok",
+      "MANEUVER_PARALLEL": "Bočno parkiranje",
+      "MANEUVER_REVERSE": "Parkiranje unazad",
+      "MANEUVER_HILL": "Kretanje na uzbrdici",
+      "MANEUVER_HIGHWAY": "Vožnja autoputem",
+      "AREA_SIGNS": "Saobraćajni znakovi",
+      "AREA_RIGHT_OF_WAY": "Prvenstvo prolaza",
+      "AREA_RULES": "Saobraćajna pravila",
+      "AREA_SAFETY": "Vozilo i sigurnost",
+      "AREA_FIRST_AID": "Prva pomoć"
+    }
+  },
+  "OWNER": {
+    "NAV": {
+      "PORTAL": "Portal za vlasnika",
+      "DASHBOARD": "Početna",
+      "CANDIDATES": "Kandidati",
+      "FINANCES": "Finansije",
+      "LEARNING": "Nastavni sadržaj",
+      "INSTRUCTORS": "Instruktori"
+    },
+    "HOME": {
+      "SUBTITLE": "Kandidati, instruktori i finansije na jednom mjestu.",
+      "ACTIVE": "Aktivni kandidati",
+      "PAID": "Uplaćeno ovog mjeseca",
+      "DEBT": "Ukupan dug",
+      "PASS_RATE": "Prolaznost na ispitima",
+      "EXAMS": "Predstojeći ispiti",
+      "ALL_CANDIDATES": "Svi kandidati",
+      "DATE": "Datum",
+      "CANDIDATE": "Kandidat",
+      "EXAM": "Ispit",
+      "INSTRUCTOR": "Instruktor",
+      "READINESS": "Spremnost",
+      "NO_EXAMS": "Nema zakazanih ispita",
+      "OVERDUE": "Zakašnjele uplate",
+      "NO_OVERDUE": "Nema zakašnjelih uplata",
+      "WORKLOAD": "Opterećenje instruktora ove sedmice",
+      "NO_WORKLOAD": "Još nema časova",
+      "ACTIVITY": "Nedavne aktivnosti",
+      "NO_ACTIVITY": "Još nema aktivnosti"
+    },
+    "LEARNING": {
+      "SUBTITLE": "Pitanja, testovi i materijali koje kandidati vide u aplikaciji.",
+      "TAB_TESTS": "Testovi i pitanja",
+      "TAB_MATERIALS": "Video i dokumenti",
+      "BANK": "Banka pitanja",
+      "CHOOSE_TEST": "Odaberite test ispod da vidite njegova pitanja.",
+      "QUESTION_COUNT": "Pitanja: {{count}}",
+      "IMAGE": "Slika",
+      "MARK_CORRECT": "označite tačne",
+      "TESTS": "Testovi za vježbu",
+      "TEST_META": "Pitanja: {{count}} · prolaz {{pass}} %"
+    }
   }
 }

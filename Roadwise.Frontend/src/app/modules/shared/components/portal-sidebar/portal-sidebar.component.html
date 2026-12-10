@@ -1,0 +1,72 @@
+<aside class="sidebar">
+  <a class="brand" [routerLink]="portal().home">
+    <img src="/images/logo.svg" alt="" width="40" height="40" />
+    <span>
+      <span class="brand-name">RoadWise</span>
+      <span class="brand-role">{{ portal().titleKey | translate }}</span>
+    </span>
+  </a>
+
+  <nav class="links">
+    @for (link of portal().links; track link.path) {
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: !!link.exact }"
+        ariaCurrentWhenActive="page"
+      >
+        <mat-icon>{{ link.icon }}</mat-icon>
+        <span>{{ link.key | translate }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="next-lesson">
+    <span>{{ portal().box.titleKey | translate }}</span>
+    <span class="value">{{ portal().box.textKey | translate }}</span>
+  </div>
+
+  <div class="account">
+    <mat-icon class="avatar">person</mat-icon>
+    <span class="email" [title]="currentUser()?.email">{{ currentUser()?.email }}</span>
+    @if (portal().menu.length === 0) {
+      <a
+        class="icon-link"
+        routerLink="/client/profile"
+        routerLinkActive="active"
+        [attr.aria-label]="'PUBLIC.NAV.MY_PROFILE' | translate"
+      >
+        <mat-icon>settings</mat-icon>
+      </a>
+    } @else {
+      <button
+        class="icon-link"
+        type="button"
+        [matMenuTriggerFor]="settingsMenu"
+        [attr.aria-label]="'ADMIN_PANEL.MENU.SETTINGS' | translate"
+      >
+        <mat-icon>settings</mat-icon>
+      </button>
+      <mat-menu #settingsMenu="matMenu">
+        @for (item of portal().menu; track item.path) {
+          <a mat-menu-item [routerLink]="item.path">
+            <mat-icon>{{ item.icon }}</mat-icon>
+            <span>{{ item.key | translate }}</span>
+          </a>
+        }
+        <mat-divider></mat-divider>
+        @for (language of languages; track language.code) {
+          <button mat-menu-item type="button" (click)="switchLanguage(language.code)">
+            <mat-icon>language</mat-icon>
+            <span>{{ language.name }}</span>
+          </button>
+        }
+      </mat-menu>
+    }
+  </div>
+
+  <a class="sign-out" routerLink="/auth/logout" [attr.aria-label]="'CANDIDATE.NAV.SIGN_OUT' | translate">
+    <mat-icon>logout</mat-icon>
+    <span>{{ 'CANDIDATE.NAV.SIGN_OUT' | translate }}</span>
+  </a>
+</aside>

@@ -1,47 +1,90 @@
-<div class="candidates-page">
-  <div class="header">
-    <h1>{{ 'CANDIDATES.LIST_TITLE' | translate }}</h1>
-    <a mat-flat-button routerLink="/client/instructor/candidates/new">
-      <mat-icon>person_add</mat-icon>
-      {{ 'CANDIDATES.NEW_TITLE' | translate }}
-    </a>
-  </div>
-
-  <mat-form-field appearance="outline" class="search">
-    <mat-label>{{ 'CANDIDATES.SEARCH' | translate }}</mat-label>
-    <input matInput [formControl]="searchControl" />
-    <mat-icon matSuffix>search</mat-icon>
-  </mat-form-field>
+<div class="dashboard">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'INSTRUCTOR.STUDENTS.TITLE' | translate }}</h1>
+      <p>{{ 'INSTRUCTOR.STUDENTS.SUBTITLE' | translate }}</p>
+    </div>
+  </header>
 
   @if (errorMessage) {
-    <p class="error-message" role="alert">{{ errorMessage }}</p>
+    <p class="error" role="alert">{{ errorMessage }}</p>
   }
 
-  @if (!isLoading && items.length === 0) {
-    <p>{{ 'CANDIDATES.NO_DATA' | translate }}</p>
-  } @else {
-    <table mat-table [dataSource]="items">
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef>{{ 'CANDIDATES.NAME' | translate }}</th>
-        <td mat-cell *matCellDef="let c">{{ c.firstname }} {{ c.lastname }}</td>
-      </ng-container>
+  <section class="card list">
+    <div class="toolbar">
+      <div class="search">
+        <input
+          type="search"
+          [formControl]="searchControl"
+          [placeholder]="'CANDIDATES.SEARCH' | translate"
+          [attr.aria-label]="'CANDIDATES.SEARCH' | translate"
+        />
+        <mat-icon>search</mat-icon>
+      </div>
+      <span class="note">{{ 'INSTRUCTOR.STUDENTS.COUNT' | translate: { count: totalItems } }}</span>
+    </div>
 
-      <ng-container matColumnDef="email">
-        <th mat-header-cell *matHeaderCellDef>{{ 'ACCOUNT.FIELDS.EMAIL' | translate }}</th>
-        <td mat-cell *matCellDef="let c">{{ c.email }}</td>
-      </ng-container>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ 'ACCOUNT.FIELDS.FIRSTNAME' | translate }}</th>
+            <th>{{ 'ACCOUNT.FIELDS.LASTNAME' | translate }}</th>
+            <th>{{ 'INSTRUCTOR.STUDENTS.DRIVING_LESSONS' | translate }}</th>
+            <th>{{ 'INSTRUCTOR.STUDENTS.CATEGORIES' | translate }}</th>
+            <th>{{ 'INSTRUCTOR.STUDENTS.STATUS' | translate }}</th>
+            <th>{{ 'COMMON.ACTIONS' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- "–": the API does not return lessons, categories and status yet -->
+          @for (c of items; track c.id) {
+            <tr>
+              <td>{{ c.firstname }}</td>
+              <td>{{ c.lastname }}</td>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>
+                <a class="button blue-text" [routerLink]="['/client/instructor/candidates', c.id]">{{ 'INSTRUCTOR.STUDENTS.VIEW_PROFILE' | translate }}</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
 
-      <ng-container matColumnDef="city">
-        <th mat-header-cell *matHeaderCellDef>{{ 'ACCOUNT.FIELDS.CITY' | translate }}</th>
-        <td mat-cell *matCellDef="let c">{{ c.city ?? '–' }}</td>
-      </ng-container>
+    @if (!isLoading && !errorMessage && items.length === 0) {
+      <div class="empty">
+        <mat-icon>group</mat-icon>
+        <p>{{ 'CANDIDATES.NO_DATA' | translate }}</p>
+      </div>
+    }
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <!-- klik na red → detalji kandidata -->
-      <tr mat-row *matRowDef="let c; columns: displayedColumns" class="clickable"
-          [routerLink]="['/client/instructor/candidates', c.id]"></tr>
-    </table>
-
-    <app-fit-paginator-bar [vm]="this" />
-  }
+    @if (items.length > 0) {
+      <footer class="list-footer">
+        <span class="note">
+          {{
+            'INSTRUCTOR.STUDENTS.SHOWING'
+              | translate
+                : {
+                    from: (paging.page - 1) * paging.pageSize + 1,
+                    to: (paging.page - 1) * paging.pageSize + items.length,
+                    total: totalItems
+                  }
+          }}
+        </span>
+        @if (totalPages > 1) {
+          <div class="pages">
+            <button class="button" type="button" (click)="prevPage()" [disabled]="paging.page <= 1 || isLoading">
+              {{ 'PAGINATION.PREVIOUS' | translate }}
+            </button>
+            <button class="button" type="button" (click)="nextPage()" [disabled]="paging.page >= totalPages || isLoading">
+              {{ 'PAGINATION.NEXT' | translate }}
+            </button>
+          </div>
+        }
+      </footer>
+    }
+  </section>
 </div>
