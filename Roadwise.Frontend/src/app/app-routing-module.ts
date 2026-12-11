@@ -1,8 +1,13 @@
-import { NgModule } from '@angular/core';
+import { inject, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import {myAuthData, myAuthGuard} from './core/guards/my-auth-guard';
+import { CurrentUserService } from './core/services/auth/current-user.service';
+
+// '/' and unknown addresses: the user's own panel, or login if not logged in
+const redirectToDefaultRoute = () => inject(CurrentUserService).getDefaultRoute();
 
 const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: redirectToDefaultRoute },
   {
     path: 'admin',
     canActivate: [myAuthGuard],
@@ -28,7 +33,7 @@ const routes: Routes = [
       import('./modules/public/public-module').then(m => m.PublicModule)
   },
   // fallback 404
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: redirectToDefaultRoute }
 ];
 
 @NgModule({

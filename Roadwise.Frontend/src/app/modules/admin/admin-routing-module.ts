@@ -8,8 +8,8 @@ import { AdminSettingsComponent } from './admin-settings/admin-settings.componen
 import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.component';
 import { LicenseCategoriesComponent } from './training/license-categories/license-categories.component';
 import { QuestionCategoriesComponent } from './theory-tests/question-categories/question-categories.component';
-import { TheoryTestsComponent } from './theory-tests/theory-tests/theory-tests.component';
-import { QuestionsComponent } from './theory-tests/questions/questions.component';
+import { LearningContentComponent } from './theory-tests/learning-content/learning-content.component';
+import { BlankPageComponent } from '../shared/components/blank-page/blank-page.component';
 
 // Rute ispod /admin (guard u app-routing-module.ts: samo administrator).
 // Nove stranice za Roadwise (kandidati, termini, testovi...) dodaju se kao children.
@@ -34,11 +34,11 @@ const routes: Routes = [
       // TEORIJSKI TESTOVI
       {
         path: 'theory-tests',
-        component: TheoryTestsComponent,
+        component: LearningContentComponent,
       },
       {
         path: 'theory-tests/:id/questions',
-        component: QuestionsComponent,
+        component: LearningContentComponent,
       },
       {
         path: 'question-categories',
@@ -48,6 +48,12 @@ const routes: Routes = [
         path: 'license-categories',
         component: LicenseCategoriesComponent,
       },
+
+      // empty pages linked from the sidebar and Learning content
+      { path: 'candidates', component: BlankPageComponent, data: { titleKey: 'OWNER.NAV.CANDIDATES' } },
+      { path: 'finances', component: BlankPageComponent, data: { titleKey: 'OWNER.NAV.FINANCES' } },
+      { path: 'instructors', component: BlankPageComponent, data: { titleKey: 'OWNER.NAV.INSTRUCTORS' } },
+      { path: 'materials', component: BlankPageComponent, data: { titleKey: 'OWNER.LEARNING.TAB_MATERIALS' } },
 
       // POSTAVKE APLIKACIJE (prazna stranica – ovdje idu postavke aplikacije)
       {

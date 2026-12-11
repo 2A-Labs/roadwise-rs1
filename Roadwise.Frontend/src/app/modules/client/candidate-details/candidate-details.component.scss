@@ -1,0 +1,33 @@
+@use '../../../../styles/roadwise' as rw;
+
+.back {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: rw.$blue;
+  font-size: 13px;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.error {
+  color: rw.$red;
+}
+
+h3 {
+  margin: 20px 0 4px;
+  padding-top: 16px;
+  border-top: 1px solid #e6eaf1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.history {
+  margin-top: 16px;
+
+  .empty {
+    padding: 32px 0 16px;
+  }
+}

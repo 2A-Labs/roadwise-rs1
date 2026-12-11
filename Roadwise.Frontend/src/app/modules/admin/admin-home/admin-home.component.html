@@ -1,15 +1,90 @@
-<div class="admin-home">
-  <mat-card class="home-card">
-    <mat-card-header>
-      <mat-icon mat-card-avatar class="avatar-icon">dashboard</mat-icon>
-      <mat-card-title>{{ 'ADMIN_HOME.TITLE' | translate }}</mat-card-title>
-      <mat-card-subtitle>
-        {{ 'ADMIN_HOME.LOGGED_IN_AS' | translate: { email: currentUser()?.email } }}
-      </mat-card-subtitle>
-    </mat-card-header>
+<!-- Design only: cards show an empty state until their features (exams, payments) exist -->
+<div class="dashboard rw-theme">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'CANDIDATE.HOME.TITLE' | translate }}</h1>
+      <p>{{ 'OWNER.HOME.SUBTITLE' | translate }}</p>
+    </div>
+    <div class="date">
+      <strong>{{ today | date: 'EEEE, d. MMMM y.' }}</strong>
+      <span>{{ currentUser()?.email }}</span>
+    </div>
+  </header>
 
-    <mat-card-content>
-      <p>{{ 'ADMIN_HOME.EMPTY' | translate }}</p>
-    </mat-card-content>
-  </mat-card>
+  <div class="stats">
+    <article class="card stat">
+      <h2>{{ 'OWNER.HOME.ACTIVE' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+    <article class="card stat">
+      <h2>{{ 'OWNER.HOME.PAID' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+    <article class="card stat">
+      <h2>{{ 'OWNER.HOME.DEBT' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+    <article class="card stat">
+      <h2>{{ 'OWNER.HOME.PASS_RATE' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+  </div>
+
+  <div class="cards">
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'OWNER.HOME.EXAMS' | translate }}</h2>
+        <a routerLink="/admin/candidates">{{ 'OWNER.HOME.ALL_CANDIDATES' | translate }} →</a>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ 'OWNER.HOME.DATE' | translate }}</th>
+              <th>{{ 'OWNER.HOME.CANDIDATE' | translate }}</th>
+              <th>{{ 'OWNER.HOME.EXAM' | translate }}</th>
+              <th>{{ 'OWNER.HOME.INSTRUCTOR' | translate }}</th>
+              <th>{{ 'OWNER.HOME.READINESS' | translate }}</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+      <div class="empty">
+        <mat-icon>event</mat-icon>
+        <p>{{ 'OWNER.HOME.NO_EXAMS' | translate }}</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'OWNER.HOME.OVERDUE' | translate }}</h2>
+      </div>
+      <div class="empty">
+        <mat-icon>payments</mat-icon>
+        <p>{{ 'OWNER.HOME.NO_OVERDUE' | translate }}</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'OWNER.HOME.WORKLOAD' | translate }}</h2>
+        <span class="note">{{ weekStart | date: 'd. MMM' }} – {{ weekEnd | date: 'd. MMM' }}</span>
+      </div>
+      <div class="empty">
+        <mat-icon>directions_car</mat-icon>
+        <p>{{ 'OWNER.HOME.NO_WORKLOAD' | translate }}</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'OWNER.HOME.ACTIVITY' | translate }}</h2>
+      </div>
+      <div class="empty">
+        <mat-icon>history</mat-icon>
+        <p>{{ 'OWNER.HOME.NO_ACTIVITY' | translate }}</p>
+      </div>
+    </section>
+  </div>
 </div>

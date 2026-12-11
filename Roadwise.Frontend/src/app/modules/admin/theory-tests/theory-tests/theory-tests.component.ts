@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, inject, OnInit, Output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, FormGroupDirective, ValidationErrors, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
@@ -35,12 +35,13 @@ function notBlank(control: AbstractControl): ValidationErrors | null {
  * Theory tests (/admin/theory-tests): list with search and status filter,
  * one form for creating (always a draft) and editing, delete with confirmation.
  * A published test cannot be edited (the backend returns 409), so its edit button is hidden.
+ * Shown as a card of LearningContentComponent.
  */
 @Component({
   selector: 'app-theory-tests',
   standalone: false,
   templateUrl: './theory-tests.component.html',
-  styleUrl: './theory-tests.component.scss'
+  styleUrls: ['../../../../../styles/portal.scss', './theory-tests.component.scss']
 })
 export class TheoryTestsComponent
   extends BaseListPagedComponent<ListTheoryTestsQueryDto, ListTheoryTestsRequest>
@@ -53,7 +54,9 @@ export class TheoryTestsComponent
   private destroyRef = inject(DestroyRef);
 
   readonly constraints = THEORY_TEST_CONSTRAINTS;
-  readonly displayedColumns = ['title', 'passPercentage', 'status', 'createdAtUtc', 'actions'];
+
+  /** a test was edited, published, unpublished or deleted */
+  @Output() changed = new EventEmitter<{ id: number; deleted: boolean }>();
 
   /** For the filter and the status badge; the translation key is THEORY_TESTS.STATUS_<NAME>. */
   readonly statuses = [
@@ -85,6 +88,7 @@ export class TheoryTestsComponent
 
   /** null = creating a new test, a number = editing that test */
   editingId: number | null = null;
+  isFormOpen = false;
   isSaving = false;
   formError: string | null = null;
 
@@ -148,6 +152,7 @@ export class TheoryTestsComponent
   }
 
   cancelEdit(formDirective: FormGroupDirective): void {
+    this.isFormOpen = false;
     this.editingId = null;
     this.formError = null;
     formDirective.resetForm(EMPTY_FORM);
@@ -180,7 +185,11 @@ export class TheoryTestsComponent
       next: () => {
         this.isSaving = false;
         this.toaster.success(this.translate.instant(isEdit ? 'THEORY_TESTS.UPDATED' : 'THEORY_TESTS.CREATED'));
+        if (this.editingId !== null) {
+          this.changed.emit({ id: this.editingId, deleted: false });
+        }
         this.editingId = null;
+        this.isFormOpen = false;
         formDirective.resetForm(EMPTY_FORM);
         this.loadPagedData();
       },
@@ -208,6 +217,7 @@ export class TheoryTestsComponent
       .subscribe({
         next: () => {
           this.toaster.success(this.translate.instant('THEORY_TESTS.PUBLISHED'));
+          this.changed.emit({ id: test.id, deleted: false });
           // a published test cannot be edited, so close its form
           if (this.editingId === test.id) {
             this.editingId = null;
@@ -233,6 +243,7 @@ export class TheoryTestsComponent
       .subscribe({
         next: () => {
           this.toaster.success(this.translate.instant('THEORY_TESTS.UNPUBLISHED'));
+          this.changed.emit({ id: test.id, deleted: false });
           this.loadPagedData();
         },
         error: (err) => {
@@ -253,6 +264,7 @@ export class TheoryTestsComponent
       .subscribe({
         next: () => {
           this.toaster.success(this.translate.instant('THEORY_TESTS.DELETED'));
+          this.changed.emit({ id: test.id, deleted: true });
           if (this.editingId === test.id) {
             this.editingId = null;
             this.form.reset(EMPTY_FORM);

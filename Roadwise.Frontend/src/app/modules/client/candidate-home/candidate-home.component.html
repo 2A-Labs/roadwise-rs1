@@ -1,26 +1,77 @@
-<div class="client-home">
-  <mat-card class="client-card">
-    <mat-card-header>
-      <mat-icon mat-card-avatar class="avatar-icon">school</mat-icon>
-      <mat-card-title>{{ 'CLIENT.CANDIDATE.TITLE' | translate }}</mat-card-title>
-      <mat-card-subtitle>
-        {{ 'CLIENT.HOME.LOGGED_IN_AS' | translate: { email: currentUser()?.email } }}
-      </mat-card-subtitle>
-    </mat-card-header>
+<!-- Design only: cards show an empty state until their features (lessons, tests, materials) exist -->
+<div class="dashboard">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'CANDIDATE.HOME.TITLE' | translate }}</h1>
+      <p>{{ 'CANDIDATE.HOME.SUBTITLE' | translate }}</p>
+    </div>
+    <div class="date">
+      <strong>{{ today | date: 'EEEE, d. MMMM y.' }}</strong>
+      <span>{{ currentUser()?.email }}</span>
+    </div>
+  </header>
 
-    <mat-card-content>
-      <p>{{ 'CLIENT.CANDIDATE.DESCRIPTION' | translate }}</p>
-    </mat-card-content>
+  <div class="stats">
+    <article class="card stat">
+      <h2>{{ 'CANDIDATE.HOME.DRIVING_LESSONS' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+    <article class="card stat">
+      <h2>{{ 'CANDIDATE.HOME.THEORY_MATERIAL' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+    <article class="card stat">
+      <h2>{{ 'CANDIDATE.HOME.AVERAGE_SCORE' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+    <article class="card stat">
+      <h2>{{ 'CANDIDATE.HOME.THEORY_EXAM' | translate }}</h2>
+      <p class="stat-value">–</p>
+      <p class="note">{{ 'CANDIDATE.HOME.NO_DATA' | translate }}</p>
+    </article>
+  </div>
 
-    <mat-card-actions align="end">
-      <a mat-flat-button routerLink="/client/profile">
-        <mat-icon>manage_accounts</mat-icon>
-        {{ 'CLIENT.HOME.MY_PROFILE' | translate }}
-      </a>
-      <a mat-button routerLink="/auth/logout">
-        <mat-icon>logout</mat-icon>
-        {{ 'CLIENT.HOME.LOGOUT' | translate }}
-      </a>
-    </mat-card-actions>
-  </mat-card>
+  <div class="cards">
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'CANDIDATE.HOME.NEXT_LESSON' | translate }}</h2>
+      </div>
+      <div class="empty">
+        <mat-icon>directions_car</mat-icon>
+        <p>{{ 'CANDIDATE.HOME.NO_LESSONS' | translate }}</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'CANDIDATE.HOME.NOTIFICATIONS' | translate }}</h2>
+      </div>
+      <div class="empty">
+        <mat-icon>notifications_none</mat-icon>
+        <p>{{ 'CANDIDATE.HOME.NO_NOTIFICATIONS' | translate }}</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'CANDIDATE.HOME.CONTINUE_LEARNING' | translate }}</h2>
+        <a routerLink="/client/candidate/theory">{{ 'CANDIDATE.HOME.OPEN_THEORY' | translate }} →</a>
+      </div>
+      <div class="empty">
+        <mat-icon>play_circle_outline</mat-icon>
+        <p>{{ 'CANDIDATE.HOME.NO_MATERIALS' | translate }}</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'CANDIDATE.HOME.UPCOMING_LESSONS' | translate }}</h2>
+        <a routerLink="/client/candidate/book-lesson">{{ 'CANDIDATE.HOME.BOOK_MORE' | translate }} →</a>
+      </div>
+      <div class="empty">
+        <mat-icon>event_available</mat-icon>
+        <p>{{ 'CANDIDATE.HOME.NO_LESSONS' | translate }}</p>
+      </div>
+    </section>
+  </div>
 </div>

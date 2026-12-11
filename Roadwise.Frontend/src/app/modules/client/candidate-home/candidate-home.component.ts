@@ -9,8 +9,9 @@ import { CurrentUserService } from '../../../core/services/auth/current-user.ser
   selector: 'app-candidate-home',
   standalone: false,
   templateUrl: './candidate-home.component.html',
-  styleUrl: '../client-home/client-home.component.scss',
+  styleUrl: '../../../../styles/portal.scss',
 })
 export class CandidateHomeComponent {
   protected currentUser = inject(CurrentUserService).currentUser;
+  protected readonly today = new Date();
 }
