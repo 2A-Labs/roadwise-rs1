@@ -1,0 +1,80 @@
+@use '../../../../styles/roadwise' as rw;
+
+// Tabs at the top right, as in the design (segmented control)
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #eaeef5;
+
+  button {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: rw.$muted;
+    font: 400 12px rw.$font;
+    cursor: pointer;
+
+    &.active {
+      background: rw.$white;
+      color: rw.$blue;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rw.$blue;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.placeholder {
+  display: flex;
+  min-height: 240px;
+}
+
+.tests {
+  max-width: 760px;
+
+  .card-header {
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .empty {
+    padding: 32px 0;
+  }
+}
+
+.test-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.test-row {
+  padding: 12px 14px;
+  border: 1px solid #e6eaf1;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: rw.$blue;
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .description {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+}

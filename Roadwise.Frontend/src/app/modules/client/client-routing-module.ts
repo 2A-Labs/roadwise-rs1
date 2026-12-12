@@ -8,6 +8,7 @@ import { BlankPageComponent } from '../shared/components/blank-page/blank-page.c
 import { CreateCandidateComponent } from './create-candidate/create-candidate.component';
 import { CandidatesListComponent } from './candidates-list/candidates-list.component';
 import { CandidateDetailsComponent } from './candidate-details/candidate-details.component';
+import { CandidateTheoryComponent } from './candidate-theory/candidate-theory.component';
 import { TrainingPackagesComponent } from './training-packages/training-packages.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
@@ -82,11 +83,12 @@ const routes: Routes = [
         data: { ...myAuthData({ requireCandidate: true }), titleKey: 'CANDIDATE.NAV.BOOK_LESSON' },
         component: BlankPageComponent
       },
+      // /client/candidate/theory → teorija (tabovi: video lekcije, dokumenti, testovi)
       {
         path: 'candidate/theory',
         canActivate: [myAuthGuard],
-        data: { ...myAuthData({ requireCandidate: true }), titleKey: 'CANDIDATE.NAV.THEORY' },
-        component: BlankPageComponent
+        data: myAuthData({ requireCandidate: true }),
+        component: CandidateTheoryComponent
       },
       {
         path: 'candidate/progress',

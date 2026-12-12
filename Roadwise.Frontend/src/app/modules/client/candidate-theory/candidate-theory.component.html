@@ -1,0 +1,101 @@
+<div class="dashboard">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'CANDIDATE.THEORY.TITLE' | translate }}</h1>
+      <p>{{ 'CANDIDATE.THEORY.SUBTITLE' | translate }}</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      @for (tab of tabs; track tab.value) {
+        <button
+          type="button"
+          role="tab"
+          [class.active]="activeTab === tab.value"
+          [attr.aria-selected]="activeTab === tab.value"
+          (click)="selectTab(tab.value)"
+        >
+          {{ tab.key | translate }}
+        </button>
+      }
+    </div>
+  </header>
+
+  @switch (activeTab) {
+    <!-- placeholders until video lessons and documents get their issues -->
+    @case ('videos') {
+      <section class="card placeholder">
+        <div class="empty">
+          <mat-icon>play_circle</mat-icon>
+          <p>{{ 'COMMON.COMING_SOON' | translate }}</p>
+        </div>
+      </section>
+    }
+    @case ('documents') {
+      <section class="card placeholder">
+        <div class="empty">
+          <mat-icon>description</mat-icon>
+          <p>{{ 'COMMON.COMING_SOON' | translate }}</p>
+        </div>
+      </section>
+    }
+
+    <!-- published tests (#39) -->
+    @case ('tests') {
+      <section class="card tests">
+        <div class="card-header">
+          <h2>{{ 'CANDIDATE.THEORY.TESTS_TITLE' | translate }}</h2>
+          <div class="search">
+            <input
+              type="search"
+              [formControl]="searchControl"
+              [placeholder]="'COMMON.SEARCH' | translate"
+              [attr.aria-label]="'COMMON.SEARCH' | translate"
+            />
+            <mat-icon>search</mat-icon>
+          </div>
+        </div>
+
+        @if (errorMessage) {
+          <p class="error" role="alert">{{ errorMessage }}</p>
+        }
+
+        @if (!isLoading && items.length === 0 && !errorMessage) {
+          <div class="empty">
+            <mat-icon>quiz</mat-icon>
+            <p>{{ 'CANDIDATE.THEORY.NO_TESTS' | translate }}</p>
+          </div>
+        }
+
+        <ul class="test-list">
+          @for (test of items; track test.id) {
+            <li class="test-row">
+              <div class="test-info">
+                <h3>{{ test.title }}</h3>
+                <p class="note">
+                  {{ test.questionCount }} {{ 'CANDIDATE.THEORY.QUESTIONS' | translate }}
+                  · {{ 'CANDIDATE.THEORY.PASS' | translate }} {{ test.passPercentage }}%
+                  @if (test.publishedAtUtc) {
+                    · {{ 'CANDIDATE.THEORY.PUBLISHED' | translate }} {{ test.publishedAtUtc | date: 'd.M.y.' }}
+                  }
+                </p>
+                @if (test.description) {
+                  <p class="description">{{ test.description }}</p>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+
+        @if (totalPages > 1) {
+          <footer class="list-footer">
+            <span class="note">{{ 'PAGINATION.PAGE' | translate }} {{ paging.page }} {{ 'PAGINATION.OF' | translate }} {{ totalPages }}</span>
+            <div class="pages">
+              <button class="button" type="button" (click)="prevPage()" [disabled]="paging.page <= 1 || isLoading">{{ 'PAGINATION.PREVIOUS' | translate }}</button>
+              <button class="button" type="button" (click)="nextPage()" [disabled]="paging.page >= totalPages || isLoading">{{ 'PAGINATION.NEXT' | translate }}</button>
+            </div>
+          </footer>
+        }
+      </section>
+    }
+  }
+</div>
