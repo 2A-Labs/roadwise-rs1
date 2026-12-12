@@ -98,4 +98,29 @@
       </div>
     </section>
   </div>
+  <div class="cards">
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'INSTRUCTOR.NAV.PORTAL' | translate }}</h2>
+      </div>
+      <nav class="toolbar">
+        <a class="button primary" routerLink="/client/instructor/packages">
+          <mat-icon>inventory_2</mat-icon>
+          {{ 'TRAINING_PACKAGES.TITLE' | translate }}
+        </a>
+        <a class="button" routerLink="/client/instructor/candidates">
+          <mat-icon>groups</mat-icon>
+          {{ 'CANDIDATES.LIST_TITLE' | translate }}
+        </a>
+        <a class="button" routerLink="/client/profile">
+          <mat-icon>manage_accounts</mat-icon>
+          {{ 'CLIENT.HOME.MY_PROFILE' | translate }}
+        </a>
+        <a class="button" routerLink="/auth/logout">
+          <mat-icon>logout</mat-icon>
+          {{ 'CLIENT.HOME.LOGOUT' | translate }}
+        </a>
+      </nav>
+    </section>
+  </div>
 </div>
