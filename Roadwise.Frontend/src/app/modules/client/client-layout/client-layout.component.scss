@@ -1,3 +1,5 @@
+@use '../../../../styles/roadwise' as rw;
+
 .client-shell {
   display: flex;
   flex-direction: column;
@@ -7,4 +9,22 @@
 
 .client-content {
   flex: 1;
+}
+
+// instructor and candidate: sidebar on the left; on mobile a top bar and a bottom navigation
+.client-shell.portal {
+  background: rw.$background;
+
+  .client-content {
+    min-width: 0;
+    padding-bottom: 72px;
+  }
+
+  @media (min-width: 900px) {
+    flex-direction: row;
+
+    .client-content {
+      padding-bottom: 0;
+    }
+  }
 }

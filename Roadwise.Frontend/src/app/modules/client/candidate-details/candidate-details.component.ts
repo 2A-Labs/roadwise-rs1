@@ -24,7 +24,7 @@ import { ToasterService } from '../../../core/services/toaster.service';
   selector: 'app-candidate-details',
   standalone: false,
   templateUrl: './candidate-details.component.html',
-  styleUrl: '../client-home/client-home.component.scss',
+  styleUrls: ['../../../../styles/portal.scss', './candidate-details.component.scss'],
 })
 export class CandidateDetailsComponent extends BaseComponent implements OnInit {
   private api = inject(CandidatesApiService);
@@ -42,6 +42,13 @@ export class CandidateDetailsComponent extends BaseComponent implements OnInit {
   readonly packageControl = new FormControl<number | null>(null, { validators: [Validators.required] });
   enrollError: string | null = null;
   isEnrolling = false;
+
+  protected readonly maneuvers = ['GEARS', 'CITY', 'ROUNDABOUTS', 'PARALLEL', 'REVERSE', 'HILL', 'HIGHWAY'].map(
+    (key) => `INSTRUCTOR.PROFILE.MANEUVER_${key}`
+  );
+  protected readonly areas = ['SIGNS', 'RIGHT_OF_WAY', 'RULES', 'SAFETY', 'FIRST_AID'].map(
+    (key) => `INSTRUCTOR.PROFILE.AREA_${key}`
+  );
 
   ngOnInit(): void {
     this.candidateId = Number(this.route.snapshot.paramMap.get('id'));

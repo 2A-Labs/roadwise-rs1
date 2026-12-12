@@ -1,5 +1,10 @@
-<div class="client-shell">
-  <app-header />
+<!-- Instructors and candidates get the sidebar; other roles keep the header -->
+<div class="client-shell" [class.portal]="showSidebar()" [class.rw-theme]="showSidebar()">
+  @if (showSidebar()) {
+    <app-portal-sidebar />
+  } @else {
+    <app-header />
+  }
 
   <main class="client-content">
     <router-outlet></router-outlet>

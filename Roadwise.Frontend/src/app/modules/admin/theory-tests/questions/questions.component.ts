@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, EventEmitter, inject, OnInit, Output, ViewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -67,7 +67,7 @@ function atLeastOneCorrect(control: AbstractControl): ValidationErrors | null {
   selector: 'app-questions',
   standalone: false,
   templateUrl: './questions.component.html',
-  styleUrl: './questions.component.scss'
+  styleUrls: ['../../../../../styles/portal.scss', './questions.component.scss']
 })
 export class QuestionsComponent
   extends BaseListPagedComponent<ListQuestionsQueryDto, ListQuestionsRequest>
@@ -83,10 +83,10 @@ export class QuestionsComponent
   private destroyRef = inject(DestroyRef);
 
   readonly constraints = QUESTION_CONSTRAINTS;
-  readonly columns = ['orderNumber', 'text', 'category', 'points'];
-  get displayedColumns(): string[] {
-    return this.isPublished ? this.columns : [...this.columns, 'actions'];
-  }
+  readonly TestStatus = TheoryTestStatus;
+
+  /** a question was added, edited or deleted */
+  @Output() changed = new EventEmitter<void>();
 
   readonly testId = Number(this.route.snapshot.paramMap.get('id'));
   test: GetTheoryTestByIdQueryDto | null = null;
@@ -124,6 +124,7 @@ export class QuestionsComponent
   });
 
   @ViewChild('formCard') private formCard?: ElementRef<HTMLElement>;
+  @ViewChild('formDirective') private formDirective?: FormGroupDirective;
 
   isSaving = false;
   formError: string | null = null;
@@ -247,7 +248,15 @@ export class QuestionsComponent
       text: question.text,
       answers: question.answers.map((a) => ({ text: a.text, isCorrect: a.isCorrect }))
     });
-    // The admin layout scrolls its own container, not the window, so scroll the form itself into view.
+    // On a narrow screen the form is below the list.
+    this.formCard?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /** "New question" button: empty form, scrolled into view. */
+  onNew(): void {
+    if (this.formDirective) {
+      this.cancelEdit(this.formDirective);
+    }
     this.formCard?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -314,6 +323,7 @@ export class QuestionsComponent
           answers: this.answers.getRawValue()
         });
         this.loadPagedData();
+        this.changed.emit();
       },
       error: (err) => {
         this.isSaving = false;
@@ -336,6 +346,7 @@ export class QuestionsComponent
       .subscribe({
         next: () => {
           this.toaster.success(this.translate.instant('QUESTIONS.DELETED'));
+          this.changed.emit();
           if (this.editingId === question.id) {
             this.editingId = null;
             this.editingCategoryId = null;

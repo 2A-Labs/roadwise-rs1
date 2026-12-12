@@ -10,6 +10,7 @@ import { AdminSettingsComponent } from './admin-settings/admin-settings.componen
 import { LicenseCategoriesComponent } from './training/license-categories/license-categories.component';
 import { QuestionCategoriesComponent } from './theory-tests/question-categories/question-categories.component';
 import { TheoryTestsComponent } from './theory-tests/theory-tests/theory-tests.component';
+import { LearningContentComponent } from './theory-tests/learning-content/learning-content.component';
 import { QuestionsComponent } from './theory-tests/questions/questions.component';
 
 
@@ -23,6 +24,7 @@ import { QuestionsComponent } from './theory-tests/questions/questions.component
     LicenseCategoriesComponent,
     TheoryTestsComponent,
     QuestionsComponent,
+    LearningContentComponent,
   ],
   imports: [
     AdminRoutingModule,
