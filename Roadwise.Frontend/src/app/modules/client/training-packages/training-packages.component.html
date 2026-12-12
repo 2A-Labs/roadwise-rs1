@@ -1,0 +1,100 @@
+<div class="candidates-page">
+  <div class="header">
+    <h1>{{ 'TRAINING_PACKAGES.TITLE' | translate }}</h1>
+  </div>
+
+  <!-- NOVI PAKET -->
+  <form [formGroup]="form" #formDirective="ngForm" (ngSubmit)="onSubmit(formDirective)" class="package-form">
+    <h2>{{ 'TRAINING_PACKAGES.NEW_TITLE' | translate }}</h2>
+
+    @if (formError) {
+      <p class="error-message" role="alert">{{ formError }}</p>
+    }
+
+    <mat-form-field appearance="outline" class="search">
+      <mat-label>{{ 'TRAINING_PACKAGES.NAME' | translate }}</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error><app-fit-field-error [control]="form.controls.name" /></mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'TRAINING_PACKAGES.CATEGORY' | translate }}</mat-label>
+      <mat-select formControlName="licenseCategoryId">
+        @for (c of categories; track c.id) {
+          <mat-option [value]="c.id">{{ c.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error><app-fit-field-error [control]="form.controls.licenseCategoryId" /></mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'TRAINING_PACKAGES.PRICE' | translate }}</mat-label>
+      <input matInput type="number" formControlName="price" min="0" />
+      <mat-error><app-fit-field-error [control]="form.controls.price" /></mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'TRAINING_PACKAGES.CURRENCY' | translate }}</mat-label>
+      <mat-select formControlName="currencyCode">
+        @for (c of currencies; track c.code) {
+          <mat-option [value]="c.code">{{ c.code }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'TRAINING_PACKAGES.DRIVING_LESSONS' | translate }}</mat-label>
+      <input matInput type="number" formControlName="drivingLessons" min="1" />
+      <mat-error><app-fit-field-error [control]="form.controls.drivingLessons" /></mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'TRAINING_PACKAGES.THEORY_LESSONS' | translate }}</mat-label>
+      <input matInput type="number" formControlName="theoryLessons" min="0" />
+      <mat-error><app-fit-field-error [control]="form.controls.theoryLessons" /></mat-error>
+    </mat-form-field>
+
+    <div>
+      <button mat-flat-button type="submit" [disabled]="isSaving">
+        <mat-icon>add</mat-icon>
+        {{ 'TRAINING_PACKAGES.SAVE' | translate }}
+      </button>
+    </div>
+  </form>
+
+  <!-- LISTA PAKETA -->
+  @if (errorMessage) {
+    <p class="error-message" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (!isLoading && items.length === 0) {
+    <p>{{ 'TRAINING_PACKAGES.NO_DATA' | translate }}</p>
+  } @else {
+    <table mat-table [dataSource]="items">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>{{ 'TRAINING_PACKAGES.NAME' | translate }}</th>
+        <td mat-cell *matCellDef="let p">{{ p.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef>{{ 'TRAINING_PACKAGES.CATEGORY' | translate }}</th>
+        <td mat-cell *matCellDef="let p">{{ p.licenseCategoryName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef>{{ 'TRAINING_PACKAGES.PRICE' | translate }}</th>
+        <td mat-cell *matCellDef="let p">{{ p.price | number: '1.2-2' }} {{ p.currencyCode }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="lessons">
+        <th mat-header-cell *matHeaderCellDef>{{ 'TRAINING_PACKAGES.LESSONS' | translate }}</th>
+        <td mat-cell *matCellDef="let p">{{ p.drivingLessons }} / {{ p.theoryLessons }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let p; columns: displayedColumns"></tr>
+    </table>
+
+    <app-fit-paginator-bar [vm]="this" />
+  }
+</div>

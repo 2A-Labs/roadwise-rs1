@@ -11,6 +11,35 @@
         <p>{{ 'ACCOUNT.FIELDS.ADDRESS' | translate }}: {{ candidate.address ?? '–' }}</p>
         <p>{{ 'ACCOUNT.FIELDS.CITY' | translate }}: {{ candidate.city ?? '–' }}</p>
         <p>{{ 'CANDIDATES.CREATED_AT' | translate }}: {{ candidate.createdAtUtc | date: 'dd.MM.yyyy.' }}</p>
+
+        <!-- PAKETI OBUKE KANDIDATA -->
+        <h3>{{ 'ENROLLMENTS.TITLE' | translate }}</h3>
+        @for (e of enrollments; track e.id) {
+          <p>
+            {{ e.trainingPackageName }} ({{ e.licenseCategoryName }}) –
+            {{ e.price | number: '1.2-2' }} {{ e.currencyCode }},
+            {{ 'ENROLLMENTS.ENROLLED_AT' | translate }} {{ e.enrolledAtUtc | date: 'dd.MM.yyyy.' }}
+          </p>
+        } @empty {
+          <p>{{ 'ENROLLMENTS.NONE' | translate }}</p>
+        }
+
+        @if (enrollError) {
+          <p class="error-message" role="alert">{{ enrollError }}</p>
+        }
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ENROLLMENTS.PACKAGE' | translate }}</mat-label>
+          <mat-select [formControl]="packageControl">
+            @for (p of packages; track p.id) {
+              <mat-option [value]="p.id">{{ p.name }} ({{ p.licenseCategoryName }}, {{ p.price | number: '1.2-2' }} {{ p.currencyCode }})</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <button mat-flat-button type="button" (click)="onEnroll()" [disabled]="isEnrolling">
+          <mat-icon>how_to_reg</mat-icon>
+          {{ 'ENROLLMENTS.ENROLL' | translate }}
+        </button>
       </mat-card-content>
     }
 
