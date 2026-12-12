@@ -482,5 +482,27 @@
     "NAME": "Name",
     "CREATED_AT": "Added on",
     "BACK_TO_LIST": "Back to candidates"
+  },
+  "TRAINING_PACKAGES": {
+    "TITLE": "Training packages",
+    "NEW_TITLE": "New package",
+    "NAME": "Name",
+    "CATEGORY": "Category",
+    "PRICE": "Price",
+    "CURRENCY": "Currency",
+    "DRIVING_LESSONS": "Driving lessons",
+    "THEORY_LESSONS": "Theory lessons",
+    "LESSONS": "Driving / theory lessons",
+    "SAVE": "Add package",
+    "NO_DATA": "No packages to display",
+    "CREATED": "The package was added."
+  },
+  "ENROLLMENTS": {
+    "TITLE": "Training packages",
+    "NONE": "Not enrolled in any package yet.",
+    "ENROLLED_AT": "enrolled on",
+    "PACKAGE": "Package",
+    "ENROLL": "Enroll in package",
+    "CREATED": "The candidate was enrolled."
   }
 }
