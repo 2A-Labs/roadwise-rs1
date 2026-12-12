@@ -10,3 +10,14 @@
     padding: 48px 16px;
   }
 }
+
+.package-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 16px 0 32px;
+
+  h2 {
+    width: 100%;
+  }
+}

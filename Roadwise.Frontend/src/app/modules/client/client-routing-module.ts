@@ -8,6 +8,7 @@ import { BlankPageComponent } from '../shared/components/blank-page/blank-page.c
 import { CreateCandidateComponent } from './create-candidate/create-candidate.component';
 import { CandidatesListComponent } from './candidates-list/candidates-list.component';
 import { CandidateDetailsComponent } from './candidate-details/candidate-details.component';
+import { TrainingPackagesComponent } from './training-packages/training-packages.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 
@@ -47,6 +48,13 @@ const routes: Routes = [
         canActivate: [myAuthGuard],
         data: myAuthData({ requireInstructor: true }),
         component: CandidateDetailsComponent
+      },
+      // /client/instructor/packages → paketi obuke
+      {
+        path: 'instructor/packages',
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireInstructor: true }),
+        component: TrainingPackagesComponent
       },
       // /client/candidate → samo kandidati
       {

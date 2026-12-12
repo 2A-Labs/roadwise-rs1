@@ -97,5 +97,41 @@
         <p>{{ 'INSTRUCTOR.PROFILE.NO_HISTORY' | translate }}</p>
       </div>
     </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'ENROLLMENTS.TITLE' | translate }}</h2>
+      </div>
+      @for (enrollment of enrollments; track enrollment.id) {
+        <p>
+          {{ enrollment.trainingPackageName }} ({{ enrollment.licenseCategoryName }}) –
+          {{ enrollment.price | number: '1.2-2' }} {{ enrollment.currencyCode }},
+          {{ 'ENROLLMENTS.ENROLLED_AT' | translate }}
+          {{ enrollment.enrolledAtUtc | date: 'dd.MM.yyyy.' }}
+        </p>
+      } @empty {
+        <p>{{ 'ENROLLMENTS.NONE' | translate }}</p>
+      }
+
+      @if (enrollError) {
+        <p class="error" role="alert">{{ enrollError }}</p>
+      }
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'ENROLLMENTS.PACKAGE' | translate }}</mat-label>
+        <mat-select [formControl]="packageControl">
+          @for (trainingPackage of packages; track trainingPackage.id) {
+            <mat-option [value]="trainingPackage.id">
+              {{ trainingPackage.name }} ({{ trainingPackage.licenseCategoryName }},
+              {{ trainingPackage.price | number: '1.2-2' }} {{ trainingPackage.currencyCode }})
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <button class="button primary" type="button" (click)="onEnroll()" [disabled]="isEnrolling">
+        <mat-icon>how_to_reg</mat-icon>
+        {{ 'ENROLLMENTS.ENROLL' | translate }}
+      </button>
+    </section>
   }
 </div>
