@@ -1,0 +1,242 @@
+@use '../../../../../styles/roadwise' as rw;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// the <aside> itself is the flex item of the layout (needed for position: sticky)
+:host {
+  display: contents;
+}
+
+.icon-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rw.$ink;
+  cursor: pointer;
+}
+
+// === MOBILE: top bar ===
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 16px;
+  background: rw.$white;
+  box-shadow: 0 1px 6px rgba(rw.$ink, 0.15);
+}
+
+a {
+  color: rw.$ink;
+  text-decoration: none;
+  border-radius: 6px;
+
+  &:focus-visible {
+    outline: 2px solid rw.$blue;
+    outline-offset: 2px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+
+  span {
+    display: block;
+  }
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.brand-role {
+  color: rw.$muted;
+  font-size: 11px;
+}
+
+// === MOBILE: bottom navigation ===
+.links {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: flex;
+  background: rw.$white;
+  box-shadow: 0 -1px 6px rgba(rw.$ink, 0.15);
+
+  a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    height: 60px;
+    font-size: 11px;
+    text-align: center;
+
+    &.active {
+      color: rw.$blue;
+    }
+  }
+}
+
+.next-lesson,
+.avatar,
+.email,
+.sign-out span {
+  display: none;
+}
+
+.icon-link,
+.sign-out {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+
+  &:hover,
+  &.active {
+    color: rw.$blue;
+  }
+}
+
+// === DESKTOP ===
+@media (min-width: 900px) {
+  .sidebar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    flex: 0 0 260px;
+    height: 100dvh;
+    padding: 22px 12px 16px;
+    overflow-y: auto;
+    box-shadow: 1px 0 6px rgba(rw.$ink, 0.2);
+  }
+
+  .brand {
+    margin: 0 0 32px;
+    padding: 0 4px 22px;
+    border-bottom: 1px solid rw.$muted;
+    border-radius: 0;
+  }
+
+  .links {
+    position: static;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: auto;
+    box-shadow: none;
+
+    a {
+      position: relative;
+      flex: none;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 18px;
+      height: 40px;
+      padding: 0 10px;
+      font-size: 15px;
+
+      &:hover {
+        background: rw.$background;
+      }
+
+      &.active {
+        background: #d4ddf8;
+
+        // marker on the edge of the sidebar
+        &::before {
+          content: '';
+          position: absolute;
+          left: -12px;
+          width: 3px;
+          height: 100%;
+          background: rw.$blue;
+        }
+      }
+    }
+  }
+
+  .next-lesson {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 24px 0;
+    padding: 12px 14px;
+    border: 1px solid rw.$blue;
+    border-radius: 6px;
+    background: rw.$background;
+    font-size: 14px;
+
+    .value {
+      color: rw.$blue;
+      font-size: 13px;
+    }
+  }
+
+  .account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 4px 10px;
+    border-bottom: 1px solid rw.$muted;
+  }
+
+  .avatar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #d9dce3;
+    color: rw.$muted;
+    font-size: 20px;
+  }
+
+  .email {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .icon-link {
+    flex: none;
+    width: 32px;
+    height: 32px;
+  }
+
+  .sign-out {
+    width: 100%;
+    flex: none;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+
+    mat-icon {
+      display: none;
+    }
+
+    span {
+      display: inline;
+    }
+  }
+}

@@ -1,0 +1,26 @@
+@use 'roadwise' as rw;
+
+// Frame and heading of the candidate pages
+@mixin page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+
+  @media (min-width: 900px) {
+    padding: 44px 40px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+@mixin card {
+  padding: 16px 18px;
+  border: 1px solid #e6eaf1;
+  border-radius: 10px;
+  background: rw.$white;
+}

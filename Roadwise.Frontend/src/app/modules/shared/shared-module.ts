@@ -12,6 +12,8 @@ import { FitTableSkeletonComponent } from './components/fit-table-skeleton/fit-t
 import { FitFieldErrorComponent } from './components/fit-field-error/fit-field-error.component';
 import { CurrencySelectorComponent } from './components/currency-selector/currency-selector.component';
 import { AppHeaderComponent } from './components/app-header/app-header.component';
+import { PortalSidebarComponent } from './components/portal-sidebar/portal-sidebar.component';
+import { BlankPageComponent } from './components/blank-page/blank-page.component';
 import { MoneyPipe } from './pipes/money.pipe';
 import { ApiUrlPipe } from './pipes/api-url.pipe';
 import { ImageDropZoneComponent } from './components/image-drop-zone/image-drop-zone.component';
@@ -27,6 +29,8 @@ import { ImageDropZoneComponent } from './components/image-drop-zone/image-drop-
     FitFieldErrorComponent,
     CurrencySelectorComponent,
     AppHeaderComponent,
+    PortalSidebarComponent,
+    BlankPageComponent,
     MoneyPipe,
     ApiUrlPipe,
     ImageDropZoneComponent
@@ -54,6 +58,8 @@ import { ImageDropZoneComponent } from './components/image-drop-zone/image-drop-
     FitFieldErrorComponent,
     CurrencySelectorComponent,
     AppHeaderComponent,
+    PortalSidebarComponent,
+    BlankPageComponent,
     MoneyPipe,
     ApiUrlPipe,
     ImageDropZoneComponent,

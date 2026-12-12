@@ -1,0 +1,18 @@
+@use '../../../../../styles/roadwise' as rw;
+@use '../../../../../styles/portal-page';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.blank-page {
+  @include portal-page.page;
+
+  p {
+    margin: 4px 0 0;
+    color: rw.$muted;
+    font-size: 13px;
+  }
+}

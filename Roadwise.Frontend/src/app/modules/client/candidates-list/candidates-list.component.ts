@@ -12,14 +12,14 @@ import { getErrorMessage } from '../../../core/interceptors/error-logging-interc
 
 /**
  * Lista kandidata za instruktora (/client/instructor/candidates): pretraga po imenu,
- * prezimenu ili emailu, straničenje, klik na red otvara detalje kandidata.
+ * prezimenu ili emailu, straničenje, dugme otvara detalje kandidata.
  * Isti obrazac kao QuestionCategoriesComponent (BaseListPagedComponent).
  */
 @Component({
   selector: 'app-candidates-list',
   standalone: false,
   templateUrl: './candidates-list.component.html',
-  styleUrl: './candidates-list.component.scss',
+  styleUrls: ['../../../../styles/portal.scss', './candidates-list.component.scss'],
 })
 export class CandidatesListComponent
   extends BaseListPagedComponent<ListCandidatesQueryDto, ListCandidatesRequest>
@@ -29,7 +29,6 @@ export class CandidatesListComponent
   private destroyRef = inject(DestroyRef);
 
   readonly searchControl = new FormControl<string>('', { nonNullable: true });
-  readonly displayedColumns = ['name', 'email', 'city'];
 
   constructor() {
     super();

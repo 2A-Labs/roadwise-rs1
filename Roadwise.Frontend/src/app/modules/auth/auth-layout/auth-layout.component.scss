@@ -1,0 +1,48 @@
+@use '../../../../styles/roadwise' as rw;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.auth-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: rw.$background;
+}
+
+// mobile: form on top, photo below it
+.auth-main {
+  padding: 56px 20px 32px;
+}
+
+.auth-photo {
+  flex: 1 0 240px;
+  background:
+    linear-gradient(rgba(rw.$blue, 0.68), rgba(rw.$blue, 0.68)),
+    url('/images/auth-car.webp') center 72% / cover;
+  clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 100%);
+}
+
+// desktop: photo on the left, form on the right
+@media (min-width: 900px) {
+  .auth-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100dvh;
+    margin-left: 47.5%;
+    padding: 40px 48px 40px 24px;
+  }
+
+  // fixed: a long form (registration) scrolls, the photo stays
+  .auth-photo {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 47.5%;
+    background-position: center, 40% 85%;
+    clip-path: polygon(0 0, 100% 0, 79% 100%, 0 100%);
+  }
+}
