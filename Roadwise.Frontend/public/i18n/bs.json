@@ -505,6 +505,18 @@
       "OPEN_THEORY": "Otvori teoriju",
       "UPCOMING_LESSONS": "Naredni časovi",
       "BOOK_MORE": "Zakaži"
+    },
+    "THEORY": {
+      "TITLE": "Teorija",
+      "SUBTITLE": "Učite po oblastima uz video lekcije i dokumente, pa se provjerite testovima.",
+      "TAB_VIDEOS": "Video lekcije",
+      "TAB_DOCUMENTS": "Dokumenti",
+      "TAB_TESTS": "Testovi",
+      "TESTS_TITLE": "Testovi za vježbu",
+      "NO_TESTS": "Trenutno nema objavljenih testova",
+      "QUESTIONS": "pitanja",
+      "PASS": "prolaz",
+      "PUBLISHED": "objavljen"
     }
   },
   "INSTRUCTOR": {

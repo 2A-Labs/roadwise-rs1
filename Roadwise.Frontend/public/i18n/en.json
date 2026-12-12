@@ -505,6 +505,18 @@
       "OPEN_THEORY": "Open theory",
       "UPCOMING_LESSONS": "Upcoming lessons",
       "BOOK_MORE": "Book more"
+    },
+    "THEORY": {
+      "TITLE": "Theory",
+      "SUBTITLE": "Learn by area with video lessons and documents, then check yourself with practice tests.",
+      "TAB_VIDEOS": "Video lessons",
+      "TAB_DOCUMENTS": "Documents",
+      "TAB_TESTS": "Practice tests",
+      "TESTS_TITLE": "Practice tests",
+      "NO_TESTS": "There are no published tests yet",
+      "QUESTIONS": "questions",
+      "PASS": "pass",
+      "PUBLISHED": "published"
     }
   },
   "INSTRUCTOR": {
