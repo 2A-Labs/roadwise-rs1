@@ -16,6 +16,15 @@ export interface StartTestAttemptCommand {
   theoryTestId: number;
 }
 
+/**
+ * Body for PUT /TestAttempts/{id}/Questions/{questionId}
+ * Corresponds to: SaveAttemptAnswerCommand.cs (the ids come from the route)
+ */
+export interface SaveAttemptAnswerCommand {
+  /** the whole selection for the question; an empty list clears it */
+  answerIds: number[];
+}
+
 // === QUERIES (READ) ===
 
 /**
@@ -41,6 +50,8 @@ export interface AttemptQuestionDto {
   points: number;
   orderNumber: number;
   answers: AttemptAnswerDto[];
+  /** answers the candidate already saved for this question */
+  selectedAnswerIds: number[];
 }
 
 /** No isCorrect on purpose: the candidate must not see the solution. */

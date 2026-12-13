@@ -1,17 +1,20 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import {
   AttemptQuestionDto,
   GetTestAttemptByIdQueryDto
 } from '../../../api-services/test-attempts/test-attempts-api.model';
 import { TestAttemptsApiService } from '../../../api-services/test-attempts/test-attempts-api.service';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
+import { ToasterService } from '../../../core/services/toaster.service';
 
 /**
  * An unfinished test attempt (/client/candidate/attempts/:id): one question at a time.
- * Choosing answers (#41), finishing the test (#42) and the time limit (#43) come in their own issues.
- * Leaving the page does not end the attempt: the candidate can continue it from the theory page.
+ * The candidate marks one or more answers (#41); the selection is saved when they move to another question
+ * or leave the test. Finishing the test (#42) and the time limit (#43) come in their own issues.
  */
 @Component({
   selector: 'app-candidate-test-attempt',
@@ -22,6 +25,9 @@ import { getErrorMessage } from '../../../core/interceptors/error-logging-interc
 export class CandidateTestAttemptComponent implements OnInit {
   private api = inject(TestAttemptsApiService);
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private toaster = inject(ToasterService);
+  private translate = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
 
   /** Letters shown before the answers (a question has at most 4 answers). */
@@ -32,6 +38,9 @@ export class CandidateTestAttemptComponent implements OnInit {
   currentIndex = 0;
   isLoading = true;
   errorMessage: string | null = null;
+
+  /** marked answers per question id (what the candidate sees, saved or not yet) */
+  private selected = new Map<number, Set<number>>();
 
   get currentQuestion(): AttemptQuestionDto | null {
     return this.attempt?.questions[this.currentIndex] ?? null;
@@ -46,6 +55,10 @@ export class CandidateTestAttemptComponent implements OnInit {
     return this.questionCount === 0 ? 0 : ((this.currentIndex + 1) / this.questionCount) * 100;
   }
 
+  get answeredCount(): number {
+    return this.attempt?.questions.filter((q) => this.isAnswered(q.id)).length ?? 0;
+  }
+
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -55,6 +68,10 @@ export class CandidateTestAttemptComponent implements OnInit {
       .subscribe({
         next: (attempt) => {
           this.attempt = attempt;
+          // start from what is already saved, e.g. after a refresh
+          for (const q of attempt.questions) {
+            this.selected.set(q.id, new Set(q.selectedAnswerIds));
+          }
           this.isLoading = false;
         },
         // 404 (not your attempt) or 409 (already finished)
@@ -65,10 +82,35 @@ export class CandidateTestAttemptComponent implements OnInit {
       });
   }
 
-  goTo(index: number): void {
-    if (index >= 0 && index < this.questionCount) {
-      this.currentIndex = index;
+  isSelected(questionId: number, answerId: number): boolean {
+    return this.selected.get(questionId)?.has(answerId) ?? false;
+  }
+
+  isAnswered(questionId: number): boolean {
+    return (this.selected.get(questionId)?.size ?? 0) > 0;
+  }
+
+  /** Marks or unmarks an answer; more than one answer can be marked. */
+  toggleAnswer(answerId: number): void {
+    const question = this.currentQuestion;
+    if (!question) {
+      return;
     }
+
+    const answers = this.selected.get(question.id)!;
+    if (answers.has(answerId)) {
+      answers.delete(answerId);
+    } else {
+      answers.add(answerId);
+    }
+  }
+
+  goTo(index: number): void {
+    if (index < 0 || index >= this.questionCount || index === this.currentIndex) {
+      return;
+    }
+    this.saveCurrent();
+    this.currentIndex = index;
   }
 
   previous(): void {
@@ -77,5 +119,40 @@ export class CandidateTestAttemptComponent implements OnInit {
 
   next(): void {
     this.goTo(this.currentIndex + 1);
+  }
+
+  /** Saves the current question first, so leaving does not lose the last selection. */
+  leave(): void {
+    this.saveCurrent(() => this.router.navigate(['/client/candidate/theory']));
+  }
+
+  /**
+   * Sends the current question's selection on every move, also when it did not change:
+   * saving the same selection again does nothing on the server, but a closed attempt (old tab) is noticed
+   * in either direction. Not cancelled when the page closes, so the save still finishes after "Leave test".
+   */
+  private saveCurrent(done?: () => void): void {
+    const question = this.currentQuestion;
+    if (!this.attempt || !question) {
+      done?.();
+      return;
+    }
+
+    const answerIds = [...this.selected.get(question.id)!];
+
+    this.api.saveAnswer(this.attempt.id, question.id, { answerIds }).subscribe({
+      next: () => done?.(),
+      error: (err: HttpErrorResponse) => this.onSaveError(err)
+    });
+  }
+
+  /** 409: the attempt was closed (another test was started, e.g. in another tab) → back to the theory page. */
+  private onSaveError(err: HttpErrorResponse): void {
+    if (err.status === 409) {
+      this.toaster.error(this.translate.instant('CANDIDATE.ATTEMPT.CLOSED'));
+      this.router.navigate(['/client/candidate/theory']);
+      return;
+    }
+    this.toaster.error(getErrorMessage(err));
   }
 }
