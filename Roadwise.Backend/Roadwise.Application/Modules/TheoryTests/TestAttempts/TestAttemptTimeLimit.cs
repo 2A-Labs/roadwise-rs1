@@ -25,17 +25,16 @@ public static class TestAttemptTimeLimit
         attempt.DeadlineUtc is DateTime deadline && nowUtc > deadline.AddSeconds(GraceSeconds);
 
     /// <summary>
-    /// An unfinished attempt whose time is over is handed in with whatever was answered,
+    /// An unfinished attempt whose time is over is handed in (and scored) with whatever was answered,
     /// as if it had been submitted exactly at the deadline. Returns true if it was closed now.
     /// The caller saves the changes.
     /// </summary>
-    public static bool SubmitIfOver(TestAttemptEntity attempt, DateTime nowUtc)
+    public static async Task<bool> SubmitIfOverAsync(IAppDbContext ctx, TestAttemptEntity attempt, DateTime nowUtc, CancellationToken ct)
     {
         if (attempt.Status != TestAttemptStatus.InProgress || !IsOver(attempt, nowUtc))
             return false;
 
-        attempt.Status = TestAttemptStatus.Submitted;
-        attempt.SubmittedAtUtc = attempt.DeadlineUtc;
+        await TestAttemptSubmission.SubmitAsync(ctx, attempt, attempt.DeadlineUtc!.Value, ct);
         return true;
     }
 }

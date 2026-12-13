@@ -24,11 +24,8 @@ public sealed class SubmitTestAttemptCommandHandler(IAppDbContext ctx, IAppCurre
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
         // Too late (#43): it still counts as handed in, but at the deadline, not now.
-        if (!TestAttemptTimeLimit.SubmitIfOver(attempt, now))
-        {
-            attempt.Status = TestAttemptStatus.Submitted;
-            attempt.SubmittedAtUtc = now;
-        }
+        if (!await TestAttemptTimeLimit.SubmitIfOverAsync(ctx, attempt, now, ct))
+            await TestAttemptSubmission.SubmitAsync(ctx, attempt, now, ct);
 
         await ctx.SaveChangesAsync(ct);
 
