@@ -9,6 +9,7 @@ import { CreateCandidateComponent } from './create-candidate/create-candidate.co
 import { CandidatesListComponent } from './candidates-list/candidates-list.component';
 import { CandidateDetailsComponent } from './candidate-details/candidate-details.component';
 import { CandidateTheoryComponent } from './candidate-theory/candidate-theory.component';
+import { CandidateTestAttemptComponent } from './candidate-test-attempt/candidate-test-attempt.component';
 import { TrainingPackagesComponent } from './training-packages/training-packages.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
@@ -82,6 +83,13 @@ const routes: Routes = [
         canActivate: [myAuthGuard],
         data: { ...myAuthData({ requireCandidate: true }), titleKey: 'CANDIDATE.NAV.BOOK_LESSON' },
         component: BlankPageComponent
+      },
+      // /client/candidate/attempts/5 → kandidat radi test (nezavršen pokušaj)
+      {
+        path: 'candidate/attempts/:id',
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireCandidate: true }),
+        component: CandidateTestAttemptComponent
       },
       // /client/candidate/theory → teorija (tabovi: video lekcije, dokumenti, testovi)
       {
