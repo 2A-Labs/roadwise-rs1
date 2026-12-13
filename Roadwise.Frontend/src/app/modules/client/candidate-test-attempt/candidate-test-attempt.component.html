@@ -1,0 +1,102 @@
+<div class="dashboard">
+  <a class="leave" routerLink="/client/candidate/theory">← {{ 'CANDIDATE.ATTEMPT.LEAVE' | translate }}</a>
+
+  @if (errorMessage) {
+    <section class="card">
+      <div class="empty">
+        <mat-icon>error_outline</mat-icon>
+        <p>{{ errorMessage }}</p>
+      </div>
+    </section>
+  }
+
+  <!-- only old data: publishing a test without questions is not allowed anymore (#37) -->
+  @if (attempt && questionCount === 0) {
+    <section class="card">
+      <div class="empty">
+        <mat-icon>quiz</mat-icon>
+        <p>{{ 'CANDIDATE.ATTEMPT.NO_QUESTIONS' | translate }}</p>
+      </div>
+    </section>
+  }
+
+  @if (attempt && currentQuestion; as question) {
+    <header class="page-header">
+      <div>
+        <h1>{{ attempt.theoryTestTitle }}</h1>
+        <p>
+          {{ 'CANDIDATE.ATTEMPT.QUESTION_OF' | translate: { current: currentIndex + 1, total: questionCount } }}
+          · {{ 'CANDIDATE.ATTEMPT.AREA' | translate }}: {{ question.questionCategoryName }}
+        </p>
+      </div>
+    </header>
+
+    <div class="progress" role="progressbar" [attr.aria-valuenow]="currentIndex + 1" aria-valuemin="1" [attr.aria-valuemax]="questionCount">
+      <div class="progress-fill" [style.width.%]="progress"></div>
+    </div>
+
+    <div class="attempt-layout">
+      <!-- CURRENT QUESTION -->
+      <section class="card question-card">
+        <div class="question-meta">
+          <span class="badge question-badge">{{ 'CANDIDATE.ATTEMPT.QUESTION' | translate }} {{ currentIndex + 1 }}</span>
+          <span class="note">{{ 'CANDIDATE.ATTEMPT.POINTS' | translate: { points: question.points } }}</span>
+        </div>
+
+        <h2 class="question-text">{{ question.text }}</h2>
+
+        @if (question.imagePath | apiUrl; as src) {
+          <div class="question-image">
+            <img [src]="src" [alt]="question.text" />
+          </div>
+        }
+
+        <!-- Choosing answers comes in #41 (a question can have more than one correct answer). -->
+        <ul class="answers">
+          @for (answer of question.answers; track answer.id; let i = $index) {
+            <li class="answer">
+              <span class="letter">{{ letters[i] }}</span>
+              <span>{{ answer.text }}</span>
+            </li>
+          }
+        </ul>
+
+        <footer class="question-footer">
+          <button type="button" class="button" (click)="previous()" [disabled]="currentIndex === 0">
+            ‹ {{ 'CANDIDATE.ATTEMPT.PREVIOUS' | translate }}
+          </button>
+          <button type="button" class="button primary" (click)="next()" [disabled]="currentIndex === questionCount - 1">
+            {{ 'CANDIDATE.ATTEMPT.NEXT' | translate }} ›
+          </button>
+        </footer>
+      </section>
+
+      <!-- QUESTION GRID -->
+      <aside class="card grid-card">
+        <div class="card-header">
+          <h2>{{ 'CANDIDATE.ATTEMPT.QUESTIONS' | translate }}</h2>
+        </div>
+
+        <div class="question-grid">
+          @for (q of attempt.questions; track q.id; let i = $index) {
+            <button
+              type="button"
+              [class.current]="i === currentIndex"
+              [attr.aria-current]="i === currentIndex"
+              (click)="goTo(i)"
+            >
+              {{ i + 1 }}
+            </button>
+          }
+        </div>
+
+        <ul class="legend">
+          <li><span class="swatch current"></span>{{ 'CANDIDATE.ATTEMPT.LEGEND_CURRENT' | translate }}</li>
+          <li><span class="swatch"></span>{{ 'CANDIDATE.ATTEMPT.LEGEND_NOT_ANSWERED' | translate }}</li>
+        </ul>
+
+        <p class="info">{{ 'CANDIDATE.ATTEMPT.CONTINUE_INFO' | translate }}</p>
+      </aside>
+    </div>
+  }
+</div>
