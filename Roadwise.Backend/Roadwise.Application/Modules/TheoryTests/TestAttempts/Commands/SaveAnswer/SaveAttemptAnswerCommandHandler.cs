@@ -22,7 +22,7 @@ public sealed class SaveAttemptAnswerCommandHandler(IAppDbContext ctx, IAppCurre
             throw new RoadwiseConflictException("Ovaj pokušaj je završen ili zatvoren.");
 
         // Answers after the deadline are not accepted; the attempt is handed in with what it had (#43).
-        if (TestAttemptTimeLimit.SubmitIfOver(attempt, timeProvider.GetUtcNow().UtcDateTime))
+        if (await TestAttemptTimeLimit.SubmitIfOverAsync(ctx, attempt, timeProvider.GetUtcNow().UtcDateTime, ct))
         {
             await ctx.SaveChangesAsync(ct);
             throw new RoadwiseConflictException("Vrijeme za ovaj test je isteklo. Test je predan.");

@@ -24,7 +24,7 @@ public sealed class GetTestAttemptByIdQueryHandler(IAppDbContext ctx, IAppCurren
 
         // e.g. the candidate closed the tab and came back after the deadline (#43).
         var now = timeProvider.GetUtcNow().UtcDateTime;
-        if (TestAttemptTimeLimit.SubmitIfOver(attempt, now))
+        if (await TestAttemptTimeLimit.SubmitIfOverAsync(ctx, attempt, now, ct))
         {
             await ctx.SaveChangesAsync(ct);
             throw new RoadwiseConflictException("Vrijeme za ovaj test je isteklo. Test je predan.");
