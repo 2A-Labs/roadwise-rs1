@@ -29,6 +29,15 @@ public class TestAttemptEntity : BaseEntity
     /// </summary>
     public int? TimeLimitMinutes { get; set; }
 
+    /// <summary>Points the candidate got (#44). Null until the attempt is submitted.</summary>
+    public int? Score { get; set; }
+
+    /// <summary>Sum of the points of all questions at the moment of submitting. Null until submitted.</summary>
+    public int? MaxScore { get; set; }
+
+    /// <summary>Score reached the test's pass percentage. Null until submitted.</summary>
+    public bool? Passed { get; set; }
+
     /// <summary>When the time runs out, or null if the attempt has no time limit.</summary>
     public DateTime? DeadlineUtc => TimeLimitMinutes is int minutes ? StartedAtUtc.AddMinutes(minutes) : null;
 }

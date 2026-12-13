@@ -28,7 +28,7 @@ public sealed class StartTestAttemptCommandHandler(IAppDbContext ctx, IAppCurren
             .ToListAsync(ct);
         foreach (var old in unfinished)
         {
-            if (!TestAttemptTimeLimit.SubmitIfOver(old, now))
+            if (!await TestAttemptTimeLimit.SubmitIfOverAsync(ctx, old, now, ct))
                 old.Status = TestAttemptStatus.Abandoned;
         }
 
