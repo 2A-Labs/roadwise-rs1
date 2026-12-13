@@ -1,11 +1,3 @@
-/** Same numbers as TestAttemptStatus.cs (the backend sends it as a number). */
-export enum TestAttemptStatus {
-  InProgress = 0,
-  Submitted = 1,
-  /** closed because the candidate started another test */
-  Abandoned = 2
-}
-
 // === COMMANDS (WRITE) ===
 
 /**
@@ -33,9 +25,8 @@ export interface SaveAttemptAnswerCommand {
  */
 export interface GetTestAttemptByIdQueryDto {
   id: number;
-  theoryTestId: number;
   theoryTestTitle: string;
-  status: TestAttemptStatus;
+  /** when the attempt started; the time limit (#43) counts from here */
   startedAtUtc: string;
   questions: AttemptQuestionDto[];
 }
@@ -48,7 +39,7 @@ export interface AttemptQuestionDto {
   /** area of the question (its category) */
   questionCategoryName: string;
   points: number;
-  orderNumber: number;
+  /** already in order */
   answers: AttemptAnswerDto[];
   /** answers the candidate already saved for this question */
   selectedAnswerIds: number[];
@@ -58,5 +49,4 @@ export interface AttemptQuestionDto {
 export interface AttemptAnswerDto {
   id: number;
   text: string;
-  orderNumber: number;
 }

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, HostListener, inject, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -14,7 +14,7 @@ import { ToasterService } from '../../../core/services/toaster.service';
 /**
  * An unfinished test attempt (/client/candidate/attempts/:id): one question at a time.
  * The candidate marks one or more answers (#41); the selection is saved when they move to another question
- * or leave the test. Finishing the test (#42) and the time limit (#43) come in their own issues.
+ * or leave the test. "Finish test" hands it in (#42). The time limit (#43) comes in its own issue.
  */
 @Component({
   selector: 'app-candidate-test-attempt',
@@ -36,7 +36,10 @@ export class CandidateTestAttemptComponent implements OnInit {
   attempt: GetTestAttemptByIdQueryDto | null = null;
   /** index in attempt.questions (0-based), the number shown to the candidate is index + 1 */
   currentIndex = 0;
-  isLoading = true;
+  /** true while the attempt is being handed in, so "Finish test" cannot be clicked twice */
+  isSubmitting = false;
+  /** the "hand in the test?" prompt is open */
+  isFinishPromptOpen = false;
   errorMessage: string | null = null;
 
   /** marked answers per question id (what the candidate sees, saved or not yet) */
@@ -72,13 +75,9 @@ export class CandidateTestAttemptComponent implements OnInit {
           for (const q of attempt.questions) {
             this.selected.set(q.id, new Set(q.selectedAnswerIds));
           }
-          this.isLoading = false;
         },
         // 404 (not your attempt) or 409 (already finished)
-        error: (err) => {
-          this.errorMessage = getErrorMessage(err);
-          this.isLoading = false;
-        }
+        error: (err) => (this.errorMessage = getErrorMessage(err))
       });
   }
 
@@ -126,6 +125,50 @@ export class CandidateTestAttemptComponent implements OnInit {
     this.saveCurrent(() => this.router.navigate(['/client/candidate/theory']));
   }
 
+  /** number of questions without a marked answer, shown in the prompt */
+  get unansweredCount(): number {
+    return this.questionCount - this.answeredCount;
+  }
+
+  /** "Finish test": always asks first. Unanswered questions are allowed. */
+  openFinishPrompt(): void {
+    if (this.attempt && !this.isSubmitting) {
+      this.isFinishPromptOpen = true;
+    }
+  }
+
+  closeFinishPrompt(): void {
+    if (!this.isSubmitting) {
+      this.isFinishPromptOpen = false;
+    }
+  }
+
+  /** Escape closes the prompt, like a normal dialog. */
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeFinishPrompt();
+  }
+
+  /** Saves the current question first, then hands in the attempt. */
+  submit(): void {
+    if (!this.attempt || this.isSubmitting) {
+      return;
+    }
+    const attemptId = this.attempt.id;
+    this.isSubmitting = true;
+
+    this.saveCurrent(() => {
+      this.api.submit(attemptId).subscribe({
+        next: () => {
+          // the result page comes in #45; until then back to the list
+          this.toaster.success(this.translate.instant('CANDIDATE.ATTEMPT.SUBMITTED'));
+          this.router.navigate(['/client/candidate/theory']);
+        },
+        error: (err: HttpErrorResponse) => this.onSaveError(err)
+      });
+    });
+  }
+
   /**
    * Sends the current question's selection on every move, also when it did not change:
    * saving the same selection again does nothing on the server, but a closed attempt (old tab) is noticed
@@ -146,8 +189,11 @@ export class CandidateTestAttemptComponent implements OnInit {
     });
   }
 
-  /** 409: the attempt was closed (another test was started, e.g. in another tab) → back to the theory page. */
+  /** 409: the attempt is not open anymore (submitted, or another test was started, e.g. in another tab) → back to the theory page. */
   private onSaveError(err: HttpErrorResponse): void {
+    this.isSubmitting = false;
+    this.isFinishPromptOpen = false;
+
     if (err.status === 409) {
       this.toaster.error(this.translate.instant('CANDIDATE.ATTEMPT.CLOSED'));
       this.router.navigate(['/client/candidate/theory']);

@@ -30,6 +30,9 @@
           · {{ 'CANDIDATE.ATTEMPT.AREA' | translate }}: {{ question.questionCategoryName }}
         </p>
       </div>
+      <button type="button" class="button primary" (click)="openFinishPrompt()" [disabled]="isSubmitting">
+        {{ 'CANDIDATE.ATTEMPT.FINISH' | translate }}
+      </button>
     </header>
 
     <div class="progress" role="progressbar" [attr.aria-valuenow]="currentIndex + 1" aria-valuemin="1" [attr.aria-valuemax]="questionCount">
@@ -76,9 +79,16 @@
           <button type="button" class="button" (click)="previous()" [disabled]="currentIndex === 0">
             ‹ {{ 'CANDIDATE.ATTEMPT.PREVIOUS' | translate }}
           </button>
-          <button type="button" class="button primary" (click)="next()" [disabled]="currentIndex === questionCount - 1">
-            {{ 'CANDIDATE.ATTEMPT.NEXT' | translate }} ›
-          </button>
+          <!-- on the last question "Next" becomes "Finish test" (same prompt as the button at the top) -->
+          @if (currentIndex < questionCount - 1) {
+            <button type="button" class="button primary" (click)="next()">
+              {{ 'CANDIDATE.ATTEMPT.NEXT' | translate }} ›
+            </button>
+          } @else {
+            <button type="button" class="button primary" (click)="openFinishPrompt()" [disabled]="isSubmitting">
+              {{ 'CANDIDATE.ATTEMPT.FINISH' | translate }}
+            </button>
+          }
         </footer>
       </section>
 
@@ -111,6 +121,33 @@
 
         <p class="info">{{ 'CANDIDATE.ATTEMPT.CONTINUE_INFO' | translate }}</p>
       </aside>
+    </div>
+  }
+
+  <!-- "Hand in the test?" prompt, in the same style as the page (card + page buttons) -->
+  @if (isFinishPromptOpen) {
+    <div class="prompt-backdrop" (click)="closeFinishPrompt()">
+      <section
+        class="card prompt"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="finish-title"
+        (click)="$event.stopPropagation()"
+      >
+        <h2 id="finish-title">{{ 'CANDIDATE.ATTEMPT.FINISH_TITLE' | translate }}</h2>
+        <p>{{ 'CANDIDATE.ATTEMPT.FINISH_MESSAGE' | translate }}</p>
+        @if (unansweredCount > 0) {
+          <p class="prompt-warning">{{ 'CANDIDATE.ATTEMPT.FINISH_UNANSWERED' | translate: { count: unansweredCount } }}</p>
+        }
+        <div class="prompt-actions">
+          <button type="button" class="button" (click)="closeFinishPrompt()" [disabled]="isSubmitting">
+            {{ 'COMMON.CANCEL' | translate }}
+          </button>
+          <button type="button" class="button primary" (click)="submit()" [disabled]="isSubmitting">
+            {{ 'CANDIDATE.ATTEMPT.FINISH' | translate }}
+          </button>
+        </div>
+      </section>
     </div>
   }
 </div>
