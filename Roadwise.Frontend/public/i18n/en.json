@@ -530,8 +530,12 @@
       "QUESTIONS": "Questions",
       "LEGEND_CURRENT": "Current",
       "LEGEND_NOT_ANSWERED": "Not answered",
-      "CONTINUE_INFO": "If you lose connection, refresh the page and continue where you left off. Starting another test closes this attempt.",
-      "NO_QUESTIONS": "This test has no questions."
+      "CONTINUE_INFO": "Starting another test closes this attempt.",
+      "NO_QUESTIONS": "This test has no questions.",
+      "MULTIPLE_HINT": "There can be more than one correct answer.",
+      "ANSWERED_COUNT": "{{count}} answered",
+      "LEGEND_ANSWERED": "Answered",
+      "CLOSED": "This attempt was closed because you started another test."
     }
   },
   "INSTRUCTOR": {

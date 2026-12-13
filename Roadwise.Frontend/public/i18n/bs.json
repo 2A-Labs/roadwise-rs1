@@ -530,8 +530,12 @@
       "QUESTIONS": "Pitanja",
       "LEGEND_CURRENT": "Trenutno",
       "LEGEND_NOT_ANSWERED": "Nije odgovoreno",
-      "CONTINUE_INFO": "Ako izgubite vezu, osvježite stranicu i nastavljate gdje ste stali. Pokretanjem drugog testa ovaj pokušaj se zatvara.",
-      "NO_QUESTIONS": "Ovaj test nema pitanja."
+      "CONTINUE_INFO": "Pokretanjem drugog testa ovaj pokušaj se zatvara.",
+      "NO_QUESTIONS": "Ovaj test nema pitanja.",
+      "MULTIPLE_HINT": "Može biti više tačnih odgovora.",
+      "ANSWERED_COUNT": "Odgovoreno: {{count}}",
+      "LEGEND_ANSWERED": "Odgovoreno",
+      "CLOSED": "Ovaj pokušaj je zatvoren jer ste pokrenuli drugi test."
     }
   },
   "INSTRUCTOR": {
