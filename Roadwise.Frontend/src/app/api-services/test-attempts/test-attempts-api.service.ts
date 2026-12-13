@@ -27,4 +27,9 @@ export class TestAttemptsApiService {
   saveAnswer(id: number, questionId: number, payload: SaveAttemptAnswerCommand): Observable<void> {
     return this.http.put<void>(`${this.baseUrl}/${id}/Questions/${questionId}`, payload);
   }
+
+  /** POST /TestAttempts/{id}/Submit → 204 (unanswered questions are allowed); 409 if already finished */
+  submit(id: number): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/${id}/Submit`, null);
+  }
 }

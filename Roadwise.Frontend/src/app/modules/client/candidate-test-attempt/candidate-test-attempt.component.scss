@@ -218,3 +218,45 @@
   color: rw.$muted;
   font-size: 11px;
 }
+
+// "Hand in the test?" prompt
+.prompt-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(rw.$ink, 0.35);
+}
+
+.prompt {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px 22px;
+  box-shadow: 0 8px 24px rgba(rw.$ink, 0.12);
+
+  h2 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  p {
+    color: rw.$muted;
+    font-size: 13px;
+  }
+
+  .prompt-warning {
+    margin-top: 6px;
+    color: #7a5200;
+  }
+}
+
+.prompt-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
