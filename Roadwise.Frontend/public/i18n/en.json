@@ -535,7 +535,12 @@
       "MULTIPLE_HINT": "There can be more than one correct answer.",
       "ANSWERED_COUNT": "{{count}} answered",
       "LEGEND_ANSWERED": "Answered",
-      "CLOSED": "This attempt was closed because you started another test."
+      "CLOSED": "This attempt is not open anymore: it was handed in or you started another test.",
+      "FINISH": "Finish test",
+      "FINISH_TITLE": "Hand in the test?",
+      "FINISH_MESSAGE": "After handing in, the answers cannot be changed.",
+      "FINISH_UNANSWERED": "Unanswered questions: {{count}}.",
+      "SUBMITTED": "The test was handed in."
     }
   },
   "INSTRUCTOR": {

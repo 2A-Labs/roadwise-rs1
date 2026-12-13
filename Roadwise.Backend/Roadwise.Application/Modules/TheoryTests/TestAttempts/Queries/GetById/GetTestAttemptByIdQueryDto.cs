@@ -1,13 +1,11 @@
-using Roadwise.Domain.Entities.TheoryTests;
-
 namespace Roadwise.Application.Modules.TheoryTests.TestAttempts.Queries.GetById;
 
 public sealed class GetTestAttemptByIdQueryDto
 {
     public required int Id { get; init; }
-    public required int TheoryTestId { get; init; }
     public required string TheoryTestTitle { get; init; }
-    public required TestAttemptStatus Status { get; init; }
+
+    /// <summary>When the attempt started; the time limit (#43) counts from here.</summary>
     public required DateTime StartedAtUtc { get; init; }
     public required List<AttemptQuestionDto> Questions { get; init; }
 }
@@ -21,7 +19,8 @@ public sealed class AttemptQuestionDto
     /// <summary>Area of the question, e.g. "Right of way" (name of its question category).</summary>
     public required string QuestionCategoryName { get; init; }
     public required int Points { get; init; }
-    public required int OrderNumber { get; init; }
+
+    /// <summary>Already in order (OrderNumber).</summary>
     public required List<AttemptAnswerDto> Answers { get; init; }
 
     /// <summary>Answers the candidate already marked (saved), so a refresh shows the same selection.</summary>
@@ -33,5 +32,4 @@ public sealed class AttemptAnswerDto
 {
     public required int Id { get; init; }
     public required string Text { get; init; }
-    public required int OrderNumber { get; init; }
 }

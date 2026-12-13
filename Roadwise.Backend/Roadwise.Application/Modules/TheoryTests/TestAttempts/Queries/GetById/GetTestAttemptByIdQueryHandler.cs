@@ -35,10 +35,9 @@ public sealed class GetTestAttemptByIdQueryHandler(IAppDbContext ctx, IAppCurren
                 ImagePath = q.ImagePath,
                 QuestionCategoryName = q.QuestionCategory!.Name,
                 Points = q.Points,
-                OrderNumber = q.OrderNumber,
                 Answers = q.Answers
                     .OrderBy(a => a.OrderNumber)
-                    .Select(a => new AttemptAnswerDto { Id = a.Id, Text = a.Text, OrderNumber = a.OrderNumber })
+                    .Select(a => new AttemptAnswerDto { Id = a.Id, Text = a.Text })
                     .ToList(),
                 SelectedAnswerIds = ctx.TestAttemptAnswers
                     .Where(s => s.TestAttemptId == attempt.Id && s.QuestionId == q.Id)
@@ -50,9 +49,7 @@ public sealed class GetTestAttemptByIdQueryHandler(IAppDbContext ctx, IAppCurren
         return new GetTestAttemptByIdQueryDto
         {
             Id = attempt.Id,
-            TheoryTestId = attempt.TheoryTestId,
             TheoryTestTitle = attempt.TheoryTestTitle,
-            Status = attempt.Status,
             StartedAtUtc = attempt.StartedAtUtc,
             Questions = questions
         };
