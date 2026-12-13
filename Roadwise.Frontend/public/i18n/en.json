@@ -516,7 +516,22 @@
       "NO_TESTS": "There are no published tests yet",
       "QUESTIONS": "questions",
       "PASS": "pass",
-      "PUBLISHED": "published"
+      "PUBLISHED": "published",
+      "START": "Start"
+    },
+    "ATTEMPT": {
+      "LEAVE": "Leave test",
+      "QUESTION_OF": "Question {{current}} of {{total}}",
+      "AREA": "Area",
+      "QUESTION": "Question",
+      "POINTS": "Points: {{points}}",
+      "PREVIOUS": "Previous",
+      "NEXT": "Next",
+      "QUESTIONS": "Questions",
+      "LEGEND_CURRENT": "Current",
+      "LEGEND_NOT_ANSWERED": "Not answered",
+      "CONTINUE_INFO": "If you lose connection, refresh the page and continue where you left off. Starting another test closes this attempt.",
+      "NO_QUESTIONS": "This test has no questions."
     }
   },
   "INSTRUCTOR": {

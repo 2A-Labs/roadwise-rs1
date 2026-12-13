@@ -68,7 +68,7 @@
 
         <ul class="test-list">
           @for (test of items; track test.id) {
-            <li class="test-row">
+            <li class="test-row" (click)="openTest(test)">
               <div class="test-info">
                 <h3>{{ test.title }}</h3>
                 <p class="note">
@@ -82,6 +82,10 @@
                   <p class="description">{{ test.description }}</p>
                 }
               </div>
+              <!-- no own (click): the click goes up to the row -->
+              <button type="button" class="button primary" [disabled]="isStarting">
+                {{ 'CANDIDATE.THEORY.START' | translate }}
+              </button>
             </li>
           }
         </ul>

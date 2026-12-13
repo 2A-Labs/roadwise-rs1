@@ -516,7 +516,22 @@
       "NO_TESTS": "Trenutno nema objavljenih testova",
       "QUESTIONS": "pitanja",
       "PASS": "prolaz",
-      "PUBLISHED": "objavljen"
+      "PUBLISHED": "objavljen",
+      "START": "Započni"
+    },
+    "ATTEMPT": {
+      "LEAVE": "Napusti test",
+      "QUESTION_OF": "Pitanje {{current}} od {{total}}",
+      "AREA": "Oblast",
+      "QUESTION": "Pitanje",
+      "POINTS": "Bodovi: {{points}}",
+      "PREVIOUS": "Prethodno",
+      "NEXT": "Sljedeće",
+      "QUESTIONS": "Pitanja",
+      "LEGEND_CURRENT": "Trenutno",
+      "LEGEND_NOT_ANSWERED": "Nije odgovoreno",
+      "CONTINUE_INFO": "Ako izgubite vezu, osvježite stranicu i nastavljate gdje ste stali. Pokretanjem drugog testa ovaj pokušaj se zatvara.",
+      "NO_QUESTIONS": "Ovaj test nema pitanja."
     }
   },
   "INSTRUCTOR": {

@@ -20,6 +20,7 @@ public interface IAppDbContext
     DbSet<TheoryTestEntity> TheoryTests { get; }
     DbSet<QuestionEntity> Questions { get; }
     DbSet<AnswerEntity> Answers { get; }
+    DbSet<TestAttemptEntity> TestAttempts { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

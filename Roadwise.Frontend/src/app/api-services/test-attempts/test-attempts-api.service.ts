@@ -1,0 +1,25 @@
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { CreatedResponse } from '../../core/models/created-response';
+import { GetTestAttemptByIdQueryDto, StartTestAttemptCommand } from './test-attempts-api.model';
+
+/** Attempts of candidates at theory tests. Only candidates use these endpoints, each sees only their own attempts. */
+@Injectable({
+  providedIn: 'root'
+})
+export class TestAttemptsApiService {
+  private readonly baseUrl = `${environment.apiUrl}/TestAttempts`;
+  private http = inject(HttpClient);
+
+  /** POST /TestAttempts → 201 { id }; 404 if the test is not published. Closes the candidate's other unfinished attempt. */
+  start(payload: StartTestAttemptCommand): Observable<CreatedResponse> {
+    return this.http.post<CreatedResponse>(this.baseUrl, payload);
+  }
+
+  /** GET /TestAttempts/{id} → the unfinished attempt with its questions; 404 if not yours; 409 if finished */
+  getById(id: number): Observable<GetTestAttemptByIdQueryDto> {
+    return this.http.get<GetTestAttemptByIdQueryDto>(`${this.baseUrl}/${id}`);
+  }
+}
