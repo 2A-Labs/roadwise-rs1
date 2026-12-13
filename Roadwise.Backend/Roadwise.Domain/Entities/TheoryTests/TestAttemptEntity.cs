@@ -22,4 +22,13 @@ public class TestAttemptEntity : BaseEntity
 
     public DateTime StartedAtUtc { get; set; }
     public DateTime? SubmittedAtUtc { get; set; }
+
+    /// <summary>
+    /// Time limit copied from the test when the attempt starts (null = no limit).
+    /// If the owner changes the test later, attempts that already started keep their time.
+    /// </summary>
+    public int? TimeLimitMinutes { get; set; }
+
+    /// <summary>When the time runs out, or null if the attempt has no time limit.</summary>
+    public DateTime? DeadlineUtc => TimeLimitMinutes is int minutes ? StartedAtUtc.AddMinutes(minutes) : null;
 }

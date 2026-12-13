@@ -112,7 +112,7 @@ public class TestAttemptUnitTests
         var (publishedId, _, _) = await SeedAsync(context);
         var id = await StartAsync(context, Candidate, publishedId);
 
-        var dto = await new GetTestAttemptByIdQueryHandler(context, Candidate)
+        var dto = await new GetTestAttemptByIdQueryHandler(context, Candidate, new FakeTimeProvider())
             .Handle(new GetTestAttemptByIdQuery { Id = id }, CancellationToken.None);
 
         Assert.Equal("Objavljen", dto.TheoryTestTitle);
@@ -157,7 +157,7 @@ public class TestAttemptUnitTests
         var id = await StartAsync(context, Candidate, publishedId);
 
         await Assert.ThrowsAsync<RoadwiseNotFoundException>(() =>
-            new GetTestAttemptByIdQueryHandler(context, OtherCandidate)
+            new GetTestAttemptByIdQueryHandler(context, OtherCandidate, new FakeTimeProvider())
                 .Handle(new GetTestAttemptByIdQuery { Id = id }, CancellationToken.None));
     }
 
@@ -170,7 +170,7 @@ public class TestAttemptUnitTests
         await StartAsync(context, Candidate, secondId);
 
         await Assert.ThrowsAsync<RoadwiseConflictException>(() =>
-            new GetTestAttemptByIdQueryHandler(context, Candidate)
+            new GetTestAttemptByIdQueryHandler(context, Candidate, new FakeTimeProvider())
                 .Handle(new GetTestAttemptByIdQuery { Id = oldId }, CancellationToken.None));
     }
 }

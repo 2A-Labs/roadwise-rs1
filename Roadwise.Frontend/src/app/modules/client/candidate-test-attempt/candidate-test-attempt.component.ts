@@ -1,7 +1,8 @@
-import { Component, DestroyRef, HostListener, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatDialogRef } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
 import {
   AttemptQuestionDto,
@@ -10,11 +11,13 @@ import {
 import { TestAttemptsApiService } from '../../../api-services/test-attempts/test-attempts-api.service';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
 import { ToasterService } from '../../../core/services/toaster.service';
+import { ConfirmPromptComponent } from '../../shared/components/confirm-prompt/confirm-prompt.component';
+import { ConfirmPromptService } from '../../shared/services/confirm-prompt.service';
 
 /**
  * An unfinished test attempt (/client/candidate/attempts/:id): one question at a time.
  * The candidate marks one or more answers (#41); the selection is saved when they move to another question
- * or leave the test. "Finish test" hands it in (#42). The time limit (#43) comes in its own issue.
+ * or leave the test. "Finish test" hands it in (#42). With a time limit, a countdown hands it in at zero (#43).
  */
 @Component({
   selector: 'app-candidate-test-attempt',
@@ -28,6 +31,7 @@ export class CandidateTestAttemptComponent implements OnInit {
   private router = inject(Router);
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
+  private confirmPrompt = inject(ConfirmPromptService);
   private destroyRef = inject(DestroyRef);
 
   /** Letters shown before the answers (a question has at most 4 answers). */
@@ -38,9 +42,15 @@ export class CandidateTestAttemptComponent implements OnInit {
   currentIndex = 0;
   /** true while the attempt is being handed in, so "Finish test" cannot be clicked twice */
   isSubmitting = false;
-  /** the "hand in the test?" prompt is open */
-  isFinishPromptOpen = false;
+  /** the open "hand in the test?" prompt, so the countdown can close it when time is up */
+  private finishPrompt: MatDialogRef<ConfirmPromptComponent, boolean> | null = null;
   errorMessage: string | null = null;
+
+  /** seconds left on the countdown, or null if the test has no time limit */
+  secondsLeft: number | null = null;
+  /** the last 5 minutes are shown in red */
+  readonly warningSeconds = 5 * 60;
+  private timerId: ReturnType<typeof setInterval> | null = null;
 
   /** marked answers per question id (what the candidate sees, saved or not yet) */
   private selected = new Map<number, Set<number>>();
@@ -75,10 +85,45 @@ export class CandidateTestAttemptComponent implements OnInit {
           for (const q of attempt.questions) {
             this.selected.set(q.id, new Set(q.selectedAnswerIds));
           }
+          this.startCountdown(attempt.secondsLeft);
         },
         // 404 (not your attempt) or 409 (already finished)
         error: (err) => (this.errorMessage = getErrorMessage(err))
       });
+  }
+
+  /** "mm:ss" for the countdown, e.g. 32:15 (hours are shown as minutes, e.g. 90:00) */
+  get timeLeftText(): string {
+    const seconds = this.secondsLeft ?? 0;
+    const minutes = Math.floor(seconds / 60);
+    return `${minutes}:${String(seconds % 60).padStart(2, '0')}`;
+  }
+
+  /**
+   * Counts down from the server's number of seconds (not from the computer's clock).
+   * The server checks the deadline again on every save and on submit, so changing this number in the browser does not help.
+   */
+  private startCountdown(secondsLeft: number | null): void {
+    this.secondsLeft = secondsLeft;
+    if (secondsLeft === null) {
+      return;
+    }
+
+    this.timerId = setInterval(() => {
+      this.secondsLeft = Math.max(0, this.secondsLeft! - 1);
+      if (this.secondsLeft === 0) {
+        this.stopCountdown();
+        this.submit(true);
+      }
+    }, 1000);
+    this.destroyRef.onDestroy(() => this.stopCountdown());
+  }
+
+  private stopCountdown(): void {
+    if (this.timerId !== null) {
+      clearInterval(this.timerId);
+      this.timerId = null;
+    }
   }
 
   isSelected(questionId: number, answerId: number): boolean {
@@ -130,38 +175,49 @@ export class CandidateTestAttemptComponent implements OnInit {
     return this.questionCount - this.answeredCount;
   }
 
-  /** "Finish test": always asks first. Unanswered questions are allowed. */
+  /** "Finish test": always asks first, and says how many questions are not answered. */
   openFinishPrompt(): void {
-    if (this.attempt && !this.isSubmitting) {
-      this.isFinishPromptOpen = true;
+    if (!this.attempt || this.isSubmitting || this.finishPrompt) {
+      return;
     }
+
+    this.finishPrompt = this.confirmPrompt.open({
+      titleKey: 'CANDIDATE.ATTEMPT.FINISH_TITLE',
+      messageKey: 'CANDIDATE.ATTEMPT.FINISH_MESSAGE',
+      warning:
+        this.unansweredCount > 0
+          ? this.translate.instant('CANDIDATE.ATTEMPT.FINISH_UNANSWERED', { count: this.unansweredCount })
+          : undefined,
+      confirmKey: 'CANDIDATE.ATTEMPT.FINISH'
+    });
+
+    this.finishPrompt.afterClosed().subscribe((confirmed) => {
+      this.finishPrompt = null;
+      if (confirmed) {
+        this.submit();
+      }
+    });
   }
 
-  closeFinishPrompt(): void {
-    if (!this.isSubmitting) {
-      this.isFinishPromptOpen = false;
-    }
-  }
-
-  /** Escape closes the prompt, like a normal dialog. */
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    this.closeFinishPrompt();
-  }
-
-  /** Saves the current question first, then hands in the attempt. */
-  submit(): void {
+  /**
+   * Saves the current question first, then hands in the attempt.
+   * timeIsUp: called by the countdown at zero, without the prompt.
+   */
+  submit(timeIsUp = false): void {
     if (!this.attempt || this.isSubmitting) {
       return;
     }
     const attemptId = this.attempt.id;
     this.isSubmitting = true;
+    // time is up while the prompt is open: close it, the test is handed in anyway
+    this.finishPrompt?.close(false);
+    this.stopCountdown();
 
     this.saveCurrent(() => {
       this.api.submit(attemptId).subscribe({
         next: () => {
           // the result page comes in #45; until then back to the list
-          this.toaster.success(this.translate.instant('CANDIDATE.ATTEMPT.SUBMITTED'));
+          this.toaster.success(this.translate.instant(timeIsUp ? 'CANDIDATE.ATTEMPT.TIME_UP' : 'CANDIDATE.ATTEMPT.SUBMITTED'));
           this.router.navigate(['/client/candidate/theory']);
         },
         error: (err: HttpErrorResponse) => this.onSaveError(err)
@@ -192,7 +248,6 @@ export class CandidateTestAttemptComponent implements OnInit {
   /** 409: the attempt is not open anymore (submitted, or another test was started, e.g. in another tab) → back to the theory page. */
   private onSaveError(err: HttpErrorResponse): void {
     this.isSubmitting = false;
-    this.isFinishPromptOpen = false;
 
     if (err.status === 409) {
       this.toaster.error(this.translate.instant('CANDIDATE.ATTEMPT.CLOSED'));

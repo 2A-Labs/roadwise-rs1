@@ -23,5 +23,10 @@ public sealed class UpdateTheoryTestCommandValidator : AbstractValidator<UpdateT
         RuleFor(x => x.PassPercentage)
             .InclusiveBetween(TheoryTestEntity.Constraints.PassPercentageMin, TheoryTestEntity.Constraints.PassPercentageMax)
                 .WithMessage($"Prag prolaznosti mora biti između {TheoryTestEntity.Constraints.PassPercentageMin} i {TheoryTestEntity.Constraints.PassPercentageMax} %.");
+
+        RuleFor(x => x.TimeLimitMinutes)
+            .InclusiveBetween(TheoryTestEntity.Constraints.TimeLimitMinutesMin, TheoryTestEntity.Constraints.TimeLimitMinutesMax)
+                .When(x => x.TimeLimitMinutes is not null)
+                .WithMessage($"Trajanje mora biti između {TheoryTestEntity.Constraints.TimeLimitMinutesMin} i {TheoryTestEntity.Constraints.TimeLimitMinutesMax} minuta.");
     }
 }

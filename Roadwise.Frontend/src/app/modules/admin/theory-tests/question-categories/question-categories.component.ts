@@ -14,8 +14,7 @@ import { BaseListPagedComponent } from '../../../../core/components/base-classes
 import { applyServerErrors } from '../../../../core/forms/server-errors';
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
-import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
-import { DialogButton } from '../../../shared/models/dialog-config.model';
+import { ConfirmPromptService } from '../../../shared/services/confirm-prompt.service';
 
 interface QuestionCategoryForm {
   name: FormControl<string>;
@@ -44,7 +43,7 @@ export class QuestionCategoriesComponent
   implements OnInit
 {
   private api = inject(QuestionCategoriesApiService);
-  private dialogHelper = inject(DialogHelperService);
+  private confirmPrompt = inject(ConfirmPromptService);
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
@@ -178,10 +177,16 @@ export class QuestionCategoriesComponent
   }
 
   onDelete(category: ListQuestionCategoriesQueryDto): void {
-    this.dialogHelper
-      .confirm('QUESTION_CATEGORIES.DELETE_TITLE', 'QUESTION_CATEGORIES.DELETE_MESSAGE', { name: category.name })
+    this.confirmPrompt
+      .confirm({
+        titleKey: 'QUESTION_CATEGORIES.DELETE_TITLE',
+        messageKey: 'QUESTION_CATEGORIES.DELETE_MESSAGE',
+        params: { name: category.name },
+        confirmKey: 'COMMON.DELETE',
+        danger: true
+      })
       .pipe(
-        filter((result) => result?.button === DialogButton.YES),
+        filter((confirmed) => confirmed),
         tap(() => this.startLoading()),
         switchMap(() => this.api.delete(category.id))
       )

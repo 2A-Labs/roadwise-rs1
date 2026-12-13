@@ -75,7 +75,7 @@ public class TestAttemptAnswerUnitTests
             .Handle(new StartTestAttemptCommand { TheoryTestId = testId }, CancellationToken.None);
 
     private static Task SaveAsync(DatabaseContext context, IAppCurrentUser user, int attemptId, int questionId, params int[] answerIds) =>
-        new SaveAttemptAnswerCommandHandler(context, user).Handle(new SaveAttemptAnswerCommand
+        new SaveAttemptAnswerCommandHandler(context, user, new FakeTimeProvider()).Handle(new SaveAttemptAnswerCommand
         {
             TestAttemptId = attemptId,
             QuestionId = questionId,
@@ -84,7 +84,7 @@ public class TestAttemptAnswerUnitTests
 
     private static async Task<List<int>> SelectedAsync(DatabaseContext context, int attemptId, int questionId)
     {
-        var dto = await new GetTestAttemptByIdQueryHandler(context, Candidate)
+        var dto = await new GetTestAttemptByIdQueryHandler(context, Candidate, new FakeTimeProvider())
             .Handle(new GetTestAttemptByIdQuery { Id = attemptId }, CancellationToken.None);
         return dto.Questions.Single(q => q.Id == questionId).SelectedAnswerIds.OrderBy(x => x).ToList();
     }

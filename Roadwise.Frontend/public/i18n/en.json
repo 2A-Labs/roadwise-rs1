@@ -239,7 +239,10 @@
     "UNPUBLISH": "Unpublish",
     "UNPUBLISH_TITLE": "Unpublish test",
     "UNPUBLISH_MESSAGE": "Unpublish test \"{{title}}\"? Candidates will no longer see it.",
-    "UNPUBLISHED": "The test has been unpublished."
+    "UNPUBLISHED": "The test has been unpublished.",
+    "TIME_LIMIT": "Time limit (min)",
+    "TIME_LIMIT_HINT": "Optional, 1–180. Empty = no time limit.",
+    "MINUTES": "{{minutes}} min"
   },
   "QUESTIONS": {
     "TITLE": "Questions",
@@ -540,7 +543,9 @@
       "FINISH_TITLE": "Hand in the test?",
       "FINISH_MESSAGE": "After handing in, the answers cannot be changed.",
       "FINISH_UNANSWERED": "Unanswered questions: {{count}}.",
-      "SUBMITTED": "The test was handed in."
+      "SUBMITTED": "The test was handed in.",
+      "TIME_LEFT": "{{time}} left",
+      "TIME_UP": "Time is up. The test was handed in."
     }
   },
   "INSTRUCTOR": {

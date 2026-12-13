@@ -114,3 +114,15 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     color: white !important;
   }
 }
+
+// Confirm prompt in the new design (ConfirmPromptService): the card is drawn by the component itself.
+.rw-prompt-panel .mat-mdc-dialog-surface {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+.rw-prompt-backdrop {
+  background: rgba(25, 29, 39, 0.35);
+}

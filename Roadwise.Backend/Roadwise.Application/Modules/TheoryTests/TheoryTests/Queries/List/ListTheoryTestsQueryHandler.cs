@@ -33,6 +33,7 @@ public sealed class ListTheoryTestsQueryHandler(IAppDbContext ctx, IAppCurrentUs
                 Title = x.Title,
                 Description = x.Description,
                 PassPercentage = x.PassPercentage,
+                TimeLimitMinutes = x.TimeLimitMinutes,
                 Status = x.Status,
                 PublishedAtUtc = x.PublishedAtUtc,
                 CreatedAtUtc = x.CreatedAtUtc,

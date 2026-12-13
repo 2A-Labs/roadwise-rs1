@@ -8,6 +8,9 @@ public sealed class ListTheoryTestsQueryDto
     public required string Title { get; init; }
     public string? Description { get; init; }
     public required int PassPercentage { get; init; }
+
+    /// <summary>Time for one attempt in minutes; null = no time limit.</summary>
+    public int? TimeLimitMinutes { get; init; }
     public required TheoryTestStatus Status { get; init; }
     public DateTime? PublishedAtUtc { get; init; }
     public required DateTime CreatedAtUtc { get; init; }
