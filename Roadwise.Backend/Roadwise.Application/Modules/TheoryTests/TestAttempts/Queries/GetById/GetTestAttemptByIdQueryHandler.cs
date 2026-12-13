@@ -39,6 +39,10 @@ public sealed class GetTestAttemptByIdQueryHandler(IAppDbContext ctx, IAppCurren
                 Answers = q.Answers
                     .OrderBy(a => a.OrderNumber)
                     .Select(a => new AttemptAnswerDto { Id = a.Id, Text = a.Text, OrderNumber = a.OrderNumber })
+                    .ToList(),
+                SelectedAnswerIds = ctx.TestAttemptAnswers
+                    .Where(s => s.TestAttemptId == attempt.Id && s.QuestionId == q.Id)
+                    .Select(s => s.AnswerId)
                     .ToList()
             })
             .ToListAsync(ct);

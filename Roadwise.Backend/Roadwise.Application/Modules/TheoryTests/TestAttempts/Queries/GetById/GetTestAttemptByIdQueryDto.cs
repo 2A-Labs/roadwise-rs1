@@ -23,6 +23,9 @@ public sealed class AttemptQuestionDto
     public required int Points { get; init; }
     public required int OrderNumber { get; init; }
     public required List<AttemptAnswerDto> Answers { get; init; }
+
+    /// <summary>Answers the candidate already marked (saved), so a refresh shows the same selection.</summary>
+    public required List<int> SelectedAnswerIds { get; init; }
 }
 
 /// <summary>An offered answer. It has no IsCorrect on purpose: the candidate must not see the solution.</summary>
