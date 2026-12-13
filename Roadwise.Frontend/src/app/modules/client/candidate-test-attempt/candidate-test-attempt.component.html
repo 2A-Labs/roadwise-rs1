@@ -1,5 +1,6 @@
 <div class="dashboard">
-  <a class="leave" routerLink="/client/candidate/theory">← {{ 'CANDIDATE.ATTEMPT.LEAVE' | translate }}</a>
+  <!-- a button, not a link: the current question is saved before leaving -->
+  <button type="button" class="leave" (click)="leave()">← {{ 'CANDIDATE.ATTEMPT.LEAVE' | translate }}</button>
 
   @if (errorMessage) {
     <section class="card">
@@ -51,12 +52,22 @@
           </div>
         }
 
-        <!-- Choosing answers comes in #41 (a question can have more than one correct answer). -->
+        <p class="note hint">{{ 'CANDIDATE.ATTEMPT.MULTIPLE_HINT' | translate }}</p>
+
+        <!-- more than one answer can be marked, so these work like checkboxes -->
         <ul class="answers">
           @for (answer of question.answers; track answer.id; let i = $index) {
-            <li class="answer">
-              <span class="letter">{{ letters[i] }}</span>
-              <span>{{ answer.text }}</span>
+            <li>
+              <button
+                type="button"
+                class="answer"
+                [class.selected]="isSelected(question.id, answer.id)"
+                [attr.aria-pressed]="isSelected(question.id, answer.id)"
+                (click)="toggleAnswer(answer.id)"
+              >
+                <span class="letter">{{ letters[i] }}</span>
+                <span>{{ answer.text }}</span>
+              </button>
             </li>
           }
         </ul>
@@ -75,12 +86,14 @@
       <aside class="card grid-card">
         <div class="card-header">
           <h2>{{ 'CANDIDATE.ATTEMPT.QUESTIONS' | translate }}</h2>
+          <span class="note">{{ 'CANDIDATE.ATTEMPT.ANSWERED_COUNT' | translate: { count: answeredCount } }}</span>
         </div>
 
         <div class="question-grid">
           @for (q of attempt.questions; track q.id; let i = $index) {
             <button
               type="button"
+              [class.answered]="isAnswered(q.id)"
               [class.current]="i === currentIndex"
               [attr.aria-current]="i === currentIndex"
               (click)="goTo(i)"
@@ -91,6 +104,7 @@
         </div>
 
         <ul class="legend">
+          <li><span class="swatch answered"></span>{{ 'CANDIDATE.ATTEMPT.LEGEND_ANSWERED' | translate }}</li>
           <li><span class="swatch current"></span>{{ 'CANDIDATE.ATTEMPT.LEGEND_CURRENT' | translate }}</li>
           <li><span class="swatch"></span>{{ 'CANDIDATE.ATTEMPT.LEGEND_NOT_ANSWERED' | translate }}</li>
         </ul>
