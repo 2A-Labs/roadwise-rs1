@@ -1,5 +1,6 @@
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.SaveAnswer;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.Start;
+using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.Submit;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Queries.GetById;
 
 namespace Roadwise.API.Controllers;
@@ -40,5 +41,12 @@ public class TestAttemptsController(ISender sender) : ControllerBase
         command.TestAttemptId = id;
         command.QuestionId = questionId;
         await sender.Send(command, ct);
+    }
+
+    /// <summary>Hands in the attempt (unanswered questions are allowed) → 204; 409 if it is already finished.</summary>
+    [HttpPost("{id:int}/Submit")]
+    public async Task Submit(int id, CancellationToken ct)
+    {
+        await sender.Send(new SubmitTestAttemptCommand { Id = id }, ct);
     }
 }

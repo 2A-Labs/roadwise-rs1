@@ -535,7 +535,12 @@
       "MULTIPLE_HINT": "Može biti više tačnih odgovora.",
       "ANSWERED_COUNT": "Odgovoreno: {{count}}",
       "LEGEND_ANSWERED": "Odgovoreno",
-      "CLOSED": "Ovaj pokušaj je zatvoren jer ste pokrenuli drugi test."
+      "CLOSED": "Ovaj pokušaj više nije otvoren: predan je ili ste pokrenuli drugi test.",
+      "FINISH": "Završi test",
+      "FINISH_TITLE": "Predati test?",
+      "FINISH_MESSAGE": "Nakon predaje odgovori se ne mogu mijenjati.",
+      "FINISH_UNANSWERED": "Neodgovorenih pitanja: {{count}}.",
+      "SUBMITTED": "Test je predan."
     }
   },
   "INSTRUCTOR": {

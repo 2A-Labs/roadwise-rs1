@@ -17,9 +17,9 @@ public sealed class SaveAttemptAnswerCommandHandler(IAppDbContext ctx, IAppCurre
         if (attempt is null)
             throw new RoadwiseNotFoundException($"Pokušaj (ID={request.TestAttemptId}) nije pronađen.");
 
-        // e.g. an old tab, after the candidate started another test (which closed this attempt).
+        // Submitted (#42), or closed because the candidate started another test (e.g. an old tab).
         if (attempt.Status != TestAttemptStatus.InProgress)
-            throw new RoadwiseConflictException("Ovaj pokušaj je zatvoren jer ste pokrenuli drugi test.");
+            throw new RoadwiseConflictException("Ovaj pokušaj je završen ili zatvoren.");
 
         // The question must belong to the test of this attempt.
         var questionInTest = await ctx.Questions
