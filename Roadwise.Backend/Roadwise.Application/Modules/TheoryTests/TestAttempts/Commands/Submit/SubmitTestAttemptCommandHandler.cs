@@ -20,9 +20,15 @@ public sealed class SubmitTestAttemptCommandHandler(IAppDbContext ctx, IAppCurre
         if (attempt.Status != TestAttemptStatus.InProgress)
             throw new RoadwiseConflictException("Ovaj pokušaj je već završen.");
 
-        attempt.Status = TestAttemptStatus.Submitted;
         // TimeProvider instead of DateTime.UtcNow, so unit tests can control the time.
-        attempt.SubmittedAtUtc = timeProvider.GetUtcNow().UtcDateTime;
+        var now = timeProvider.GetUtcNow().UtcDateTime;
+
+        // Too late (#43): it still counts as handed in, but at the deadline, not now.
+        if (!TestAttemptTimeLimit.SubmitIfOver(attempt, now))
+        {
+            attempt.Status = TestAttemptStatus.Submitted;
+            attempt.SubmittedAtUtc = now;
+        }
 
         await ctx.SaveChangesAsync(ct);
 

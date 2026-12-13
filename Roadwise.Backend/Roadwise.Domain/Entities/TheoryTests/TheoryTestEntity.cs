@@ -15,6 +15,9 @@ public class TheoryTestEntity : BaseEntity
     /// <summary>Pass threshold in percent (1–100).</summary>
     public int PassPercentage { get; set; }
 
+    /// <summary>Time for one attempt, in minutes. Null = no time limit.</summary>
+    public int? TimeLimitMinutes { get; set; }
+
     public TheoryTestStatus Status { get; set; } = TheoryTestStatus.Draft;
     public DateTime? PublishedAtUtc { get; set; }
 
@@ -24,5 +27,7 @@ public class TheoryTestEntity : BaseEntity
         public const int DescriptionMaxLength = 500;
         public const int PassPercentageMin = 1;
         public const int PassPercentageMax = 100;
+        public const int TimeLimitMinutesMin = 1;
+        public const int TimeLimitMinutesMax = 180;
     }
 }

@@ -31,8 +31,7 @@ import { applyServerErrors } from '../../../../core/forms/server-errors';
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
 import { allItemsPaging } from '../../../../core/models/paging/paging-utils';
 import { ToasterService } from '../../../../core/services/toaster.service';
-import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
-import { DialogButton } from '../../../shared/models/dialog-config.model';
+import { ConfirmPromptService } from '../../../shared/services/confirm-prompt.service';
 
 interface AnswerForm {
   text: FormControl<string>;
@@ -78,7 +77,7 @@ export class QuestionsComponent
   private testsApi = inject(TheoryTestsApiService);
   private categoriesApi = inject(QuestionCategoriesApiService);
   private toaster = inject(ToasterService);
-  private dialogHelper = inject(DialogHelperService);
+  private confirmPrompt = inject(ConfirmPromptService);
   private translate = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
 
@@ -336,10 +335,16 @@ export class QuestionsComponent
   }
 
   onDelete(question: ListQuestionsQueryDto): void {
-    this.dialogHelper
-      .confirm('QUESTIONS.DELETE_TITLE', 'QUESTIONS.DELETE_MESSAGE', { number: question.orderNumber })
+    this.confirmPrompt
+      .confirm({
+        titleKey: 'QUESTIONS.DELETE_TITLE',
+        messageKey: 'QUESTIONS.DELETE_MESSAGE',
+        params: { number: question.orderNumber },
+        confirmKey: 'COMMON.DELETE',
+        danger: true
+      })
       .pipe(
-        filter((result) => result?.button === DialogButton.YES),
+        filter((confirmed) => confirmed),
         tap(() => this.startLoading()),
         switchMap(() => this.api.delete(this.testId, question.id))
       )

@@ -5,6 +5,7 @@ import {FitPaginatorBarComponent} from './components/fit-paginator-bar/fit-pagin
 import {materialModules} from './material-modules';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {TranslatePipe} from '@ngx-translate/core';
+import { ConfirmPromptComponent } from './components/confirm-prompt/confirm-prompt.component';
 import { FitConfirmDialogComponent } from './components/fit-confirm-dialog/fit-confirm-dialog.component';
 import {DialogHelperService} from './services/dialog-helper.service';
 import { FitLoadingBarComponent } from './components/fit-loading-bar/fit-loading-bar.component';
@@ -24,6 +25,7 @@ import { ImageDropZoneComponent } from './components/image-drop-zone/image-drop-
   declarations: [
     FitPaginatorBarComponent,
     FitConfirmDialogComponent,
+    ConfirmPromptComponent,
     FitLoadingBarComponent,
     FitTableSkeletonComponent,
     FitFieldErrorComponent,

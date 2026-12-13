@@ -21,6 +21,7 @@ public sealed class UpdateTheoryTestCommandHandler(IAppDbContext ctx)
         test.Title = request.Title.Trim();
         test.Description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description.Trim();
         test.PassPercentage = request.PassPercentage;
+        test.TimeLimitMinutes = request.TimeLimitMinutes;
 
         await ctx.SaveChangesAsync(ct);
 

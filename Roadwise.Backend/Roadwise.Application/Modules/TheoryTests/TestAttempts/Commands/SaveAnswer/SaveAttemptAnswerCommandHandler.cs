@@ -3,7 +3,7 @@ using Roadwise.Domain.Entities.TheoryTests;
 
 namespace Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.SaveAnswer;
 
-public sealed class SaveAttemptAnswerCommandHandler(IAppDbContext ctx, IAppCurrentUser currentUser)
+public sealed class SaveAttemptAnswerCommandHandler(IAppDbContext ctx, IAppCurrentUser currentUser, TimeProvider timeProvider)
     : IRequestHandler<SaveAttemptAnswerCommand, Unit>
 {
     public async Task<Unit> Handle(SaveAttemptAnswerCommand request, CancellationToken ct)
@@ -20,6 +20,13 @@ public sealed class SaveAttemptAnswerCommandHandler(IAppDbContext ctx, IAppCurre
         // Submitted (#42), or closed because the candidate started another test (e.g. an old tab).
         if (attempt.Status != TestAttemptStatus.InProgress)
             throw new RoadwiseConflictException("Ovaj pokušaj je završen ili zatvoren.");
+
+        // Answers after the deadline are not accepted; the attempt is handed in with what it had (#43).
+        if (TestAttemptTimeLimit.SubmitIfOver(attempt, timeProvider.GetUtcNow().UtcDateTime))
+        {
+            await ctx.SaveChangesAsync(ct);
+            throw new RoadwiseConflictException("Vrijeme za ovaj test je isteklo. Test je predan.");
+        }
 
         // The question must belong to the test of this attempt.
         var questionInTest = await ctx.Questions

@@ -74,6 +74,9 @@
                 <p class="note">
                   {{ test.questionCount }} {{ 'CANDIDATE.THEORY.QUESTIONS' | translate }}
                   · {{ 'CANDIDATE.THEORY.PASS' | translate }} {{ test.passPercentage }}%
+                  @if (test.timeLimitMinutes) {
+                    · {{ 'THEORY_TESTS.MINUTES' | translate: { minutes: test.timeLimitMinutes } }}
+                  }
                   @if (test.publishedAtUtc) {
                     · {{ 'CANDIDATE.THEORY.PUBLISHED' | translate }} {{ test.publishedAtUtc | date: 'd.M.y.' }}
                   }

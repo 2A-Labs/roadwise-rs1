@@ -15,16 +15,16 @@ import { BaseListPagedComponent } from '../../../../core/components/base-classes
 import { applyServerErrors } from '../../../../core/forms/server-errors';
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
-import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
-import { DialogButton } from '../../../shared/models/dialog-config.model';
+import { ConfirmPromptService } from '../../../shared/services/confirm-prompt.service';
 
 interface TheoryTestForm {
   title: FormControl<string>;
   description: FormControl<string>;
   passPercentage: FormControl<number | null>;
+  timeLimitMinutes: FormControl<number | null>;
 }
 
-const EMPTY_FORM = { title: '', description: '', passPercentage: null };
+const EMPTY_FORM = { title: '', description: '', passPercentage: null, timeLimitMinutes: null };
 
 /** Validators.required lets "   " through; the backend rejects it, so we reject it here too. */
 function notBlank(control: AbstractControl): ValidationErrors | null {
@@ -48,7 +48,7 @@ export class TheoryTestsComponent
   implements OnInit
 {
   private api = inject(TheoryTestsApiService);
-  private dialogHelper = inject(DialogHelperService);
+  private confirmPrompt = inject(ConfirmPromptService);
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
@@ -82,6 +82,13 @@ export class TheoryTestsComponent
         Validators.required,
         Validators.min(THEORY_TEST_CONSTRAINTS.passPercentageMin),
         Validators.max(THEORY_TEST_CONSTRAINTS.passPercentageMax)
+      ]
+    }),
+    // optional: empty = no time limit
+    timeLimitMinutes: new FormControl<number | null>(null, {
+      validators: [
+        Validators.min(THEORY_TEST_CONSTRAINTS.timeLimitMinutesMin),
+        Validators.max(THEORY_TEST_CONSTRAINTS.timeLimitMinutesMax)
       ]
     })
   });
@@ -147,7 +154,8 @@ export class TheoryTestsComponent
     this.form.reset({
       title: test.title,
       description: test.description ?? '',
-      passPercentage: test.passPercentage
+      passPercentage: test.passPercentage,
+      timeLimitMinutes: test.timeLimitMinutes
     });
   }
 
@@ -172,7 +180,8 @@ export class TheoryTestsComponent
     const command: SaveTheoryTestCommand = {
       title: value.title.trim(),
       description: value.description.trim() || null,
-      passPercentage: value.passPercentage!
+      passPercentage: value.passPercentage!,
+      timeLimitMinutes: value.timeLimitMinutes
     };
 
     const isEdit = this.editingId !== null;
@@ -207,10 +216,15 @@ export class TheoryTestsComponent
   }
 
   onPublish(test: ListTheoryTestsQueryDto): void {
-    this.dialogHelper
-      .confirm('THEORY_TESTS.PUBLISH_TITLE', 'THEORY_TESTS.PUBLISH_MESSAGE', { title: test.title })
+    this.confirmPrompt
+      .confirm({
+        titleKey: 'THEORY_TESTS.PUBLISH_TITLE',
+        messageKey: 'THEORY_TESTS.PUBLISH_MESSAGE',
+        params: { title: test.title },
+        confirmKey: 'THEORY_TESTS.PUBLISH'
+      })
       .pipe(
-        filter((result) => result?.button === DialogButton.YES),
+        filter((confirmed) => confirmed),
         tap(() => this.startLoading()),
         switchMap(() => this.api.publish(test.id))
       )
@@ -233,10 +247,15 @@ export class TheoryTestsComponent
   }
 
   onUnpublish(test: ListTheoryTestsQueryDto): void {
-    this.dialogHelper
-      .confirm('THEORY_TESTS.UNPUBLISH_TITLE', 'THEORY_TESTS.UNPUBLISH_MESSAGE', { title: test.title })
+    this.confirmPrompt
+      .confirm({
+        titleKey: 'THEORY_TESTS.UNPUBLISH_TITLE',
+        messageKey: 'THEORY_TESTS.UNPUBLISH_MESSAGE',
+        params: { title: test.title },
+        confirmKey: 'THEORY_TESTS.UNPUBLISH'
+      })
       .pipe(
-        filter((result) => result?.button === DialogButton.YES),
+        filter((confirmed) => confirmed),
         tap(() => this.startLoading()),
         switchMap(() => this.api.unpublish(test.id))
       )
@@ -254,10 +273,16 @@ export class TheoryTestsComponent
   }
 
   onDelete(test: ListTheoryTestsQueryDto): void {
-    this.dialogHelper
-      .confirm('THEORY_TESTS.DELETE_TITLE', 'THEORY_TESTS.DELETE_MESSAGE', { title: test.title })
+    this.confirmPrompt
+      .confirm({
+        titleKey: 'THEORY_TESTS.DELETE_TITLE',
+        messageKey: 'THEORY_TESTS.DELETE_MESSAGE',
+        params: { title: test.title },
+        confirmKey: 'COMMON.DELETE',
+        danger: true
+      })
       .pipe(
-        filter((result) => result?.button === DialogButton.YES),
+        filter((confirmed) => confirmed),
         tap(() => this.startLoading()),
         switchMap(() => this.api.delete(test.id))
       )

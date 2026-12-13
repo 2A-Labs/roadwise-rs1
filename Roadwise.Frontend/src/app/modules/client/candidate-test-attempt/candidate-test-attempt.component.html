@@ -30,9 +30,17 @@
           · {{ 'CANDIDATE.ATTEMPT.AREA' | translate }}: {{ question.questionCategoryName }}
         </p>
       </div>
-      <button type="button" class="button primary" (click)="openFinishPrompt()" [disabled]="isSubmitting">
-        {{ 'CANDIDATE.ATTEMPT.FINISH' | translate }}
-      </button>
+      <div class="header-actions">
+        @if (secondsLeft !== null) {
+          <span class="timer" [class.warning]="secondsLeft <= warningSeconds" role="timer">
+            <mat-icon>timer</mat-icon>
+            {{ 'CANDIDATE.ATTEMPT.TIME_LEFT' | translate: { time: timeLeftText } }}
+          </span>
+        }
+        <button type="button" class="button primary" (click)="openFinishPrompt()" [disabled]="isSubmitting">
+          {{ 'CANDIDATE.ATTEMPT.FINISH' | translate }}
+        </button>
+      </div>
     </header>
 
     <div class="progress" role="progressbar" [attr.aria-valuenow]="currentIndex + 1" aria-valuemin="1" [attr.aria-valuemax]="questionCount">
@@ -124,30 +132,4 @@
     </div>
   }
 
-  <!-- "Hand in the test?" prompt, in the same style as the page (card + page buttons) -->
-  @if (isFinishPromptOpen) {
-    <div class="prompt-backdrop" (click)="closeFinishPrompt()">
-      <section
-        class="card prompt"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="finish-title"
-        (click)="$event.stopPropagation()"
-      >
-        <h2 id="finish-title">{{ 'CANDIDATE.ATTEMPT.FINISH_TITLE' | translate }}</h2>
-        <p>{{ 'CANDIDATE.ATTEMPT.FINISH_MESSAGE' | translate }}</p>
-        @if (unansweredCount > 0) {
-          <p class="prompt-warning">{{ 'CANDIDATE.ATTEMPT.FINISH_UNANSWERED' | translate: { count: unansweredCount } }}</p>
-        }
-        <div class="prompt-actions">
-          <button type="button" class="button" (click)="closeFinishPrompt()" [disabled]="isSubmitting">
-            {{ 'COMMON.CANCEL' | translate }}
-          </button>
-          <button type="button" class="button primary" (click)="submit()" [disabled]="isSubmitting">
-            {{ 'CANDIDATE.ATTEMPT.FINISH' | translate }}
-          </button>
-        </div>
-      </section>
-    </div>
-  }
 </div>
