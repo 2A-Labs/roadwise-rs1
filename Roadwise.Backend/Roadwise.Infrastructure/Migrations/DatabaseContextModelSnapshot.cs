@@ -536,6 +536,49 @@ namespace Roadwise.Infrastructure.Migrations
                     b.ToTable("Questions", (string)null);
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.TestAttemptEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CandidateId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("StartedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("SubmittedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("TheoryTestId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CandidateId")
+                        .IsUnique()
+                        .HasFilter("[Status] = 0 AND [IsDeleted] = 0");
+
+                    b.HasIndex("TheoryTestId");
+
+                    b.ToTable("TestAttempts", (string)null);
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.TheoryTestEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -825,6 +868,25 @@ namespace Roadwise.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("QuestionCategory");
+
+                    b.Navigation("TheoryTest");
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.TestAttemptEntity", b =>
+                {
+                    b.HasOne("Roadwise.Domain.Entities.Identity.RoadwiseUserEntity", "Candidate")
+                        .WithMany()
+                        .HasForeignKey("CandidateId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Roadwise.Domain.Entities.TheoryTests.TheoryTestEntity", "TheoryTest")
+                        .WithMany()
+                        .HasForeignKey("TheoryTestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Candidate");
 
                     b.Navigation("TheoryTest");
                 });
