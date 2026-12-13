@@ -24,6 +24,7 @@ public sealed class GetTheoryTestByIdQueryHandler(IAppDbContext ctx, IAppCurrent
                 Title = x.Title,
                 Description = x.Description,
                 PassPercentage = x.PassPercentage,
+                TimeLimitMinutes = x.TimeLimitMinutes,
                 Status = x.Status,
                 PublishedAtUtc = x.PublishedAtUtc,
                 CreatedAtUtc = x.CreatedAtUtc

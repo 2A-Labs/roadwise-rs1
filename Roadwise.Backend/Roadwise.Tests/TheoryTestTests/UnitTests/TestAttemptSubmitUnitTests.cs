@@ -119,7 +119,7 @@ public class TestAttemptSubmitUnitTests
         await SubmitAsync(context, Candidate, attemptId);
 
         await Assert.ThrowsAsync<RoadwiseConflictException>(() =>
-            new SaveAttemptAnswerCommandHandler(context, Candidate).Handle(new SaveAttemptAnswerCommand
+            new SaveAttemptAnswerCommandHandler(context, Candidate, new FakeTimeProvider()).Handle(new SaveAttemptAnswerCommand
             {
                 TestAttemptId = attemptId,
                 QuestionId = questionId,

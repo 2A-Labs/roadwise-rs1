@@ -13,4 +13,5 @@ public sealed class UpdateTheoryTestCommand : IRequest<Unit>
     public string Title { get; set; } = string.Empty;
     public string? Description { get; set; }
     public int PassPercentage { get; set; }
+    public int? TimeLimitMinutes { get; set; }
 }

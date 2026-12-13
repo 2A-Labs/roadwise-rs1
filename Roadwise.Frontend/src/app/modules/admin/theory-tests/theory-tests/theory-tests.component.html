@@ -37,6 +37,21 @@
       </div>
 
       <div class="field">
+        <label for="test-timeLimitMinutes">{{ 'THEORY_TESTS.TIME_LIMIT' | translate }}</label>
+        <input
+          id="test-timeLimitMinutes"
+          type="number"
+          formControlName="timeLimitMinutes"
+          [min]="constraints.timeLimitMinutesMin"
+          [max]="constraints.timeLimitMinutesMax"
+        />
+        <span class="note">{{ 'THEORY_TESTS.TIME_LIMIT_HINT' | translate }}</span>
+        @if (form.controls.timeLimitMinutes.touched) {
+          <span class="field-error"><app-fit-field-error [control]="form.controls.timeLimitMinutes" /></span>
+        }
+      </div>
+
+      <div class="field">
         <label for="test-description">{{ 'THEORY_TESTS.DESCRIPTION' | translate }}</label>
         <textarea id="test-description" rows="2" formControlName="description" [maxlength]="constraints.descriptionMaxLength"></textarea>
         @if (form.controls.description.touched) {
@@ -85,6 +100,9 @@
           <a [routerLink]="['/admin/theory-tests', t.id, 'questions']" routerLinkActive="active">{{ t.title }}</a>
           <span class="note">
             {{ 'OWNER.LEARNING.TEST_META' | translate: { count: t.questionCount, pass: t.passPercentage } }} ·
+            @if (t.timeLimitMinutes) {
+              {{ 'THEORY_TESTS.MINUTES' | translate: { minutes: t.timeLimitMinutes } }} ·
+            }
             {{ t.createdAtUtc | date: 'dd.MM.yyyy.' }}
           </span>
           @if (t.description) {

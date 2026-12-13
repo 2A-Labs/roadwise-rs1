@@ -12,25 +12,33 @@ public sealed class StartTestAttemptCommandHandler(IAppDbContext ctx, IAppCurren
             throw new RoadwiseForbiddenException("Samo kandidati mogu raditi testove.");
 
         // A draft or unpublished test gives 404, the same as in the candidate's list and GetById.
-        var testIsPublished = await ctx.TheoryTests
-            .AnyAsync(x => x.Id == request.TheoryTestId && x.Status == TheoryTestStatus.Published, ct);
-        if (!testIsPublished)
+        var test = await ctx.TheoryTests
+            .Where(x => x.Id == request.TheoryTestId && x.Status == TheoryTestStatus.Published)
+            .Select(x => new { x.TimeLimitMinutes })
+            .FirstOrDefaultAsync(ct);
+        if (test is null)
             throw new RoadwiseNotFoundException($"Test (ID={request.TheoryTestId}) nije pronađen.");
 
-        // A new test closes every unfinished attempt of this candidate (of any test).
-        // They stay in the database as Abandoned, they are not deleted.
+        var now = timeProvider.GetUtcNow().UtcDateTime;
+
+        // A new test closes every unfinished attempt of this candidate (of any test). They are not deleted:
+        // one whose time already ran out counts as submitted at its deadline (#43), the rest become Abandoned.
         var unfinished = await ctx.TestAttempts
             .Where(x => x.CandidateId == candidateId && x.Status == TestAttemptStatus.InProgress)
             .ToListAsync(ct);
         foreach (var old in unfinished)
-            old.Status = TestAttemptStatus.Abandoned;
+        {
+            if (!TestAttemptTimeLimit.SubmitIfOver(old, now))
+                old.Status = TestAttemptStatus.Abandoned;
+        }
 
         var attempt = new TestAttemptEntity
         {
             CandidateId = candidateId,
             TheoryTestId = request.TheoryTestId,
             Status = TestAttemptStatus.InProgress,
-            StartedAtUtc = timeProvider.GetUtcNow().UtcDateTime
+            StartedAtUtc = now,
+            TimeLimitMinutes = test.TimeLimitMinutes
         };
         ctx.TestAttempts.Add(attempt);
 

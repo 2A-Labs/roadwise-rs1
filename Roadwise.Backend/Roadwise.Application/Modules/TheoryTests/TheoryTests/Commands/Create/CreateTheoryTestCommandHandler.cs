@@ -12,6 +12,7 @@ public sealed class CreateTheoryTestCommandHandler(IAppDbContext ctx)
             Title = request.Title.Trim(),
             Description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description.Trim(),
             PassPercentage = request.PassPercentage,
+            TimeLimitMinutes = request.TimeLimitMinutes,
             Status = TheoryTestStatus.Draft // always Draft, the client cannot choose
         };
 
