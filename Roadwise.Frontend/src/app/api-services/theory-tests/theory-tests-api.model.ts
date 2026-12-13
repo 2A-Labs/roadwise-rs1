@@ -6,7 +6,9 @@ export const THEORY_TEST_CONSTRAINTS = {
   titleMaxLength: 100,
   descriptionMaxLength: 500,
   passPercentageMin: 1,
-  passPercentageMax: 100
+  passPercentageMax: 100,
+  timeLimitMinutesMin: 1,
+  timeLimitMinutesMax: 180
 } as const;
 
 /** Same numbers as TheoryTestStatus.cs (the backend sends it as a number). */
@@ -38,6 +40,8 @@ export interface ListTheoryTestsQueryDto {
   title: string;
   description: string | null;
   passPercentage: number;
+  /** time for one attempt in minutes; null = no time limit */
+  timeLimitMinutes: number | null;
   status: TheoryTestStatus;
   publishedAtUtc: string | null;
   createdAtUtc: string;
@@ -56,6 +60,7 @@ export interface GetTheoryTestByIdQueryDto {
   title: string;
   description: string | null;
   passPercentage: number;
+  timeLimitMinutes: number | null;
   status: TheoryTestStatus;
   publishedAtUtc: string | null;
   createdAtUtc: string;
@@ -71,4 +76,6 @@ export interface SaveTheoryTestCommand {
   title: string;
   description: string | null;
   passPercentage: number;
+  /** optional, 1–180 minutes; null = no time limit */
+  timeLimitMinutes: number | null;
 }

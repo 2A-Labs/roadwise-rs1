@@ -5,8 +5,11 @@ public sealed class GetTestAttemptByIdQueryDto
     public required int Id { get; init; }
     public required string TheoryTestTitle { get; init; }
 
-    /// <summary>When the attempt started; the time limit (#43) counts from here.</summary>
-    public required DateTime StartedAtUtc { get; init; }
+    /// <summary>
+    /// Seconds left, counted by the server at the time of this request (null = no time limit).
+    /// The browser counts down from this number, so a wrong clock on the candidate's computer does not matter.
+    /// </summary>
+    public int? SecondsLeft { get; init; }
     public required List<AttemptQuestionDto> Questions { get; init; }
 }
 

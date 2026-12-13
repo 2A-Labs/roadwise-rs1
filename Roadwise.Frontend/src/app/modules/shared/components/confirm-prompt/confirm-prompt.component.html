@@ -1,0 +1,13 @@
+<section class="card prompt" role="alertdialog" aria-labelledby="prompt-title" aria-describedby="prompt-message">
+  <h2 id="prompt-title">{{ options.titleKey | translate: options.params }}</h2>
+  <p id="prompt-message">{{ options.messageKey | translate: options.params }}</p>
+  @if (options.warning) {
+    <p class="warning">{{ options.warning }}</p>
+  }
+  <div class="actions">
+    <button type="button" class="button" (click)="close(false)">{{ 'COMMON.CANCEL' | translate }}</button>
+    <button type="button" class="button primary" [class.danger]="options.danger" (click)="close(true)">
+      {{ options.confirmKey | translate }}
+    </button>
+  </div>
+</section>

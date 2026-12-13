@@ -14,4 +14,7 @@ public sealed class CreateTheoryTestCommand : IRequest<int>
 
     /// <summary>Pass threshold in percent (1–100).</summary>
     public int PassPercentage { get; set; }
+
+    /// <summary>Optional time for one attempt, in minutes (1–180). Null = no time limit.</summary>
+    public int? TimeLimitMinutes { get; set; }
 }

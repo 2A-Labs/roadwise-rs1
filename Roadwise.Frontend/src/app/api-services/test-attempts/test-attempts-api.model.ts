@@ -26,8 +26,8 @@ export interface SaveAttemptAnswerCommand {
 export interface GetTestAttemptByIdQueryDto {
   id: number;
   theoryTestTitle: string;
-  /** when the attempt started; the time limit (#43) counts from here */
-  startedAtUtc: string;
+  /** seconds left when the server answered (null = no time limit); the page counts down from it */
+  secondsLeft: number | null;
   questions: AttemptQuestionDto[];
 }
 

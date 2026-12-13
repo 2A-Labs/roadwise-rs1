@@ -239,7 +239,10 @@
     "UNPUBLISH": "Povuci",
     "UNPUBLISH_TITLE": "Povlačenje testa",
     "UNPUBLISH_MESSAGE": "Povući test \"{{title}}\"? Kandidati ga više neće vidjeti.",
-    "UNPUBLISHED": "Test je povučen."
+    "UNPUBLISHED": "Test je povučen.",
+    "TIME_LIMIT": "Trajanje (min)",
+    "TIME_LIMIT_HINT": "Opcionalno, 1–180. Prazno = bez vremenskog ograničenja.",
+    "MINUTES": "{{minutes}} min"
   },
   "QUESTIONS": {
     "TITLE": "Pitanja",
@@ -540,7 +543,9 @@
       "FINISH_TITLE": "Predati test?",
       "FINISH_MESSAGE": "Nakon predaje odgovori se ne mogu mijenjati.",
       "FINISH_UNANSWERED": "Neodgovorenih pitanja: {{count}}.",
-      "SUBMITTED": "Test je predan."
+      "SUBMITTED": "Test je predan.",
+      "TIME_LEFT": "{{time}} preostalo",
+      "TIME_UP": "Vrijeme je isteklo. Test je predan."
     }
   },
   "INSTRUCTOR": {

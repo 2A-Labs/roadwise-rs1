@@ -609,6 +609,9 @@ namespace Roadwise.Infrastructure.Migrations
                     b.Property<int>("TheoryTestId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("TimeLimitMinutes")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CandidateId")
@@ -648,6 +651,9 @@ namespace Roadwise.Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TimeLimitMinutes")
                         .HasColumnType("int");
 
                     b.Property<string>("Title")
