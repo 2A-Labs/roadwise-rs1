@@ -2,6 +2,7 @@ using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.SaveAnswer;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.Start;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.Submit;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Queries.GetById;
+using Roadwise.Application.Modules.TheoryTests.TestAttempts.Queries.GetResult;
 
 namespace Roadwise.API.Controllers;
 
@@ -48,5 +49,16 @@ public class TestAttemptsController(ISender sender) : ControllerBase
     public async Task Submit(int id, CancellationToken ct)
     {
         await sender.Send(new SubmitTestAttemptCommand { Id = id }, ct);
+    }
+
+    /// <summary>
+    /// Result of the candidate's own submitted attempt (#45): score, pass status and result per category.
+    /// 404 for someone else's attempt, 409 if it is not submitted.
+    /// </summary>
+    [HttpGet("{id:int}/Result")]
+    public async Task<GetTestAttemptResultQueryDto> GetResult(int id, CancellationToken ct)
+    {
+        var result = await sender.Send(new GetTestAttemptResultQuery { Id = id }, ct);
+        return result;
     }
 }

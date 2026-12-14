@@ -45,6 +45,39 @@ export interface AttemptQuestionDto {
   selectedAnswerIds: number[];
 }
 
+/**
+ * Response for GET /TestAttempts/{id}/Result
+ * Corresponds to: GetTestAttemptResultQueryDto.cs
+ */
+export interface GetTestAttemptResultQueryDto {
+  id: number;
+  theoryTestId: number;
+  theoryTestTitle: string;
+  submittedAtUtc: string;
+  /** seconds from start to submit */
+  timeUsedSeconds: number;
+  /** null = no time limit */
+  timeLimitMinutes: number | null;
+  score: number;
+  maxScore: number;
+  /** rounded down */
+  percentage: number;
+  passPercentage: number;
+  passed: boolean;
+  correctCount: number;
+  questionCount: number;
+  /** alphabetical */
+  categories: CategoryResultDto[];
+}
+
+export interface CategoryResultDto {
+  name: string;
+  score: number;
+  maxScore: number;
+  correctCount: number;
+  questionCount: number;
+}
+
 /** No isCorrect on purpose: the candidate must not see the solution. */
 export interface AttemptAnswerDto {
   id: number;

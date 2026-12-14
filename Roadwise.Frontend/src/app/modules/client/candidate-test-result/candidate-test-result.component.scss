@@ -1,0 +1,143 @@
+@use '../../../../styles/roadwise' as rw;
+
+.back {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: rw.$blue;
+  font-size: 12px;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Total on the left, categories on the right (one column on small screens)
+.result-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+
+  @media (min-width: 1000px) {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.circle {
+  position: relative;
+  width: 130px;
+  height: 130px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    // the circle starts at the top, not on the right
+    transform: rotate(-90deg);
+  }
+
+  circle {
+    fill: none;
+    stroke-width: 10;
+  }
+
+  .track {
+    stroke: #eaeef5;
+  }
+
+  .fill {
+    stroke: rw.$green;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.4s;
+
+    &.hidden {
+      display: none;
+    }
+  }
+
+  &.failed .fill {
+    stroke: rw.$red;
+  }
+}
+
+.circle-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  strong {
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  span {
+    color: rw.$muted;
+    font-size: 11px;
+  }
+}
+
+.badge.failed {
+  background: #fdeaea;
+  color: rw.$red;
+}
+
+.weakest {
+  color: #7a5200;
+  font-size: 12px;
+}
+
+.area-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) 56px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+
+.area-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #eaeef5;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: rw.$green;
+
+  &.low {
+    background: rw.$amber;
+  }
+}
+
+.area-score {
+  text-align: right;
+  font-weight: 600;
+}

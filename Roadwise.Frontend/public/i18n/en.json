@@ -543,9 +543,22 @@
       "FINISH_TITLE": "Hand in the test?",
       "FINISH_MESSAGE": "After handing in, the answers cannot be changed.",
       "FINISH_UNANSWERED": "Unanswered questions: {{count}}.",
-      "SUBMITTED": "The test was handed in.",
       "TIME_LEFT": "{{time}} left",
       "TIME_UP": "Time is up. The test was handed in."
+    },
+    "RESULT": {
+      "BACK": "Back to theory",
+      "TITLE": "{{title}} – results",
+      "SUBMITTED": "Submitted",
+      "TIME_USED_OF": "Time used {{used}} of {{limit}}",
+      "TIME_USED": "Time used {{used}}",
+      "RETAKE": "Retake test",
+      "CORRECT_OF": "{{correct}} / {{total}} correct",
+      "PASSED": "Passed",
+      "FAILED": "Failed",
+      "PASS_MARK": "Pass mark is {{pass}} %.",
+      "BY_AREA": "Results by area",
+      "WEAKEST": "Weakest area: {{name}}"
     }
   },
   "INSTRUCTOR": {
