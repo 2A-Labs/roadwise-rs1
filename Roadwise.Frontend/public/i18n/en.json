@@ -559,6 +559,10 @@
       "PASS_MARK": "Pass mark is {{pass}} %.",
       "BY_AREA": "Results by area",
       "WEAKEST": "Weakest area: {{name}}"
+    },
+    "HISTORY": {
+      "TITLE": "My attempts",
+      "EMPTY": "You have not handed in any test yet."
     }
   },
   "INSTRUCTOR": {

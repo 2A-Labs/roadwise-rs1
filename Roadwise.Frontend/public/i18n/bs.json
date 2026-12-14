@@ -559,6 +559,10 @@
       "PASS_MARK": "Prag prolaza je {{pass}} %.",
       "BY_AREA": "Rezultati po oblastima",
       "WEAKEST": "Najslabija oblast: {{name}}"
+    },
+    "HISTORY": {
+      "TITLE": "Moji pokušaji",
+      "EMPTY": "Još niste predali nijedan test."
     }
   },
   "INSTRUCTOR": {

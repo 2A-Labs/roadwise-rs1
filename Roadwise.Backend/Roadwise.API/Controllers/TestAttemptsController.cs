@@ -3,6 +3,7 @@ using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.Start;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.Submit;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Queries.GetById;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Queries.GetResult;
+using Roadwise.Application.Modules.TheoryTests.TestAttempts.Queries.List;
 
 namespace Roadwise.API.Controllers;
 
@@ -15,6 +16,14 @@ namespace Roadwise.API.Controllers;
 [Authorize]
 public class TestAttemptsController(ISender sender) : ControllerBase
 {
+    /// <summary>Test history (#46): the candidate's own submitted attempts, newest first, paged.</summary>
+    [HttpGet]
+    public async Task<PageResult<ListMyTestAttemptsQueryDto>> List([FromQuery] ListMyTestAttemptsQuery query, CancellationToken ct)
+    {
+        var result = await sender.Send(query, ct);
+        return result;
+    }
+
     /// <summary>Starts a published test → 201 { id }. Closes the candidate's other unfinished attempt, if any.</summary>
     [HttpPost]
     public async Task<ActionResult<int>> Start(StartTestAttemptCommand command, CancellationToken ct)

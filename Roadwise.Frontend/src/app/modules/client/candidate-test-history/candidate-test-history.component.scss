@@ -1,0 +1,68 @@
+@use '../../../../styles/roadwise' as rw;
+
+.history {
+  max-width: 760px;
+  margin-top: 16px;
+
+  .card-header {
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .empty {
+    padding: 32px 0;
+  }
+}
+
+.attempt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// the whole row is a link to the result page
+.attempt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  border: 1px solid #e6eaf1;
+  border-radius: 8px;
+  color: rw.$ink;
+  text-decoration: none;
+
+  &:hover {
+    border-color: rw.$blue;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rw.$blue;
+    outline-offset: 2px;
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+.attempt-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  strong {
+    font-size: 14px;
+  }
+}
+
+.badge.failed {
+  background: #fdeaea;
+  color: rw.$red;
+}
