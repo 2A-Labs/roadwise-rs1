@@ -10,6 +10,7 @@ import { CandidatesListComponent } from './candidates-list/candidates-list.compo
 import { CandidateDetailsComponent } from './candidate-details/candidate-details.component';
 import { CandidateTheoryComponent } from './candidate-theory/candidate-theory.component';
 import { CandidateTestAttemptComponent } from './candidate-test-attempt/candidate-test-attempt.component';
+import { CandidateTestResultComponent } from './candidate-test-result/candidate-test-result.component';
 import { TrainingPackagesComponent } from './training-packages/training-packages.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
@@ -90,6 +91,13 @@ const routes: Routes = [
         canActivate: [myAuthGuard],
         data: myAuthData({ requireCandidate: true }),
         component: CandidateTestAttemptComponent
+      },
+      // /client/candidate/attempts/5/result → rezultat predanog pokušaja (samo vlastiti, backend vraća 404 za tuđi)
+      {
+        path: 'candidate/attempts/:id/result',
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireCandidate: true }),
+        component: CandidateTestResultComponent
       },
       // /client/candidate/theory → teorija (tabovi: video lekcije, dokumenti, testovi)
       {
