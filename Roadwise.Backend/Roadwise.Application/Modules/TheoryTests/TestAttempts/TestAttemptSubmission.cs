@@ -19,7 +19,8 @@ public static class TestAttemptSubmission
     /// <summary>
     /// All or nothing per question: full points only when the marked answers are exactly the correct ones
     /// (all correct marked, no wrong one), as in the official theory exam. Otherwise 0 for that question.
-    /// The result is stored, so later changes to the test do not change old results.
+    /// The result is stored (total on the attempt, and one row per question for the result per category, #45),
+    /// so later changes to the test do not change old results.
     /// </summary>
     private static async Task ScoreAsync(IAppDbContext ctx, TestAttemptEntity attempt, CancellationToken ct)
     {
@@ -29,6 +30,8 @@ public static class TestAttemptSubmission
             {
                 q.Id,
                 q.Points,
+                q.QuestionCategoryId,
+                CategoryName = q.QuestionCategory!.Name,
                 CorrectAnswerIds = q.Answers.Where(a => a.IsCorrect).Select(a => a.Id).ToList()
             })
             .ToListAsync(ct);
@@ -41,10 +44,22 @@ public static class TestAttemptSubmission
             .GroupBy(x => x.QuestionId)
             .ToDictionary(g => g.Key, g => g.Select(x => x.AnswerId).ToHashSet());
 
-        var score = questions
-            .Where(q => marked.TryGetValue(q.Id, out var answers) && answers.SetEquals(q.CorrectAnswerIds))
-            .Sum(q => q.Points);
-        var maxScore = questions.Sum(q => q.Points);
+        // one result row per question; the totals below are sums of these rows
+        var results = questions
+            .Select(q => new TestAttemptQuestionResultEntity
+            {
+                TestAttemptId = attempt.Id,
+                QuestionId = q.Id,
+                QuestionCategoryId = q.QuestionCategoryId,
+                CategoryName = q.CategoryName,
+                Points = q.Points,
+                IsCorrect = marked.TryGetValue(q.Id, out var answers) && answers.SetEquals(q.CorrectAnswerIds)
+            })
+            .ToList();
+        ctx.TestAttemptQuestionResults.AddRange(results);
+
+        var score = results.Where(r => r.IsCorrect).Sum(r => r.Points);
+        var maxScore = results.Sum(r => r.Points);
 
         var passPercentage = await ctx.TheoryTests
             .Where(t => t.Id == attempt.TheoryTestId)
@@ -53,6 +68,7 @@ public static class TestAttemptSubmission
 
         attempt.Score = score;
         attempt.MaxScore = maxScore;
+        attempt.PassPercentage = passPercentage;
         // Whole numbers instead of a percentage with decimals: score / max >= pass / 100, multiplied out.
         // Exactly on the threshold passes (>=). A test with 0 points cannot be passed.
         attempt.Passed = maxScore > 0 && score * 100 >= passPercentage * maxScore;

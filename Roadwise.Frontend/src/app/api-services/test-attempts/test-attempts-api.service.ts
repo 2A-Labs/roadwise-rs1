@@ -3,7 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { CreatedResponse } from '../../core/models/created-response';
-import { GetTestAttemptByIdQueryDto, SaveAttemptAnswerCommand, StartTestAttemptCommand } from './test-attempts-api.model';
+import {
+  GetTestAttemptByIdQueryDto,
+  GetTestAttemptResultQueryDto,
+  SaveAttemptAnswerCommand,
+  StartTestAttemptCommand
+} from './test-attempts-api.model';
 
 /** Attempts of candidates at theory tests. Only candidates use these endpoints, each sees only their own attempts. */
 @Injectable({
@@ -26,6 +31,11 @@ export class TestAttemptsApiService {
   /** PUT /TestAttempts/{id}/Questions/{questionId} → 204; 409 if the attempt was closed (another test was started) */
   saveAnswer(id: number, questionId: number, payload: SaveAttemptAnswerCommand): Observable<void> {
     return this.http.put<void>(`${this.baseUrl}/${id}/Questions/${questionId}`, payload);
+  }
+
+  /** GET /TestAttempts/{id}/Result → only your own submitted attempt; 404 if not yours; 409 if not submitted */
+  getResult(id: number): Observable<GetTestAttemptResultQueryDto> {
+    return this.http.get<GetTestAttemptResultQueryDto>(`${this.baseUrl}/${id}/Result`);
   }
 
   /** POST /TestAttempts/{id}/Submit → 204 (unanswered questions are allowed); 409 if already finished */

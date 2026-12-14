@@ -35,6 +35,9 @@ public class TestAttemptEntity : BaseEntity
     /// <summary>Sum of the points of all questions at the moment of submitting. Null until submitted.</summary>
     public int? MaxScore { get; set; }
 
+    /// <summary>Pass threshold of the test at the moment of submitting (#45). Null until submitted.</summary>
+    public int? PassPercentage { get; set; }
+
     /// <summary>Score reached the test's pass percentage. Null until submitted.</summary>
     public bool? Passed { get; set; }
 

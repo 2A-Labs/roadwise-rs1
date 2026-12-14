@@ -543,9 +543,22 @@
       "FINISH_TITLE": "Predati test?",
       "FINISH_MESSAGE": "Nakon predaje odgovori se ne mogu mijenjati.",
       "FINISH_UNANSWERED": "Neodgovorenih pitanja: {{count}}.",
-      "SUBMITTED": "Test je predan.",
       "TIME_LEFT": "{{time}} preostalo",
       "TIME_UP": "Vrijeme je isteklo. Test je predan."
+    },
+    "RESULT": {
+      "BACK": "Nazad na teoriju",
+      "TITLE": "{{title}} – rezultat",
+      "SUBMITTED": "Predano",
+      "TIME_USED_OF": "Utrošeno vrijeme {{used}} od {{limit}}",
+      "TIME_USED": "Utrošeno vrijeme {{used}}",
+      "RETAKE": "Ponovi test",
+      "CORRECT_OF": "{{correct}} / {{total}} tačno",
+      "PASSED": "Položeno",
+      "FAILED": "Nije položeno",
+      "PASS_MARK": "Prag prolaza je {{pass}} %.",
+      "BY_AREA": "Rezultati po oblastima",
+      "WEAKEST": "Najslabija oblast: {{name}}"
     }
   },
   "INSTRUCTOR": {
