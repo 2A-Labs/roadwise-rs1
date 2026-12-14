@@ -13,6 +13,7 @@ import {TrainingPackagesComponent} from './training-packages/training-packages.c
 import {CandidateTheoryComponent} from './candidate-theory/candidate-theory.component';
 import {CandidateTestAttemptComponent} from './candidate-test-attempt/candidate-test-attempt.component';
 import {CandidateTestResultComponent} from './candidate-test-result/candidate-test-result.component';
+import {CandidateTestHistoryComponent} from './candidate-test-history/candidate-test-history.component';
 import {AccountModule} from '../account/account-module';
 
 
@@ -28,7 +29,8 @@ import {AccountModule} from '../account/account-module';
     TrainingPackagesComponent,
     CandidateTheoryComponent,
     CandidateTestAttemptComponent,
-    CandidateTestResultComponent
+    CandidateTestResultComponent,
+    CandidateTestHistoryComponent
   ],
   imports: [
     SharedModule,

@@ -1,0 +1,46 @@
+<section class="card history">
+  <div class="card-header">
+    <h2>{{ 'CANDIDATE.HISTORY.TITLE' | translate }}</h2>
+  </div>
+
+  @if (errorMessage) {
+    <p class="error" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (!isLoading && items.length === 0 && !errorMessage) {
+    <div class="empty">
+      <mat-icon>history</mat-icon>
+      <p>{{ 'CANDIDATE.HISTORY.EMPTY' | translate }}</p>
+    </div>
+  }
+
+  <ul class="attempt-list">
+    @for (a of items; track a.id) {
+      <li>
+        <a class="attempt-row" [routerLink]="['/client/candidate/attempts', a.id, 'result']">
+          <div>
+            <h3>{{ a.theoryTestTitle }}</h3>
+            <p class="note">{{ a.submittedAtUtc | date: 'd.M.y. · HH:mm' }}</p>
+          </div>
+          <div class="attempt-score">
+            <strong>{{ a.percentage }} %</strong>
+            <span class="note">{{ a.score }} / {{ a.maxScore }}</span>
+          </div>
+          <span class="badge" [class.published]="a.passed" [class.failed]="!a.passed">
+            {{ (a.passed ? 'CANDIDATE.RESULT.PASSED' : 'CANDIDATE.RESULT.FAILED') | translate }}
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+
+  @if (totalPages > 1) {
+    <footer class="list-footer">
+      <span class="note">{{ 'PAGINATION.PAGE' | translate }} {{ paging.page }} {{ 'PAGINATION.OF' | translate }} {{ totalPages }}</span>
+      <div class="pages">
+        <button class="button" type="button" (click)="prevPage()" [disabled]="paging.page <= 1 || isLoading">{{ 'PAGINATION.PREVIOUS' | translate }}</button>
+        <button class="button" type="button" (click)="nextPage()" [disabled]="paging.page >= totalPages || isLoading">{{ 'PAGINATION.NEXT' | translate }}</button>
+      </div>
+    </footer>
+  }
+</section>

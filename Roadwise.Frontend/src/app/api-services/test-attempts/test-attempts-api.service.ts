@@ -2,10 +2,13 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { buildHttpParams } from '../../core/models/build-http-params';
 import { CreatedResponse } from '../../core/models/created-response';
 import {
   GetTestAttemptByIdQueryDto,
   GetTestAttemptResultQueryDto,
+  ListMyTestAttemptsRequest,
+  ListMyTestAttemptsResponse,
   SaveAttemptAnswerCommand,
   StartTestAttemptCommand
 } from './test-attempts-api.model';
@@ -17,6 +20,11 @@ import {
 export class TestAttemptsApiService {
   private readonly baseUrl = `${environment.apiUrl}/TestAttempts`;
   private http = inject(HttpClient);
+
+  /** GET /TestAttempts?paging... → the candidate's own submitted attempts, newest first (#46) */
+  list(request: ListMyTestAttemptsRequest): Observable<ListMyTestAttemptsResponse> {
+    return this.http.get<ListMyTestAttemptsResponse>(this.baseUrl, { params: buildHttpParams(request) });
+  }
 
   /** POST /TestAttempts → 201 { id }; 404 if the test is not published. Closes the candidate's other unfinished attempt. */
   start(payload: StartTestAttemptCommand): Observable<CreatedResponse> {
