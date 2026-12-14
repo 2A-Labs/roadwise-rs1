@@ -1,0 +1,84 @@
+<div class="dashboard">
+  <a class="back" routerLink="/client/candidate/theory">← {{ 'CANDIDATE.RESULT.BACK' | translate }}</a>
+
+  @if (errorMessage) {
+    <section class="card">
+      <div class="empty">
+        <mat-icon>error_outline</mat-icon>
+        <p>{{ errorMessage }}</p>
+      </div>
+    </section>
+  }
+
+  @if (result; as r) {
+    <header class="page-header">
+      <div>
+        <h1>{{ 'CANDIDATE.RESULT.TITLE' | translate: { title: r.theoryTestTitle } }}</h1>
+        <p>
+          {{ 'CANDIDATE.RESULT.SUBMITTED' | translate }} {{ r.submittedAtUtc | date: 'd.M.y. · HH:mm' }}
+          ·
+          @if (r.timeLimitMinutes) {
+            {{ 'CANDIDATE.RESULT.TIME_USED_OF' | translate: { used: formatTime(r.timeUsedSeconds), limit: formatTime(r.timeLimitMinutes * 60) } }}
+          } @else {
+            {{ 'CANDIDATE.RESULT.TIME_USED' | translate: { used: formatTime(r.timeUsedSeconds) } }}
+          }
+        </p>
+      </div>
+      <button type="button" class="button primary" (click)="retake()" [disabled]="isStarting">
+        {{ 'CANDIDATE.RESULT.RETAKE' | translate }}
+      </button>
+    </header>
+
+    <div class="result-layout">
+      <!-- TOTAL -->
+      <section class="card total">
+        <div class="circle" [class.failed]="!r.passed">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="52" />
+            <!-- at 0 % the rounded line end would still draw a dot, so the line is not drawn at all -->
+            <circle
+              class="fill"
+              [class.hidden]="r.percentage === 0"
+              cx="60"
+              cy="60"
+              r="52"
+              [attr.stroke-dasharray]="circleFilled + ' ' + circleLength"
+            />
+          </svg>
+          <div class="circle-text">
+            <strong>{{ r.percentage }} %</strong>
+            <span>{{ 'CANDIDATE.RESULT.CORRECT_OF' | translate: { correct: r.correctCount, total: r.questionCount } }}</span>
+          </div>
+        </div>
+
+        <span class="badge" [class.published]="r.passed" [class.failed]="!r.passed">
+          {{ (r.passed ? 'CANDIDATE.RESULT.PASSED' : 'CANDIDATE.RESULT.FAILED') | translate }}
+        </span>
+
+        <p class="note">
+          {{ 'CANDIDATE.RESULT.PASS_MARK' | translate: { pass: r.passPercentage } }}
+        </p>
+      </section>
+
+      <!-- RESULT PER CATEGORY -->
+      <section class="card areas">
+        <div class="card-header">
+          <h2>{{ 'CANDIDATE.RESULT.BY_AREA' | translate }}</h2>
+          @if (weakestCategory; as weakest) {
+            <span class="weakest">{{ 'CANDIDATE.RESULT.WEAKEST' | translate: { name: weakest.name } }}</span>
+          }
+        </div>
+
+        <ul class="area-list">
+          @for (c of r.categories; track c.name) {
+            <li>
+              <span class="area-name">{{ c.name }}</span>
+              <span class="bar"><span class="bar-fill" [class.low]="isBelowPass(c)" [style.width.%]="percentOf(c)"></span></span>
+              <strong class="area-score">{{ c.score }} / {{ c.maxScore }}</strong>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  }
+</div>

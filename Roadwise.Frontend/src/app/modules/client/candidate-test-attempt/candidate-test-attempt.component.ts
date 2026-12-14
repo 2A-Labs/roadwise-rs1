@@ -216,9 +216,11 @@ export class CandidateTestAttemptComponent implements OnInit {
     this.saveCurrent(() => {
       this.api.submit(attemptId).subscribe({
         next: () => {
-          // the result page comes in #45; until then back to the list
-          this.toaster.success(this.translate.instant(timeIsUp ? 'CANDIDATE.ATTEMPT.TIME_UP' : 'CANDIDATE.ATTEMPT.SUBMITTED'));
-          this.router.navigate(['/client/candidate/theory']);
+          // straight to the result (#45); when time ran out, say why the test ended
+          if (timeIsUp) {
+            this.toaster.success(this.translate.instant('CANDIDATE.ATTEMPT.TIME_UP'));
+          }
+          this.router.navigate(['/client/candidate/attempts', attemptId, 'result']);
         },
         error: (err: HttpErrorResponse) => this.onSaveError(err)
       });

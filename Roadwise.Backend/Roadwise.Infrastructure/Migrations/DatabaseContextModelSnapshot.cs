@@ -600,6 +600,9 @@ namespace Roadwise.Infrastructure.Migrations
                     b.Property<DateTime?>("ModifiedAtUtc")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("PassPercentage")
+                        .HasColumnType("int");
+
                     b.Property<bool?>("Passed")
                         .HasColumnType("bit");
 
@@ -630,6 +633,54 @@ namespace Roadwise.Infrastructure.Migrations
                     b.HasIndex("TheoryTestId");
 
                     b.ToTable("TestAttempts", (string)null);
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.TestAttemptQuestionResultEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsCorrect")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuestionCategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TestAttemptId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestionId");
+
+                    b.HasIndex("TestAttemptId", "QuestionId")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("TestAttemptQuestionResults", (string)null);
                 });
 
             modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.TheoryTestEntity", b =>
@@ -972,6 +1023,25 @@ namespace Roadwise.Infrastructure.Migrations
                     b.Navigation("Candidate");
 
                     b.Navigation("TheoryTest");
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.TestAttemptQuestionResultEntity", b =>
+                {
+                    b.HasOne("Roadwise.Domain.Entities.TheoryTests.QuestionEntity", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Roadwise.Domain.Entities.TheoryTests.TestAttemptEntity", "TestAttempt")
+                        .WithMany()
+                        .HasForeignKey("TestAttemptId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Question");
+
+                    b.Navigation("TestAttempt");
                 });
 
             modelBuilder.Entity("Roadwise.Domain.Entities.Training.EnrollmentEntity", b =>
