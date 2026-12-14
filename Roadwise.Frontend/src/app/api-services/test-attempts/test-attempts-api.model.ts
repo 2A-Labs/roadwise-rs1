@@ -1,3 +1,6 @@
+import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
+import { PageResult } from '../../core/models/paging/page-result';
+
 // === COMMANDS (WRITE) ===
 
 /**
@@ -18,6 +21,30 @@ export interface SaveAttemptAnswerCommand {
 }
 
 // === QUERIES (READ) ===
+
+/**
+ * Query parameters for GET /TestAttempts (test history, #46)
+ * Corresponds to: ListMyTestAttemptsQuery.cs
+ */
+export class ListMyTestAttemptsRequest extends BasePagedQuery {}
+
+/**
+ * Response item for GET /TestAttempts
+ * Corresponds to: ListMyTestAttemptsQueryDto.cs
+ */
+export interface ListMyTestAttemptsQueryDto {
+  id: number;
+  theoryTestId: number;
+  theoryTestTitle: string;
+  submittedAtUtc: string;
+  score: number;
+  maxScore: number;
+  /** rounded down, the same as on the result page */
+  percentage: number;
+  passed: boolean;
+}
+
+export type ListMyTestAttemptsResponse = PageResult<ListMyTestAttemptsQueryDto>;
 
 /**
  * Response for GET /TestAttempts/{id}
