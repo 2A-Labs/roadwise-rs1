@@ -61,7 +61,7 @@ public class TestAttemptsController(ISender sender) : ControllerBase
     }
 
     /// <summary>
-    /// Result of the candidate's own submitted attempt (#45): score, pass status and result per category.
+    /// Result of the candidate's own submitted attempt (#45): score, pass status, result per category and mistakes (#47).
     /// 404 for someone else's attempt, 409 if it is not submitted.
     /// </summary>
     [HttpGet("{id:int}/Result")]
