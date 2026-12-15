@@ -558,7 +558,12 @@
       "FAILED": "Failed",
       "PASS_MARK": "Pass mark is {{pass}} %.",
       "BY_AREA": "Results by area",
-      "WEAKEST": "Weakest area: {{name}}"
+      "WEAKEST": "Weakest area: {{name}}",
+      "MISTAKES": "Wrong answers ({{count}})",
+      "QUESTION_NUMBER": "Q {{number}}",
+      "YOUR_ANSWER": "Your answer",
+      "CORRECT_ANSWER": "Correct answer",
+      "NOT_ANSWERED": "Not answered"
     },
     "HISTORY": {
       "TITLE": "My attempts",

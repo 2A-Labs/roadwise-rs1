@@ -23,8 +23,10 @@ public sealed class ListMyTestAttemptsQueryHandler(IAppDbContext ctx, IAppCurren
         // Only own, submitted attempts that have a result (the same check as the result page, so every row opens).
         // Abandoned ones are not part of the history.
         var q = ctx.TestAttempts
+            .IgnoreQueryFilters() // attempts of a deleted test stay in the history
             .AsNoTracking()
             .Where(x => x.CandidateId == candidateId
+                        && !x.IsDeleted
                         && x.Status == TestAttemptStatus.Submitted
                         && x.Score != null && x.MaxScore != null && x.Passed != null && x.PassPercentage != null);
 

@@ -80,5 +80,45 @@
         </ul>
       </section>
     </div>
+
+    <!-- MISTAKES: the candidate's answers next to the correct ones (#47) -->
+    @if (r.mistakes.length > 0) {
+      <section class="card mistakes">
+        <div class="card-header">
+          <h2>{{ 'CANDIDATE.RESULT.MISTAKES' | translate: { count: r.mistakes.length } }}</h2>
+        </div>
+
+        <ul class="mistake-list">
+          @for (m of r.mistakes; track m.questionId) {
+            <li>
+              <span class="badge failed">{{ 'CANDIDATE.RESULT.QUESTION_NUMBER' | translate: { number: m.orderNumber } }}</span>
+              <div class="mistake-body">
+                <h3>{{ m.text }}</h3>
+                @if (m.imagePath | apiUrl; as src) {
+                  <img [src]="src" [alt]="m.text" />
+                }
+                <div class="answer-columns">
+                  <div class="marked">
+                    <span>{{ 'CANDIDATE.RESULT.YOUR_ANSWER' | translate }}</span>
+                    <!-- with more than one correct answer, some of the marked ones can be right -->
+                    @for (answer of m.markedAnswers; track $index) {
+                      <p [class.right]="m.correctAnswers.includes(answer)">{{ answer }}</p>
+                    } @empty {
+                      <p>{{ 'CANDIDATE.RESULT.NOT_ANSWERED' | translate }}</p>
+                    }
+                  </div>
+                  <div class="correct">
+                    <span>{{ 'CANDIDATE.RESULT.CORRECT_ANSWER' | translate }}</span>
+                    @for (answer of m.correctAnswers; track $index) {
+                      <p>{{ answer }}</p>
+                    }
+                  </div>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
   }
 </div>
