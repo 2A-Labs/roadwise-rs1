@@ -95,6 +95,20 @@ export interface GetTestAttemptResultQueryDto {
   questionCount: number;
   /** alphabetical */
   categories: CategoryResultDto[];
+  /** wrong and unanswered questions, in test order */
+  mistakes: MistakeDto[];
+}
+
+export interface MistakeDto {
+  questionId: number;
+  /** position of the question in the test */
+  orderNumber: number;
+  text: string;
+  /** relative URL, shown with the apiUrl pipe */
+  imagePath: string | null;
+  /** empty if the question was not answered */
+  markedAnswers: string[];
+  correctAnswers: string[];
 }
 
 export interface CategoryResultDto {

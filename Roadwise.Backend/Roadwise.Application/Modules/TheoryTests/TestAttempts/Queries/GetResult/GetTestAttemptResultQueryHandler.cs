@@ -12,8 +12,9 @@ public sealed class GetTestAttemptResultQueryHandler(IAppDbContext ctx, IAppCurr
 
         // Only the candidate's own attempt: someone else's result is 404, the same as one that does not exist.
         var attempt = await ctx.TestAttempts
+            .IgnoreQueryFilters() // the test may be deleted in the meantime, its attempts are kept
             .Include(x => x.TheoryTest)
-            .FirstOrDefaultAsync(x => x.Id == request.Id && x.CandidateId == candidateId, ct);
+            .FirstOrDefaultAsync(x => x.Id == request.Id && x.CandidateId == candidateId && !x.IsDeleted, ct);
         if (attempt is null)
             throw new RoadwiseNotFoundException($"Pokušaj (ID={request.Id}) nije pronađen.");
 
@@ -66,7 +67,55 @@ public sealed class GetTestAttemptResultQueryHandler(IAppDbContext ctx, IAppCurr
             Passed = attempt.Passed!.Value,
             CorrectCount = results.Count(x => x.IsCorrect),
             QuestionCount = results.Count,
-            Categories = categories
+            Categories = categories,
+            Mistakes = await GetMistakesAsync(attempt.Id, results, ct)
         };
     }
+
+    /// <summary>
+    /// The wrong and unanswered questions (#47). Only called for the candidate's own submitted attempt,
+    /// so the correct answers are never sent while the test is still running.
+    /// </summary>
+    private async Task<List<MistakeDto>> GetMistakesAsync(int attemptId, List<TestAttemptQuestionResultEntity> results, CancellationToken ct)
+    {
+        // question id -> when it was scored
+        var scoredAt = results.Where(x => !x.IsCorrect).ToDictionary(x => x.QuestionId, x => x.CreatedAtUtc);
+        var questionIds = scoredAt.Keys.ToList();
+
+        var markedIds = (await ctx.TestAttemptAnswers
+                .Where(x => x.TestAttemptId == attemptId)
+                .Select(x => x.AnswerId)
+                .ToListAsync(ct))
+            .ToHashSet();
+
+        // Editing a question soft deletes its answers and adds new ones, so deleted rows are read too:
+        // otherwise the candidate's answers would disappear from old attempts after an edit.
+        var questions = await ctx.Questions
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .Include(x => x.Answers)
+            .Where(x => questionIds.Contains(x.Id))
+            .OrderBy(x => x.OrderNumber)
+            .ThenBy(x => x.Id)
+            .ToListAsync(ct);
+
+        return questions
+            .Select(q => new MistakeDto
+            {
+                QuestionId = q.Id,
+                OrderNumber = q.OrderNumber,
+                Text = q.Text,
+                ImagePath = q.ImagePath,
+                MarkedAnswers = Texts(q.Answers.Where(a => markedIds.Contains(a.Id))),
+                CorrectAnswers = Texts(q.Answers.Where(a => a.IsCorrect && ExistedAt(a, scoredAt[q.Id])))
+            })
+            .ToList();
+    }
+
+    private static List<string> Texts(IEnumerable<AnswerEntity> answers) =>
+        answers.OrderBy(a => a.OrderNumber).Select(a => a.Text).ToList();
+
+    /// <summary>The answer was part of the question at that moment (for a deleted answer, ModifiedAtUtc is when it was deleted).</summary>
+    private static bool ExistedAt(AnswerEntity answer, DateTime time) =>
+        answer.CreatedAtUtc <= time && (!answer.IsDeleted || answer.ModifiedAtUtc > time);
 }

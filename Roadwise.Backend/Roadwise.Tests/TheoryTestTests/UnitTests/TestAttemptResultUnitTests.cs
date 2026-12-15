@@ -1,10 +1,15 @@
 using Microsoft.Extensions.Time.Testing;
 using Roadwise.Application.Abstractions;
 using Roadwise.Application.Common.Exceptions;
+using Roadwise.Application.Modules.TheoryTests.Questions.Commands.Delete;
+using Roadwise.Application.Modules.TheoryTests.Questions.Commands.Update;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.SaveAnswer;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.Start;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Commands.Submit;
+using Roadwise.Application.Modules.TheoryTests.TestAttempts.Queries.GetById;
 using Roadwise.Application.Modules.TheoryTests.TestAttempts.Queries.GetResult;
+using Roadwise.Application.Modules.TheoryTests.TestAttempts.Queries.List;
+using Roadwise.Application.Modules.TheoryTests.TheoryTests.Commands.Delete;
 using Roadwise.Domain.Entities.TheoryTests;
 
 namespace Roadwise.Tests.TheoryTestTests.UnitTests;
@@ -26,12 +31,13 @@ public class TestAttemptResultUnitTests
     private static readonly FakeCurrentUser OtherCandidate = new(11);
     private static readonly DateTimeOffset StartTime = new(2026, 12, 14, 10, 0, 0, TimeSpan.Zero);
 
-    private static DatabaseContext GetInMemoryDbContext()
+    /// <summary>The clock matters only for tests that edit a question after the attempt (created/deleted times).</summary>
+    private static DatabaseContext GetInMemoryDbContext(TimeProvider? clock = null)
     {
         var options = new DbContextOptionsBuilder<DatabaseContext>()
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options;
-        var context = new DatabaseContext(options, new FakeTimeProvider());
+        var context = new DatabaseContext(options, clock ?? new FakeTimeProvider());
         context.Database.EnsureCreated();
         return context;
     }
@@ -207,5 +213,124 @@ public class TestAttemptResultUnitTests
 
         await Assert.ThrowsAsync<RoadwiseConflictException>(() =>
             ResultAsync(context, Candidate, new FakeTimeProvider(StartTime), old.Id));
+    }
+
+    [Fact]
+    public async Task Mistakes_OnlyWrongQuestions_WithMarkedAndCorrectAnswers()
+    {
+        using var context = GetInMemoryDbContext();
+        var s = await SeedAsync(context);
+        var time = new FakeTimeProvider(StartTime);
+        var id = await SubmittedAttemptAsync(context, s, time); // only Q2 is wrong
+
+        var mistake = Assert.Single((await ResultAsync(context, Candidate, time, id)).Mistakes);
+
+        Assert.Equal((s.Questions[1].Q, 2, "Pitanje 2"), (mistake.QuestionId, mistake.OrderNumber, mistake.Text));
+        Assert.Equal(new[] { "Netačno" }, mistake.MarkedAnswers);
+        Assert.Equal(new[] { "Tačno" }, mistake.CorrectAnswers);
+    }
+
+    [Fact]
+    public async Task Mistakes_UnansweredQuestions_HaveNoMarkedAnswers_AndKeepTestOrder()
+    {
+        using var context = GetInMemoryDbContext();
+        var s = await SeedAsync(context);
+        var time = new FakeTimeProvider(StartTime);
+        var id = await StartAsync(context, time, s.TestId);
+        await SubmitAsync(context, time, id);
+
+        var mistakes = (await ResultAsync(context, Candidate, time, id)).Mistakes;
+
+        Assert.Equal(new[] { 1, 2, 3 }, mistakes.Select(m => m.OrderNumber));
+        Assert.All(mistakes, m => Assert.Empty(m.MarkedAnswers));
+    }
+
+    [Fact]
+    public async Task Mistakes_QuestionEditedLater_StillShowAnswersFromTheAttempt()
+    {
+        var time = new FakeTimeProvider(StartTime);
+        using var context = GetInMemoryDbContext(time);
+        var s = await SeedAsync(context);
+        var id = await SubmittedAttemptAsync(context, s, time);
+
+        time.Advance(TimeSpan.FromDays(1));
+        context.ChangeTracker.Clear(); // the owner's request has its own context
+        (await context.TheoryTests.SingleAsync()).Status = TheoryTestStatus.Unpublished;
+        await context.SaveChangesAsync(CancellationToken.None);
+        await new UpdateQuestionCommandHandler(context).Handle(new UpdateQuestionCommand
+        {
+            TheoryTestId = s.TestId, Id = s.Questions[1].Q, QuestionCategoryId = s.SignsCategoryId, Text = "Pitanje 2",
+            Answers = [new() { Text = "Novi tačan", IsCorrect = true }, new() { Text = "Novi netačan" }]
+        }, CancellationToken.None);
+        context.ChangeTracker.Clear();
+
+        var mistake = Assert.Single((await ResultAsync(context, Candidate, time, id)).Mistakes);
+        Assert.Equal(new[] { "Netačno" }, mistake.MarkedAnswers);
+        Assert.Equal(new[] { "Tačno" }, mistake.CorrectAnswers); // not "Novi tačan"
+    }
+
+    [Fact]
+    public async Task Mistakes_QuestionDeletedLater_IsStillShown()
+    {
+        var time = new FakeTimeProvider(StartTime);
+        using var context = GetInMemoryDbContext(time);
+        var s = await SeedAsync(context);
+        var id = await SubmittedAttemptAsync(context, s, time);
+
+        time.Advance(TimeSpan.FromDays(1));
+        context.ChangeTracker.Clear(); // the owner's request has its own context
+        (await context.TheoryTests.SingleAsync()).Status = TheoryTestStatus.Unpublished;
+        await context.SaveChangesAsync(CancellationToken.None);
+        await new DeleteQuestionCommandHandler(context).Handle(
+            new DeleteQuestionCommand { TheoryTestId = s.TestId, Id = s.Questions[1].Q }, CancellationToken.None);
+        context.ChangeTracker.Clear();
+
+        var mistake = Assert.Single((await ResultAsync(context, Candidate, time, id)).Mistakes);
+        Assert.Equal("Pitanje 2", mistake.Text);
+        Assert.Equal(new[] { "Tačno" }, mistake.CorrectAnswers);
+    }
+
+    private static async Task DeleteTestAsync(DatabaseContext context, int testId)
+    {
+        context.ChangeTracker.Clear(); // every request has its own context
+        await new DeleteTheoryTestCommandHandler(context).Handle(new DeleteTheoryTestCommand { Id = testId }, CancellationToken.None);
+        context.ChangeTracker.Clear();
+    }
+
+    [Fact]
+    public async Task TestDeletedLater_ResultAndHistoryAreKept()
+    {
+        using var context = GetInMemoryDbContext();
+        var s = await SeedAsync(context);
+        var time = new FakeTimeProvider(StartTime);
+        var id = await SubmittedAttemptAsync(context, s, time);
+
+        await DeleteTestAsync(context, s.TestId);
+
+        var result = await ResultAsync(context, Candidate, time, id);
+        Assert.Equal(("Probni", 7), (result.TheoryTestTitle, result.Score));
+        Assert.Single(result.Mistakes);
+
+        var history = await new ListMyTestAttemptsQueryHandler(context, Candidate, time)
+            .Handle(new ListMyTestAttemptsQuery(), CancellationToken.None);
+        Assert.Equal(id, Assert.Single(history.Items).Id);
+    }
+
+    [Fact]
+    public async Task TestDeletedDuringAttempt_CandidateCanStillFinish()
+    {
+        using var context = GetInMemoryDbContext();
+        var s = await SeedAsync(context);
+        var time = new FakeTimeProvider(StartTime);
+        var id = await StartAsync(context, time, s.TestId);
+        await SaveAsync(context, time, id, s.Questions[2].Q, s.Questions[2].Ok);
+
+        await DeleteTestAsync(context, s.TestId);
+
+        var attempt = await new GetTestAttemptByIdQueryHandler(context, Candidate, time)
+            .Handle(new GetTestAttemptByIdQuery { Id = id }, CancellationToken.None);
+        Assert.Equal(3, attempt.Questions.Count);
+        await SubmitAsync(context, time, id);
+        Assert.Equal(4, (await ResultAsync(context, Candidate, time, id)).Score);
     }
 }

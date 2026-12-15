@@ -13,8 +13,9 @@ public sealed class GetTestAttemptByIdQueryHandler(IAppDbContext ctx, IAppCurren
         // Only the candidate's own attempt; anything else is 404.
         // Tracked (no AsNoTracking): it may be closed below if its time is over.
         var attempt = await ctx.TestAttempts
+            .IgnoreQueryFilters() // the test may be deleted in the meantime, its attempts are kept
             .Include(x => x.TheoryTest)
-            .FirstOrDefaultAsync(x => x.Id == request.Id && x.CandidateId == candidateId, ct);
+            .FirstOrDefaultAsync(x => x.Id == request.Id && x.CandidateId == candidateId && !x.IsDeleted, ct);
         if (attempt is null)
             throw new RoadwiseNotFoundException($"Pokušaj (ID={request.Id}) nije pronađen.");
 

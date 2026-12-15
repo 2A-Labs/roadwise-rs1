@@ -141,3 +141,78 @@
   text-align: right;
   font-weight: 600;
 }
+
+// Mistakes under the two cards
+.mistakes {
+  margin-top: 16px;
+}
+
+.mistake-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 14px;
+    border: 1px solid #e6eaf1;
+    border-radius: 8px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 160px;
+    margin-top: 8px;
+    border-radius: 6px;
+  }
+}
+
+.mistake-body {
+  flex: 1;
+  min-width: 0;
+}
+
+// your answer on the left, the correct one next to it (under it on small screens)
+.answer-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 24px;
+  margin-top: 8px;
+  font-size: 13px;
+
+  @media (min-width: 700px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  span {
+    color: rw.$muted;
+    font-size: 12px;
+  }
+
+  p {
+    margin-top: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .marked p {
+    color: rw.$red;
+  }
+
+  .correct p,
+  .marked p.right {
+    color: #166534;
+  }
+}

@@ -28,6 +28,23 @@ public sealed class GetTestAttemptResultQueryDto
 
     /// <summary>Result per question category, in alphabetical order.</summary>
     public required List<CategoryResultDto> Categories { get; init; }
+
+    /// <summary>Questions without points, in test order (#47): the candidate's answers next to the correct ones.</summary>
+    public required List<MistakeDto> Mistakes { get; init; }
+}
+
+public sealed class MistakeDto
+{
+    public required int QuestionId { get; init; }
+
+    /// <summary>Position of the question in the test (1, 2, 3...).</summary>
+    public required int OrderNumber { get; init; }
+    public required string Text { get; init; }
+    public string? ImagePath { get; init; }
+
+    /// <summary>Texts of the marked answers; empty if the question was not answered.</summary>
+    public required List<string> MarkedAnswers { get; init; }
+    public required List<string> CorrectAnswers { get; init; }
 }
 
 public sealed class CategoryResultDto
