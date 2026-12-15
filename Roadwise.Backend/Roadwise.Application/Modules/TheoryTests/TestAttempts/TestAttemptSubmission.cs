@@ -62,6 +62,7 @@ public static class TestAttemptSubmission
         var maxScore = results.Sum(r => r.Points);
 
         var passPercentage = await ctx.TheoryTests
+            .IgnoreQueryFilters() // the owner can delete a test while somebody is taking it
             .Where(t => t.Id == attempt.TheoryTestId)
             .Select(t => t.PassPercentage)
             .FirstAsync(ct);

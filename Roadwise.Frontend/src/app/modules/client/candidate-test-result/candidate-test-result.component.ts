@@ -12,8 +12,7 @@ import { ToasterService } from '../../../core/services/toaster.service';
 
 /**
  * Result of a submitted attempt (/client/candidate/attempts/:id/result, #45):
- * score, pass status and result per category. The backend only returns the candidate's own result (404 otherwise).
- * The list of wrong answers and "Review all answers" belong to #47.
+ * score, pass status, result per category and the mistakes (#47). The backend only returns the candidate's own result (404 otherwise).
  */
 @Component({
   selector: 'app-candidate-test-result',

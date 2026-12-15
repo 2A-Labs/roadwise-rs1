@@ -558,7 +558,12 @@
       "FAILED": "Nije položeno",
       "PASS_MARK": "Prag prolaza je {{pass}} %.",
       "BY_AREA": "Rezultati po oblastima",
-      "WEAKEST": "Najslabija oblast: {{name}}"
+      "WEAKEST": "Najslabija oblast: {{name}}",
+      "MISTAKES": "Pogrešni odgovori ({{count}})",
+      "QUESTION_NUMBER": "P {{number}}",
+      "YOUR_ANSWER": "Vaš odgovor",
+      "CORRECT_ANSWER": "Tačan odgovor",
+      "NOT_ANSWERED": "Niste odgovorili"
     },
     "HISTORY": {
       "TITLE": "Moji pokušaji",
