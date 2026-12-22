@@ -1,0 +1,70 @@
+<div class="dashboard">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'INSTRUCTOR.NAV.PLANNER' | translate }}</h1>
+      <p>{{ 'DRIVING_SLOTS.SUBTITLE' | translate }}</p>
+    </div>
+  </header>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'DRIVING_SLOTS.DATE' | translate }}</mat-label>
+    <input matInput [matDatepicker]="picker" [formControl]="dateControl" (dateChange)="loadSlots()" />
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-error><app-fit-field-error [control]="dateControl" /></mat-error>
+  </mat-form-field>
+
+  <div class="cards">
+    <!-- TERMINI ZA IZABRANI DAN -->
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'DRIVING_SLOTS.LIST_TITLE' | translate }}</h2>
+      </div>
+
+      @if (errorMessage) {
+        <p class="error" role="alert">{{ errorMessage }}</p>
+      } @else if (!isLoading && slots.length === 0) {
+        <div class="empty">
+          <mat-icon>event_busy</mat-icon>
+          <p>{{ 'DRIVING_SLOTS.NO_DATA' | translate }}</p>
+        </div>
+      }
+
+      <ul class="slots">
+        @for (slot of slots; track slot.id) {
+          <li>{{ slot.startsAtUtc | date: 'HH:mm' }} – {{ slot.endsAtUtc | date: 'HH:mm' }}</li>
+        }
+      </ul>
+    </section>
+
+    <!-- NOVI TERMIN -->
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ 'DRIVING_SLOTS.NEW_TITLE' | translate }}</h2>
+      </div>
+
+      @if (formError) {
+        <p class="error" role="alert">{{ formError }}</p>
+      }
+
+      <form [formGroup]="form" #formDirective="ngForm" (ngSubmit)="onSubmit(formDirective)" class="slot-form">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'DRIVING_SLOTS.START' | translate }}</mat-label>
+          <input matInput type="time" formControlName="startTime" />
+          <mat-error><app-fit-field-error [control]="form.controls.startTime" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'DRIVING_SLOTS.END' | translate }}</mat-label>
+          <input matInput type="time" formControlName="endTime" />
+          <mat-error><app-fit-field-error [control]="form.controls.endTime" /></mat-error>
+        </mat-form-field>
+
+        <button class="button primary" type="submit" [disabled]="isSaving">
+          <mat-icon>add</mat-icon>
+          {{ 'DRIVING_SLOTS.SAVE' | translate }}
+        </button>
+      </form>
+    </section>
+  </div>
+</div>

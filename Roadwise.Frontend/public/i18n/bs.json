@@ -698,6 +698,17 @@
     "NO_DATA": "Nema paketa za prikaz",
     "CREATED": "Paket je dodan."
   },
+  "DRIVING_SLOTS": {
+    "SUBTITLE": "Izaberite dan da vidite svoje termine vožnje i objavite nove.",
+    "DATE": "Datum",
+    "LIST_TITLE": "Termini za ovaj dan",
+    "NO_DATA": "Nema termina za ovaj dan",
+    "NEW_TITLE": "Novi termin",
+    "START": "Početak",
+    "END": "Kraj",
+    "SAVE": "Objavi termin",
+    "CREATED": "Termin je objavljen."
+  },
   "ENROLLMENTS": {
     "TITLE": "Paketi obuke",
     "NONE": "Kandidat još nije upisan ni u jedan paket.",

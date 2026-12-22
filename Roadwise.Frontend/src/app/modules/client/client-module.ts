@@ -10,6 +10,7 @@ import {CreateCandidateComponent} from './create-candidate/create-candidate.comp
 import {CandidatesListComponent} from './candidates-list/candidates-list.component';
 import {CandidateDetailsComponent} from './candidate-details/candidate-details.component';
 import {TrainingPackagesComponent} from './training-packages/training-packages.component';
+import {DrivingSlotsComponent} from './driving-slots/driving-slots.component';
 import {CandidateTheoryComponent} from './candidate-theory/candidate-theory.component';
 import {CandidateTestAttemptComponent} from './candidate-test-attempt/candidate-test-attempt.component';
 import {CandidateTestResultComponent} from './candidate-test-result/candidate-test-result.component';
@@ -27,6 +28,7 @@ import {AccountModule} from '../account/account-module';
     CandidatesListComponent,
     CandidateDetailsComponent,
     TrainingPackagesComponent,
+    DrivingSlotsComponent,
     CandidateTheoryComponent,
     CandidateTestAttemptComponent,
     CandidateTestResultComponent,

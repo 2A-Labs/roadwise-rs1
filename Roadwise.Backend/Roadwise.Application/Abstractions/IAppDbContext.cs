@@ -17,6 +17,7 @@ public interface IAppDbContext
     DbSet<LicenseCategoryEntity> LicenseCategories { get; }
     DbSet<TrainingPackageEntity> TrainingPackages { get; }
     DbSet<EnrollmentEntity> Enrollments { get; }
+    DbSet<DrivingSlotEntity> DrivingSlots { get; }
     DbSet<TheoryTestEntity> TheoryTests { get; }
     DbSet<QuestionEntity> Questions { get; }
     DbSet<AnswerEntity> Answers { get; }

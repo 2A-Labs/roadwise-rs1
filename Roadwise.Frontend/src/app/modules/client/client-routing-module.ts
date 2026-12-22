@@ -12,6 +12,7 @@ import { CandidateTheoryComponent } from './candidate-theory/candidate-theory.co
 import { CandidateTestAttemptComponent } from './candidate-test-attempt/candidate-test-attempt.component';
 import { CandidateTestResultComponent } from './candidate-test-result/candidate-test-result.component';
 import { TrainingPackagesComponent } from './training-packages/training-packages.component';
+import { DrivingSlotsComponent } from './driving-slots/driving-slots.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 
@@ -66,13 +67,14 @@ const routes: Routes = [
         data: myAuthData({ requireCandidate: true }),
         component: CandidateHomeComponent
       },
-      // empty pages linked from the sidebar
+      // /client/instructor/planner → termini vožnje instruktora
       {
         path: 'instructor/planner',
         canActivate: [myAuthGuard],
-        data: { ...myAuthData({ requireInstructor: true }), titleKey: 'INSTRUCTOR.NAV.PLANNER' },
-        component: BlankPageComponent
+        data: myAuthData({ requireInstructor: true }),
+        component: DrivingSlotsComponent
       },
+      // empty pages linked from the sidebar
       {
         path: 'instructor/lesson-log',
         canActivate: [myAuthGuard],
