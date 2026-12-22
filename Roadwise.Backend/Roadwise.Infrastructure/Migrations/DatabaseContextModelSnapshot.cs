@@ -204,6 +204,40 @@ namespace Roadwise.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.Finance.PaymentEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EnrollmentId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("PaidAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EnrollmentId");
+
+                    b.ToTable("Payments", (string)null);
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.Identity.PasswordResetTokenEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -927,6 +961,17 @@ namespace Roadwise.Infrastructure.Migrations
                     b.Navigation("Currency");
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.Finance.PaymentEntity", b =>
+                {
+                    b.HasOne("Roadwise.Domain.Entities.Training.EnrollmentEntity", "Enrollment")
+                        .WithMany("Payments")
+                        .HasForeignKey("EnrollmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Enrollment");
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.Identity.PasswordResetTokenEntity", b =>
                 {
                     b.HasOne("Roadwise.Domain.Entities.Identity.RoadwiseUserEntity", "User")
@@ -1095,6 +1140,11 @@ namespace Roadwise.Infrastructure.Migrations
             modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.QuestionEntity", b =>
                 {
                     b.Navigation("Answers");
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.Training.EnrollmentEntity", b =>
+                {
+                    b.Navigation("Payments");
                 });
 #pragma warning restore 612, 618
         }

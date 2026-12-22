@@ -13,6 +13,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
 
     public DbSet<CurrencyEntity> Currencies => Set<CurrencyEntity>();
     public DbSet<ExchangeRateEntity> ExchangeRates => Set<ExchangeRateEntity>();
+    public DbSet<PaymentEntity> Payments => Set<PaymentEntity>();
     public DbSet<QuestionCategoryEntity> QuestionCategories => Set<QuestionCategoryEntity>();
     public DbSet<LicenseCategoryEntity> LicenseCategories => Set<LicenseCategoryEntity>();
     public DbSet<TrainingPackageEntity> TrainingPackages => Set<TrainingPackageEntity>();

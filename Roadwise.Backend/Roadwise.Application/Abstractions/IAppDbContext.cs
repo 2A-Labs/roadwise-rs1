@@ -13,6 +13,7 @@ public interface IAppDbContext
 
     DbSet<CurrencyEntity> Currencies { get; }
     DbSet<ExchangeRateEntity> ExchangeRates { get; }
+    DbSet<PaymentEntity> Payments { get; }
     DbSet<QuestionCategoryEntity> QuestionCategories { get; }
     DbSet<LicenseCategoryEntity> LicenseCategories { get; }
     DbSet<TrainingPackageEntity> TrainingPackages { get; }

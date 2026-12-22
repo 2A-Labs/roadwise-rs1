@@ -16,6 +16,7 @@ public sealed class ListCandidateEnrollmentsQueryHandler(IAppDbContext ctx)
                 TrainingPackageName = x.TrainingPackage!.Name,
                 LicenseCategoryName = x.TrainingPackage.LicenseCategory!.Name,
                 Price = x.Price,
+                PaidAmount = x.Payments.Sum(p => p.Amount),
                 CurrencyCode = x.TrainingPackage.Currency!.Code,
                 EnrolledAtUtc = x.EnrolledAtUtc
             })
