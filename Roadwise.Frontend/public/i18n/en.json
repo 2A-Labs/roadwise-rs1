@@ -169,6 +169,13 @@
     "TITLE": "Settings",
     "EMPTY": "Application settings go here (e.g. driving school details, booking cancellation deadline, default currency). Personal data and password are on the “My profile” page."
   },
+  "PAYMENTS": {
+    "PAID": "Paid",
+    "NEW_TITLE": "New payment",
+    "AMOUNT": "Amount (KM)",
+    "SAVE": "Record payment",
+    "CREATED": "The payment was recorded."
+  },
   "EXCHANGE_RATES": {
     "TITLE": "Exchange rates",
     "SUBTITLE": "How many KM one unit of a currency is worth. A rate is valid from its date until the next rate of the same currency.",
