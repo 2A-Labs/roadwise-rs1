@@ -17,6 +17,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<LicenseCategoryEntity> LicenseCategories => Set<LicenseCategoryEntity>();
     public DbSet<TrainingPackageEntity> TrainingPackages => Set<TrainingPackageEntity>();
     public DbSet<EnrollmentEntity> Enrollments => Set<EnrollmentEntity>();
+    public DbSet<DrivingSlotEntity> DrivingSlots => Set<DrivingSlotEntity>();
     public DbSet<TheoryTestEntity> TheoryTests => Set<TheoryTestEntity>();
     public DbSet<QuestionEntity> Questions => Set<QuestionEntity>();
     public DbSet<AnswerEntity> Answers => Set<AnswerEntity>();

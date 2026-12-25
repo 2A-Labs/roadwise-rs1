@@ -698,6 +698,17 @@
     "NO_DATA": "No packages to display",
     "CREATED": "The package was added."
   },
+  "DRIVING_SLOTS": {
+    "SUBTITLE": "Pick a day to see your driving slots and publish new ones.",
+    "DATE": "Date",
+    "LIST_TITLE": "Slots for this day",
+    "NO_DATA": "No slots for this day",
+    "NEW_TITLE": "New slot",
+    "START": "Start",
+    "END": "End",
+    "SAVE": "Publish slot",
+    "CREATED": "The slot was published."
+  },
   "ENROLLMENTS": {
     "TITLE": "Training packages",
     "NONE": "Not enrolled in any package yet.",

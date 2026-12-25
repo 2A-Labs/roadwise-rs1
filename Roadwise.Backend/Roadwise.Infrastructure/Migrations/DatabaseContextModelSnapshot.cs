@@ -728,6 +728,39 @@ namespace Roadwise.Infrastructure.Migrations
                     b.ToTable("TheoryTests", (string)null);
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.Training.DrivingSlotEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("EndsAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("InstructorId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("StartsAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstructorId", "StartsAtUtc");
+
+                    b.ToTable("DrivingSlots", (string)null);
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.Training.EnrollmentEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1042,6 +1075,17 @@ namespace Roadwise.Infrastructure.Migrations
                     b.Navigation("Question");
 
                     b.Navigation("TestAttempt");
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.Training.DrivingSlotEntity", b =>
+                {
+                    b.HasOne("Roadwise.Domain.Entities.Identity.RoadwiseUserEntity", "Instructor")
+                        .WithMany()
+                        .HasForeignKey("InstructorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Instructor");
                 });
 
             modelBuilder.Entity("Roadwise.Domain.Entities.Training.EnrollmentEntity", b =>
