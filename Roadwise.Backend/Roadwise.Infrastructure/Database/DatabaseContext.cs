@@ -23,6 +23,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<TestAttemptEntity> TestAttempts => Set<TestAttemptEntity>();
     public DbSet<TestAttemptAnswerEntity> TestAttemptAnswers => Set<TestAttemptAnswerEntity>();
     public DbSet<TestAttemptQuestionResultEntity> TestAttemptQuestionResults => Set<TestAttemptQuestionResultEntity>();
+    public DbSet<VideoLessonEntity> VideoLessons => Set<VideoLessonEntity>();
 
     private readonly TimeProvider _clock;
     public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock) : base(options)

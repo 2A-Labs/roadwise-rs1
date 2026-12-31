@@ -1,0 +1,163 @@
+@use '../../../../../styles/roadwise' as rw;
+
+// a video is being dragged over the page: only a soft blue glow, the cursor shows the rest
+.card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &.drag-over {
+    border-color: rgba(rw.$blue, 0.35);
+    box-shadow: 0 6px 28px rgba(rw.$blue, 0.14);
+  }
+}
+
+// Opens and collapses smoothly: a grid row can be animated from 0fr to 1fr, height: auto cannot
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+
+  &.open {
+    grid-template-rows: 1fr;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.collapse-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lesson-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 8px;
+  background: rw.$background;
+
+  // the whole top bar of the form collapses it
+  h3 {
+    margin: -14px -14px 0;
+    padding: 14px 14px 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .label {
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.file-name {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #dfe6f3;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: rw.$blue;
+  transition: width 0.2s;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+
+  select {
+    width: 200px;
+  }
+}
+
+.lessons {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+
+  &.loading {
+    opacity: 0.5;
+  }
+
+  li {
+    border-top: 1px solid #e6eaf1;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin-bottom: 12px;
+    max-height: 360px;
+    border-radius: 8px;
+    background: #000;
+  }
+}
+
+.lesson-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  cursor: pointer;
+
+  &:hover strong {
+    color: rw.$blue;
+  }
+}
+
+.lesson-icon {
+  color: rw.$blue;
+}
+
+.info {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.no-data {
+  padding: 24px;
+  text-align: center;
+}

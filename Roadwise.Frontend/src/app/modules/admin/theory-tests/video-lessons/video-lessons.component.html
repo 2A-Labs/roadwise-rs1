@@ -1,0 +1,158 @@
+<div class="dashboard rw-theme">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'OWNER.NAV.LEARNING' | translate }}</h1>
+      <p>{{ 'OWNER.LEARNING.SUBTITLE' | translate }}</p>
+    </div>
+    <nav class="tabs">
+      <a routerLink="/admin/theory-tests">{{ 'OWNER.LEARNING.TAB_TESTS' | translate }}</a>
+      <a routerLink="/admin/question-categories">{{ 'ADMIN_PANEL.MENU.QUESTION_CATEGORIES' | translate }}</a>
+      <a routerLink="/admin/materials" class="active">{{ 'OWNER.LEARNING.TAB_MATERIALS' | translate }}</a>
+    </nav>
+  </header>
+
+  <section class="card" [class.drag-over]="isDragOver">
+    <div class="card-header">
+      <h2>{{ 'VIDEO_LESSONS.TITLE' | translate }}</h2>
+      <button class="button primary" type="button" [attr.aria-expanded]="isFormOpen" (click)="toggleForm()">+ {{ 'VIDEO_LESSONS.ADD_TITLE' | translate }}</button>
+    </div>
+
+    <!-- always in the page, so opening and closing can be animated; inert = closed form cannot be reached with Tab -->
+    <div class="collapse" [class.open]="isFormOpen" [attr.inert]="isFormOpen ? null : ''">
+      <div class="collapse-body">
+        <form class="lesson-form" [formGroup]="form" (ngSubmit)="save()">
+          <h3 (click)="toggleForm()">{{ 'VIDEO_LESSONS.ADD_TITLE' | translate }}</h3>
+
+          @if (formError) {
+            <p class="error" role="alert">{{ formError }}</p>
+          }
+
+          <div class="field">
+            <label for="lesson-title">{{ 'VIDEO_LESSONS.LESSON_TITLE' | translate }}</label>
+            <input id="lesson-title" type="text" formControlName="title" [maxlength]="constraints.titleMaxLength" />
+            @if (form.controls.title.touched) {
+              <span class="field-error"><app-fit-field-error [control]="form.controls.title" /></span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="lesson-category">{{ 'VIDEO_LESSONS.CATEGORY' | translate }}</label>
+            <select id="lesson-category" formControlName="questionCategoryId">
+              <option [ngValue]="null">{{ 'VIDEO_LESSONS.CHOOSE_CATEGORY' | translate }}</option>
+              @for (c of enabledCategories; track c.id) {
+                <option [ngValue]="c.id">{{ c.name }}</option>
+              }
+            </select>
+            @if (form.controls.questionCategoryId.touched) {
+              <span class="field-error"><app-fit-field-error [control]="form.controls.questionCategoryId" /></span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="lesson-description">{{ 'VIDEO_LESSONS.DESCRIPTION' | translate }}</label>
+            <textarea id="lesson-description" rows="2" formControlName="description" [maxlength]="constraints.descriptionMaxLength"></textarea>
+            @if (form.controls.description.touched) {
+              <span class="field-error"><app-fit-field-error [control]="form.controls.description" /></span>
+            }
+          </div>
+
+          <div class="field">
+            <span class="label">{{ 'VIDEO_LESSONS.FILE' | translate }}</span>
+            <div class="file-row">
+              <button class="button" type="button" [disabled]="isSaving || isReadingFile" (click)="fileInput.click()">
+                {{ 'VIDEO_LESSONS.CHOOSE_FILE' | translate }}
+              </button>
+              @if (file) {
+                <span class="file-name">{{ file.name }} · {{ formatTime(durationSeconds) }}</span>
+              }
+            </div>
+            <input #fileInput type="file" hidden [accept]="accept" (change)="onFileChosen(fileInput)" />
+            <span class="note">{{ 'VIDEO_LESSONS.FILE_RULES' | translate: { mb: maxMegabytes } }}</span>
+            @if (fileErrorKey) {
+              <span class="field-error" role="alert">{{ fileErrorKey | translate: { mb: maxMegabytes } }}</span>
+            }
+          </div>
+
+          @if (isSaving) {
+            <div class="upload">
+              <span class="bar"><span class="bar-fill" [style.width.%]="uploadPercent"></span></span>
+              <span class="note">{{ 'VIDEO_LESSONS.UPLOADING' | translate: { percent: uploadPercent } }}</span>
+            </div>
+          }
+
+          <div class="form-actions">
+            <button class="button" type="button" [disabled]="isSaving" (click)="closeForm()">{{ 'COMMON.CANCEL' | translate }}</button>
+            <button class="button primary" type="submit" [disabled]="isSaving || isReadingFile">{{ 'COMMON.SAVE' | translate }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="search">
+        <input
+          type="search"
+          [formControl]="searchControl"
+          [placeholder]="'COMMON.SEARCH' | translate"
+          [attr.aria-label]="'COMMON.SEARCH' | translate"
+        />
+        <mat-icon>search</mat-icon>
+      </div>
+      <select [formControl]="categoryFilter" [attr.aria-label]="'VIDEO_LESSONS.CATEGORY' | translate">
+        <option [ngValue]="null">{{ 'VIDEO_LESSONS.ALL_CATEGORIES' | translate }}</option>
+        @for (c of categories; track c.id) {
+          <option [ngValue]="c.id">{{ c.name }}</option>
+        }
+      </select>
+    </div>
+
+    @if (errorMessage) {
+      <p class="error" role="alert">
+        {{ errorMessage }}
+        <button class="button" type="button" (click)="loadPagedData()">{{ 'COMMON.RETRY' | translate }}</button>
+      </p>
+    }
+
+    <ul class="lessons" [class.loading]="isLoading">
+      @for (lesson of items; track lesson.id) {
+        <li>
+          <!-- the whole row opens and closes the video; the button has no own (click), its click goes up to the row -->
+          <div class="lesson-row" (click)="toggleVideo(lesson)">
+            <mat-icon class="lesson-icon">play_circle</mat-icon>
+            <div class="info">
+              <strong>{{ lesson.title }}</strong>
+              <span class="note">
+                {{ lesson.questionCategoryName }} · {{ formatTime(lesson.durationSeconds) }} · {{ lesson.createdAtUtc | date: 'dd.MM.yyyy.' }}
+              </span>
+              @if (lesson.description) {
+                <span class="note">{{ lesson.description }}</span>
+              }
+            </div>
+            <button class="button" type="button" [attr.aria-expanded]="openLessonId === lesson.id">
+              {{ (openLessonId === lesson.id ? 'COMMON.CLOSE' : 'VIDEO_LESSONS.WATCH') | translate }}
+            </button>
+          </div>
+
+          <!-- created only when opened, so the list does not download any video -->
+          @if (openLessonId === lesson.id) {
+            <video controls preload="metadata" [src]="lesson.videoUrl | apiUrl"></video>
+          }
+        </li>
+      }
+    </ul>
+
+    @if (items.length === 0 && !errorMessage) {
+      <p class="note no-data">{{ (isLoading ? 'COMMON.LOADING' : 'VIDEO_LESSONS.NO_DATA') | translate }}</p>
+    }
+
+    @if (totalPages > 1) {
+      <footer class="list-footer">
+        <span class="note">{{ 'PAGINATION.PAGE' | translate }} {{ paging.page }} {{ 'PAGINATION.OF' | translate }} {{ totalPages }}</span>
+        <div class="pages">
+          <button class="button" type="button" (click)="prevPage()" [disabled]="paging.page <= 1 || isLoading">{{ 'PAGINATION.PREVIOUS' | translate }}</button>
+          <button class="button" type="button" (click)="nextPage()" [disabled]="paging.page >= totalPages || isLoading">{{ 'PAGINATION.NEXT' | translate }}</button>
+        </div>
+      </footer>
+    }
+  </section>
+</div>

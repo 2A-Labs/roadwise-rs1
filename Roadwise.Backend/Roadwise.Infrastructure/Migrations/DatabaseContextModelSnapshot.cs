@@ -728,6 +728,50 @@ namespace Roadwise.Infrastructure.Migrations
                     b.ToTable("TheoryTests", (string)null);
                 });
 
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.VideoLessonEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DurationSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("QuestionCategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("VideoPath")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestionCategoryId");
+
+                    b.ToTable("VideoLessons", (string)null);
+                });
+
             modelBuilder.Entity("Roadwise.Domain.Entities.Training.EnrollmentEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1042,6 +1086,17 @@ namespace Roadwise.Infrastructure.Migrations
                     b.Navigation("Question");
 
                     b.Navigation("TestAttempt");
+                });
+
+            modelBuilder.Entity("Roadwise.Domain.Entities.TheoryTests.VideoLessonEntity", b =>
+                {
+                    b.HasOne("Roadwise.Domain.Entities.TheoryTests.QuestionCategoryEntity", "QuestionCategory")
+                        .WithMany()
+                        .HasForeignKey("QuestionCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("QuestionCategory");
                 });
 
             modelBuilder.Entity("Roadwise.Domain.Entities.Training.EnrollmentEntity", b =>

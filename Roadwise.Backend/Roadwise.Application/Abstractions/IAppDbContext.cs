@@ -23,6 +23,7 @@ public interface IAppDbContext
     DbSet<TestAttemptEntity> TestAttempts { get; }
     DbSet<TestAttemptAnswerEntity> TestAttemptAnswers { get; }
     DbSet<TestAttemptQuestionResultEntity> TestAttemptQuestionResults { get; }
+    DbSet<VideoLessonEntity> VideoLessons { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }
