@@ -705,5 +705,26 @@
     "PACKAGE": "Package",
     "ENROLL": "Enroll in package",
     "CREATED": "The candidate was enrolled."
+  },
+  "VIDEO_LESSONS": {
+    "TITLE": "Video lessons",
+    "ADD_TITLE": "New lesson",
+    "LESSON_TITLE": "Title",
+    "CATEGORY": "Area",
+    "CHOOSE_CATEGORY": "Choose an area",
+    "ALL_CATEGORIES": "All areas",
+    "DESCRIPTION": "Description (optional)",
+    "FILE": "Video",
+    "CHOOSE_FILE": "Choose video",
+    "FILE_RULES": "Choose or drop an MP4 or WEBM, up to {{mb}} MB. The duration is read from the file.",
+    "FILE_REQUIRED": "A video is required.",
+    "WRONG_TYPE": "Only MP4 and WEBM video files are allowed.",
+    "TOO_LARGE": "The video can have at most {{mb}} MB.",
+    "TOO_LONG": "The video can be at most 4 hours long.",
+    "UNREADABLE": "The video cannot be read. Try saving it as MP4.",
+    "UPLOADING": "Uploading video: {{percent}} %",
+    "WATCH": "Watch",
+    "CREATED": "The lesson was added.",
+    "NO_DATA": "There are no video lessons."
   }
 }

@@ -705,5 +705,26 @@
     "PACKAGE": "Paket",
     "ENROLL": "Upiši u paket",
     "CREATED": "Kandidat je upisan."
+  },
+  "VIDEO_LESSONS": {
+    "TITLE": "Video lekcije",
+    "ADD_TITLE": "Nova lekcija",
+    "LESSON_TITLE": "Naziv",
+    "CATEGORY": "Oblast",
+    "CHOOSE_CATEGORY": "Odaberite oblast",
+    "ALL_CATEGORIES": "Sve oblasti",
+    "DESCRIPTION": "Opis (opcionalno)",
+    "FILE": "Video",
+    "CHOOSE_FILE": "Odaberi video",
+    "FILE_RULES": "Odaberite ili prevucite MP4 ili WEBM, najviše {{mb}} MB. Trajanje se čita iz fajla.",
+    "FILE_REQUIRED": "Video je obavezan.",
+    "WRONG_TYPE": "Dozvoljeni su samo MP4 i WEBM video fajlovi.",
+    "TOO_LARGE": "Video može imati najviše {{mb}} MB.",
+    "TOO_LONG": "Video može trajati najviše 4 sata.",
+    "UNREADABLE": "Video se ne može pročitati. Probajte ga snimiti kao MP4.",
+    "UPLOADING": "Slanje videa: {{percent}} %",
+    "WATCH": "Pogledaj",
+    "CREATED": "Lekcija je dodana.",
+    "NO_DATA": "Nema video lekcija."
   }
 }
