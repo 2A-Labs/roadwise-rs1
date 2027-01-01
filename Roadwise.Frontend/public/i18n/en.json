@@ -725,6 +725,14 @@
     "UPLOADING": "Uploading video: {{percent}} %",
     "WATCH": "Watch",
     "CREATED": "The lesson was added.",
-    "NO_DATA": "There are no video lessons."
+    "NO_DATA": "There are no video lessons.",
+    "EDIT_TITLE": "Edit lesson",
+    "REPLACE_FILE": "Replace video",
+    "CURRENT_FILE": "Current video · {{time}}",
+    "CLEAR_FILE": "Clear selection",
+    "UPDATED": "The lesson was saved.",
+    "DELETED": "The lesson was deleted.",
+    "DELETE_TITLE": "Delete lesson",
+    "DELETE_MESSAGE": "Are you sure you want to delete the lesson \"{{title}}\"? Its video is deleted too."
   }
 }

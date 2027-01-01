@@ -1,4 +1,3 @@
-using FluentValidation.Results;
 using Roadwise.Domain.Entities.TheoryTests;
 
 namespace Roadwise.Application.Modules.TheoryTests.VideoLessons.Commands.Create;
@@ -6,9 +5,6 @@ namespace Roadwise.Application.Modules.TheoryTests.VideoLessons.Commands.Create;
 public sealed class CreateVideoLessonCommandHandler(IAppDbContext ctx, IFileStorage fileStorage)
     : IRequestHandler<CreateVideoLessonCommand, int>
 {
-    /// <summary>Sub-folder of wwwroot/uploads for video lessons.</summary>
-    public const string Folder = "videos";
-
     public async Task<int> Handle(CreateVideoLessonCommand request, CancellationToken ct)
     {
         var category = await ctx.QuestionCategories
@@ -21,16 +17,7 @@ public sealed class CreateVideoLessonCommandHandler(IAppDbContext ctx, IFileStor
         if (!category.IsEnabled)
             throw new RoadwiseConflictException("Kategorija je onemogućena i ne može se koristiti za nove lekcije.");
 
-        // Only the first bytes are read here to find the real type. A video can have 200 MB,
-        // so it is never loaded into memory as a whole: SaveAsync copies the stream to disk in small parts.
-        var header = new byte[VideoFileSignature.HeaderLength];
-        var read = await request.Content.ReadAtLeastAsync(header, header.Length, throwOnEndOfStream: false, ct);
-        var extension = VideoFileSignature.DetectExtension(header.AsSpan(0, read));
-        if (extension is null)
-            throw new ValidationException([new ValidationFailure("file", "Dozvoljeni su samo MP4 i WEBM video fajlovi.")]);
-
-        request.Content.Position = 0; // back to the start, otherwise the saved file would miss its header
-        var videoPath = await fileStorage.SaveAsync(request.Content, Folder, extension, ct);
+        var videoPath = await VideoLessonFiles.SaveAsync(fileStorage, request.Content, ct);
 
         var lesson = new VideoLessonEntity
         {

@@ -38,14 +38,15 @@ export interface ListVideoLessonsQueryDto {
 export type ListVideoLessonsResponse = PageResult<ListVideoLessonsQueryDto>;
 
 /**
- * Fields for POST /VideoLessons (sent as multipart/form-data)
- * Corresponds to: CreateVideoLessonCommand.cs
+ * Fields for POST /VideoLessons and PUT /VideoLessons/{id} (sent as multipart/form-data)
+ * Corresponds to: CreateVideoLessonCommand.cs / UpdateVideoLessonCommand.cs
  */
-export interface CreateVideoLessonCommand {
+export interface SaveVideoLessonCommand {
   title: string;
   description: string | null;
   questionCategoryId: number;
   /** read from the file in the browser */
   durationSeconds: number;
-  file: File;
+  /** required for a new lesson; null when editing = the video stays the same */
+  file: File | null;
 }

@@ -140,6 +140,19 @@
   }
 }
 
+// delete button, as on the tests page
+.button.icon {
+  width: 34px;
+  padding: 0;
+  color: rw.$red;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
 .lesson-icon {
   color: rw.$blue;
 }

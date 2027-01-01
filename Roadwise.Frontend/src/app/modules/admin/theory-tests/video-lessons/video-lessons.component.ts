@@ -1,14 +1,15 @@
-import { Component, DestroyRef, HostListener, inject, OnInit } from '@angular/core';
-import { HttpEventType } from '@angular/common/http';
+import { Component, DestroyRef, ElementRef, HostListener, inject, OnInit } from '@angular/core';
+import { HttpEvent, HttpEventType } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, Observable, switchMap, tap } from 'rxjs';
 import { ListQuestionCategoriesQueryDto } from '../../../../api-services/question-categories/question-categories-api.model';
 import { QuestionCategoriesApiService } from '../../../../api-services/question-categories/question-categories-api.service';
 import {
   ListVideoLessonsQueryDto,
   ListVideoLessonsRequest,
+  SaveVideoLessonCommand,
   VIDEO_LESSON_CONSTRAINTS
 } from '../../../../api-services/video-lessons/video-lessons-api.model';
 import { VideoLessonsApiService } from '../../../../api-services/video-lessons/video-lessons-api.service';
@@ -17,6 +18,7 @@ import { applyServerErrors } from '../../../../core/forms/server-errors';
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
 import { allItemsPaging } from '../../../../core/models/paging/paging-utils';
 import { ToasterService } from '../../../../core/services/toaster.service';
+import { ConfirmPromptService } from '../../../shared/services/confirm-prompt.service';
 import { readVideoDuration } from './read-video-duration';
 
 /** Video types the backend accepts (it checks the real type from the file's first bytes). */
@@ -30,7 +32,7 @@ function notBlank(control: AbstractControl): ValidationErrors | null {
 
 /**
  * Video lessons of the owner (/admin/materials, #48): list with search and category filter,
- * and a form that uploads a new lesson. Editing and deleting come in #49.
+ * and a form that uploads a new lesson or edits an existing one (#49).
  */
 @Component({
   selector: 'app-video-lessons',
@@ -50,6 +52,8 @@ export class VideoLessonsComponent
   private categoriesApi = inject(QuestionCategoriesApiService);
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
+  private confirmPrompt = inject(ConfirmPromptService);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
   private destroyRef = inject(DestroyRef);
 
   readonly constraints = VIDEO_LESSON_CONSTRAINTS;
@@ -74,6 +78,8 @@ export class VideoLessonsComponent
   });
 
   isFormOpen = false;
+  /** null = the form adds a new lesson, otherwise it edits this one */
+  editing: ListVideoLessonsQueryDto | null = null;
   isSaving = false;
   formError: string | null = null;
 
@@ -83,6 +89,8 @@ export class VideoLessonsComponent
   /** translation key of the file error */
   fileErrorKey: string | null = null;
   isReadingFile = false;
+  /** number of the last chosen file; a slower, older one is ignored */
+  private pickId = 0;
   /** a file is being dragged over the page */
   isDragOver = false;
   /** 0–100 while the file is being sent */
@@ -117,9 +125,9 @@ export class VideoLessonsComponent
     });
   }
 
-  /** A disabled category cannot be used for new lessons, but old lessons can still be filtered by it. */
-  get enabledCategories(): ListQuestionCategoriesQueryDto[] {
-    return this.categories.filter((c) => c.isEnabled);
+  /** Disabled categories cannot be chosen, except the one the edited lesson already has (the backend allows the same). */
+  get formCategories(): ListQuestionCategoriesQueryDto[] {
+    return this.categories.filter((c) => c.isEnabled || c.id === this.editing?.questionCategoryId);
   }
 
   /** "8:05" */
@@ -129,6 +137,20 @@ export class VideoLessonsComponent
 
   toggleVideo(lesson: ListVideoLessonsQueryDto): void {
     this.openLessonId = this.openLessonId === lesson.id ? null : lesson.id;
+  }
+
+  /**
+   * Closes the open player and stops its download. Windows cannot delete a file that is still being sent,
+   * so this is done before a video is deleted or replaced.
+   */
+  private closeVideo(): void {
+    const video = this.host.nativeElement.querySelector('video');
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    this.openLessonId = null;
   }
 
   onFileChosen(input: HTMLInputElement): void {
@@ -178,8 +200,8 @@ export class VideoLessonsComponent
 
   /** Checks the file like the backend does and reads its duration, before anything is sent. */
   private async pickFile(file: File): Promise<void> {
-    this.file = null;
-    this.fileErrorKey = null;
+    this.clearFile();
+    const id = this.pickId;
     if (!ACCEPTED_TYPES.includes(file.type)) {
       this.fileErrorKey = 'VIDEO_LESSONS.WRONG_TYPE';
       return;
@@ -192,6 +214,9 @@ export class VideoLessonsComponent
     this.isReadingFile = true;
     try {
       const duration = await readVideoDuration(file);
+      if (id !== this.pickId) {
+        return; // the form was closed or opened for another lesson in the meantime
+      }
       if (duration > this.constraints.durationSecondsMax) {
         this.fileErrorKey = 'VIDEO_LESSONS.TOO_LONG';
         return;
@@ -199,9 +224,13 @@ export class VideoLessonsComponent
       this.durationSeconds = duration;
       this.file = file;
     } catch {
-      this.fileErrorKey = 'VIDEO_LESSONS.UNREADABLE';
+      if (id === this.pickId) {
+        this.fileErrorKey = 'VIDEO_LESSONS.UNREADABLE';
+      }
     } finally {
-      this.isReadingFile = false;
+      if (id === this.pickId) {
+        this.isReadingFile = false;
+      }
     }
   }
 
@@ -210,29 +239,96 @@ export class VideoLessonsComponent
     if (this.isSaving) {
       return; // the upload progress must stay visible
     }
+    if (this.editing) {
+      this.closeForm(); // "New lesson" while editing: start with an empty form
+    }
     this.isFormOpen = !this.isFormOpen;
     if (this.isFormOpen) {
       this.form.markAsUntouched(); // no red fields before the user tries to save again
     }
   }
 
+  /** A click on the title of the form: collapses it; an edit is cancelled, like with the Cancel button. */
+  onFormTitleClick(): void {
+    if (this.editing && !this.isSaving) {
+      this.closeForm();
+    } else {
+      this.toggleForm();
+    }
+  }
+
+  /** Opens the form with the data of the lesson. */
+  onEdit(lesson: ListVideoLessonsQueryDto): void {
+    this.editing = lesson;
+    this.formError = null;
+    this.clearFile();
+    this.form.reset({
+      title: lesson.title,
+      description: lesson.description ?? '',
+      questionCategoryId: lesson.questionCategoryId
+    });
+    this.isFormOpen = true;
+    this.host.nativeElement.scrollIntoView({ behavior: 'smooth' }); // the form is above the list
+  }
+
   /** Cancel, and after a lesson is saved: collapses the form and clears it. */
   closeForm(): void {
     this.isFormOpen = false;
+    this.editing = null;
     this.form.reset(EMPTY_FORM);
     this.formError = null;
+    this.clearFile();
+  }
+
+  /** Also cancels a file that is still being read, so it cannot end up in the form of another lesson. */
+  clearFile(): void {
+    this.pickId++;
+    this.isReadingFile = false;
     this.file = null;
     this.fileErrorKey = null;
+  }
+
+  onDelete(lesson: ListVideoLessonsQueryDto): void {
+    this.confirmPrompt
+      .confirm({
+        titleKey: 'VIDEO_LESSONS.DELETE_TITLE',
+        messageKey: 'VIDEO_LESSONS.DELETE_MESSAGE',
+        params: { title: lesson.title },
+        confirmKey: 'COMMON.DELETE',
+        danger: true
+      })
+      .pipe(
+        filter((confirmed) => confirmed),
+        tap(() => {
+          this.startLoading();
+          this.closeVideo();
+        }),
+        switchMap(() => this.api.delete(lesson.id))
+      )
+      .subscribe({
+        next: () => {
+          this.toaster.success(this.translate.instant('VIDEO_LESSONS.DELETED'));
+          if (this.editing?.id === lesson.id) {
+            this.closeForm();
+          }
+          this.loadPagedData();
+        },
+        error: (err) => {
+          this.stopLoading();
+          this.toaster.error(getErrorMessage(err));
+        }
+      });
   }
 
   save(): void {
     if (this.isSaving || this.isReadingFile) {
       return;
     }
-    if (!this.file && !this.fileErrorKey) {
+    // only a new lesson needs a file; an edited one keeps its video
+    if (!this.file && !this.fileErrorKey && !this.editing) {
       this.fileErrorKey = 'VIDEO_LESSONS.FILE_REQUIRED';
     }
-    if (this.form.invalid || !this.file) {
+    if (this.form.invalid || this.fileErrorKey) {
       this.form.markAllAsTouched();
       return;
     }
@@ -242,14 +338,22 @@ export class VideoLessonsComponent
     this.uploadPercent = 0;
     this.formError = null;
 
-    this.api
-      .create({
-        title: value.title.trim(),
-        description: value.description.trim() || null,
-        questionCategoryId: value.questionCategoryId!,
-        durationSeconds: this.durationSeconds,
-        file: this.file
-      })
+    const payload: SaveVideoLessonCommand = {
+      title: value.title.trim(),
+      description: value.description.trim() || null,
+      questionCategoryId: value.questionCategoryId!,
+      durationSeconds: this.file ? this.durationSeconds : 0,
+      file: this.file
+    };
+    const isEdit = this.editing !== null;
+    if (isEdit && this.file) {
+      this.closeVideo(); // the old file will be deleted
+    }
+    const request$: Observable<HttpEvent<unknown>> = this.editing
+      ? this.api.update(this.editing.id, payload)
+      : this.api.create(payload);
+
+    request$
       // leaving the page cancels the upload
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -259,8 +363,12 @@ export class VideoLessonsComponent
           } else if (event.type === HttpEventType.Response) {
             this.isSaving = false;
             this.closeForm();
-            this.toaster.success(this.translate.instant('VIDEO_LESSONS.CREATED'));
-            this.reloadFromFirstPage(); // the new lesson is the first one
+            this.toaster.success(this.translate.instant(isEdit ? 'VIDEO_LESSONS.UPDATED' : 'VIDEO_LESSONS.CREATED'));
+            if (isEdit) {
+              this.loadPagedData(); // stay on the same page
+            } else {
+              this.reloadFromFirstPage(); // the new lesson is the first one
+            }
           }
         },
         error: (err) => {

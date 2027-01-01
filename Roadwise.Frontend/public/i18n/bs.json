@@ -725,6 +725,14 @@
     "UPLOADING": "Slanje videa: {{percent}} %",
     "WATCH": "Pogledaj",
     "CREATED": "Lekcija je dodana.",
-    "NO_DATA": "Nema video lekcija."
+    "NO_DATA": "Nema video lekcija.",
+    "EDIT_TITLE": "Uredi lekciju",
+    "REPLACE_FILE": "Zamijeni video",
+    "CURRENT_FILE": "Trenutni video · {{time}}",
+    "CLEAR_FILE": "Poništi odabir",
+    "UPDATED": "Lekcija je sačuvana.",
+    "DELETED": "Lekcija je obrisana.",
+    "DELETE_TITLE": "Brisanje lekcije",
+    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati lekciju „{{title}}”? Briše se i njen video."
   }
 }
