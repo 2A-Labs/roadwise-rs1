@@ -1,5 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
+import { filter, map } from 'rxjs';
 import { CurrentUserService } from '../../../../core/services/auth/current-user.service';
 
 interface PortalLink {
@@ -7,6 +10,8 @@ interface PortalLink {
   icon: string;
   key: string;
   exact?: boolean;
+  /** other pages that belong to this link, e.g. the tabs of Learning content */
+  tabs?: string[];
 }
 
 interface Portal {
@@ -54,7 +59,12 @@ const OWNER_PORTAL: Portal = {
     { path: '/admin', icon: 'home', key: 'OWNER.NAV.DASHBOARD', exact: true },
     { path: '/admin/candidates', icon: 'group', key: 'OWNER.NAV.CANDIDATES' },
     { path: '/admin/finances', icon: 'account_balance_wallet', key: 'OWNER.NAV.FINANCES' },
-    { path: '/admin/theory-tests', icon: 'menu_book', key: 'OWNER.NAV.LEARNING' },
+    {
+      path: '/admin/theory-tests',
+      icon: 'menu_book',
+      key: 'OWNER.NAV.LEARNING',
+      tabs: ['/admin/question-categories', '/admin/materials'],
+    },
     { path: '/admin/instructors', icon: 'directions_car', key: 'OWNER.NAV.INSTRUCTORS' },
   ],
   box: { titleKey: 'OWNER.HOME.OVERDUE', textKey: 'CANDIDATE.HOME.NO_DATA' },
@@ -80,6 +90,16 @@ const OWNER_PORTAL: Portal = {
 export class PortalSidebarComponent {
   private translate = inject(TranslateService);
   private userService = inject(CurrentUserService);
+  private router = inject(Router);
+
+  /** current address without ?query and #fragment */
+  private url = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => this.currentPath())
+    ),
+    { initialValue: this.currentPath() }
+  );
 
   protected currentUser = this.userService.currentUser;
   protected portal = computed(() =>
@@ -94,6 +114,16 @@ export class PortalSidebarComponent {
     { code: 'bs', name: 'Bosanski' },
     { code: 'en', name: 'English' },
   ];
+
+  /** routerLinkActive only knows one address per link, so links with tabs are checked here. */
+  protected isActive(link: PortalLink): boolean {
+    const url = this.url();
+    return [link.path, ...(link.tabs ?? [])].some((path) => url === path || (!link.exact && url.startsWith(path + '/')));
+  }
+
+  private currentPath(): string {
+    return this.router.url.split(/[?#]/)[0];
+  }
 
   protected switchLanguage(code: string): void {
     this.translate.use(code);

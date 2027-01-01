@@ -14,14 +14,14 @@
   <section class="card" [class.drag-over]="isDragOver">
     <div class="card-header">
       <h2>{{ 'VIDEO_LESSONS.TITLE' | translate }}</h2>
-      <button class="button primary" type="button" [attr.aria-expanded]="isFormOpen" (click)="toggleForm()">+ {{ 'VIDEO_LESSONS.ADD_TITLE' | translate }}</button>
+      <button class="button primary" type="button" [attr.aria-expanded]="isFormOpen && !editing" (click)="toggleForm()">+ {{ 'VIDEO_LESSONS.ADD_TITLE' | translate }}</button>
     </div>
 
     <!-- always in the page, so opening and closing can be animated; inert = closed form cannot be reached with Tab -->
     <div class="collapse" [class.open]="isFormOpen" [attr.inert]="isFormOpen ? null : ''">
       <div class="collapse-body">
         <form class="lesson-form" [formGroup]="form" (ngSubmit)="save()">
-          <h3 (click)="toggleForm()">{{ 'VIDEO_LESSONS.ADD_TITLE' | translate }}</h3>
+          <h3 (click)="onFormTitleClick()">{{ (editing ? 'VIDEO_LESSONS.EDIT_TITLE' : 'VIDEO_LESSONS.ADD_TITLE') | translate }}</h3>
 
           @if (formError) {
             <p class="error" role="alert">{{ formError }}</p>
@@ -39,7 +39,7 @@
             <label for="lesson-category">{{ 'VIDEO_LESSONS.CATEGORY' | translate }}</label>
             <select id="lesson-category" formControlName="questionCategoryId">
               <option [ngValue]="null">{{ 'VIDEO_LESSONS.CHOOSE_CATEGORY' | translate }}</option>
-              @for (c of enabledCategories; track c.id) {
+              @for (c of formCategories; track c.id) {
                 <option [ngValue]="c.id">{{ c.name }}</option>
               }
             </select>
@@ -60,10 +60,15 @@
             <span class="label">{{ 'VIDEO_LESSONS.FILE' | translate }}</span>
             <div class="file-row">
               <button class="button" type="button" [disabled]="isSaving || isReadingFile" (click)="fileInput.click()">
-                {{ 'VIDEO_LESSONS.CHOOSE_FILE' | translate }}
+                {{ (editing ? 'VIDEO_LESSONS.REPLACE_FILE' : 'VIDEO_LESSONS.CHOOSE_FILE') | translate }}
               </button>
               @if (file) {
                 <span class="file-name">{{ file.name }} · {{ formatTime(durationSeconds) }}</span>
+              } @else if (editing) {
+                <span class="file-name">{{ 'VIDEO_LESSONS.CURRENT_FILE' | translate: { time: formatTime(editing.durationSeconds) } }}</span>
+              }
+              @if ((file || fileErrorKey) && !isSaving) {
+                <button class="button" type="button" (click)="clearFile()">{{ 'VIDEO_LESSONS.CLEAR_FILE' | translate }}</button>
               }
             </div>
             <input #fileInput type="file" hidden [accept]="accept" (change)="onFileChosen(fileInput)" />
@@ -73,7 +78,7 @@
             }
           </div>
 
-          @if (isSaving) {
+          @if (isSaving && file) {
             <div class="upload">
               <span class="bar"><span class="bar-fill" [style.width.%]="uploadPercent"></span></span>
               <span class="note">{{ 'VIDEO_LESSONS.UPLOADING' | translate: { percent: uploadPercent } }}</span>
@@ -130,6 +135,18 @@
             </div>
             <button class="button" type="button" [attr.aria-expanded]="openLessonId === lesson.id">
               {{ (openLessonId === lesson.id ? 'COMMON.CLOSE' : 'VIDEO_LESSONS.WATCH') | translate }}
+            </button>
+            <!-- stopPropagation: these clicks must not open the video -->
+            <button class="button" type="button" [disabled]="isSaving" (click)="$event.stopPropagation(); onEdit(lesson)">{{ 'COMMON.EDIT' | translate }}</button>
+            <button
+              class="button icon"
+              type="button"
+              [disabled]="isSaving"
+              [matTooltip]="'COMMON.DELETE' | translate"
+              [attr.aria-label]="'COMMON.DELETE' | translate"
+              (click)="$event.stopPropagation(); onDelete(lesson)"
+            >
+              <mat-icon>delete</mat-icon>
             </button>
           </div>
 

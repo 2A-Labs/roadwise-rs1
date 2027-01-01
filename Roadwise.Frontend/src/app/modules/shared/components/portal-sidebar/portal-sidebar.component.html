@@ -11,9 +11,8 @@
     @for (link of portal().links; track link.path) {
       <a
         [routerLink]="link.path"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: !!link.exact }"
-        ariaCurrentWhenActive="page"
+        [class.active]="isActive(link)"
+        [attr.aria-current]="isActive(link) ? 'page' : null"
       >
         <mat-icon>{{ link.icon }}</mat-icon>
         <span>{{ link.key | translate }}</span>
