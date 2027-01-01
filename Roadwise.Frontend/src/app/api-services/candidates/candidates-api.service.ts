@@ -42,6 +42,8 @@ export interface ListCandidateEnrollmentsQueryDto {
   trainingPackageName: string;
   licenseCategoryName: string;
   price: number;
+  /** sum of all payments for this enrollment */
+  paidAmount: number;
   currencyCode: string;
   enrolledAtUtc: string;
 }

@@ -1,10 +1,11 @@
 using Roadwise.Domain.Common;
+using Roadwise.Domain.Entities.Finance;
 using Roadwise.Domain.Entities.Identity;
 
 namespace Roadwise.Domain.Entities.Training;
 
 /// <summary>
-/// A candidate is enrolled in a training package. Payments and driving lessons will belong to an enrollment.
+/// A candidate is enrolled in a training package. Payments belong to an enrollment; driving lessons will too.
 /// </summary>
 public class EnrollmentEntity : BaseEntity
 {
@@ -22,4 +23,6 @@ public class EnrollmentEntity : BaseEntity
     public decimal Price { get; set; }
 
     public DateTime EnrolledAtUtc { get; set; }
+
+    public List<PaymentEntity> Payments { get; set; } = [];
 }
