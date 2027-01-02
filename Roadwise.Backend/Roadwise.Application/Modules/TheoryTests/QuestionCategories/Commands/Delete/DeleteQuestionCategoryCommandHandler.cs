@@ -24,6 +24,11 @@ public sealed class DeleteQuestionCategoryCommandHandler(IAppDbContext ctx)
         if (hasLessons)
             throw new RoadwiseConflictException("Kategorija se koristi u video lekcijama i ne može se obrisati. Možete je onemogućiti.");
 
+        // Documents too (#50).
+        var hasDocuments = await ctx.LearningDocuments.AnyAsync(x => x.QuestionCategoryId == request.Id, ct);
+        if (hasDocuments)
+            throw new RoadwiseConflictException("Kategorija se koristi u dokumentima i ne može se obrisati. Možete je onemogućiti.");
+
         // Soft delete (see DatabaseContext.ApplyAuditAndSoftDelete): the row stays, IsDeleted = true,
         // and the name becomes free again thanks to the filtered unique index.
         ctx.QuestionCategories.Remove(category);

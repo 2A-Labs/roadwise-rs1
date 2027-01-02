@@ -12,6 +12,8 @@ import { QuestionCategoriesComponent } from './theory-tests/question-categories/
 import { TheoryTestsComponent } from './theory-tests/theory-tests/theory-tests.component';
 import { LearningContentComponent } from './theory-tests/learning-content/learning-content.component';
 import { QuestionsComponent } from './theory-tests/questions/questions.component';
+import { MaterialsComponent } from './theory-tests/materials/materials.component';
+import { LearningDocumentsComponent } from './theory-tests/learning-documents/learning-documents.component';
 import { VideoLessonsComponent } from './theory-tests/video-lessons/video-lessons.component';
 
 
@@ -26,7 +28,9 @@ import { VideoLessonsComponent } from './theory-tests/video-lessons/video-lesson
     TheoryTestsComponent,
     QuestionsComponent,
     LearningContentComponent,
+    MaterialsComponent,
     VideoLessonsComponent,
+    LearningDocumentsComponent,
   ],
   imports: [
     AdminRoutingModule,

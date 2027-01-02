@@ -24,6 +24,7 @@ public interface IAppDbContext
     DbSet<TestAttemptAnswerEntity> TestAttemptAnswers { get; }
     DbSet<TestAttemptQuestionResultEntity> TestAttemptQuestionResults { get; }
     DbSet<VideoLessonEntity> VideoLessons { get; }
+    DbSet<LearningDocumentEntity> LearningDocuments { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

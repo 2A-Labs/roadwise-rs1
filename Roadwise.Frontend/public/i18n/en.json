@@ -681,7 +681,8 @@
       "IMAGE": "Image",
       "MARK_CORRECT": "mark the correct ones",
       "TESTS": "Practice tests",
-      "TEST_META": "Questions: {{count}} · pass {{pass}} %"
+      "TEST_META": "Questions: {{count}} · pass {{pass}} %",
+      "DROP_WRONG_TYPE": "You can only drop an MP4 or WEBM video or a PDF document here."
     }
   },
   "TRAINING_PACKAGES": {
@@ -734,5 +735,25 @@
     "DELETED": "The lesson was deleted.",
     "DELETE_TITLE": "Delete lesson",
     "DELETE_MESSAGE": "Are you sure you want to delete the lesson \"{{title}}\"? Its video is deleted too."
+  },
+  "LEARNING_DOCUMENTS": {
+    "TITLE": "Documents",
+    "ADD_TITLE": "New document",
+    "DOCUMENT_TITLE": "Title",
+    "CATEGORY": "Area",
+    "CHOOSE_CATEGORY": "Choose an area",
+    "ALL_CATEGORIES": "All areas",
+    "DESCRIPTION": "Description (optional)",
+    "FILE": "PDF document",
+    "CHOOSE_FILE": "Choose PDF",
+    "CLEAR_FILE": "Clear selection",
+    "FILE_RULES": "Choose or drop a PDF, up to {{mb}} MB.",
+    "FILE_REQUIRED": "A document is required.",
+    "WRONG_TYPE": "Only PDF documents are allowed.",
+    "TOO_LARGE": "The document can have at most {{mb}} MB.",
+    "UPLOADING": "Uploading the document…",
+    "OPEN": "Open",
+    "CREATED": "The document was added.",
+    "NO_DATA": "There are no documents."
   }
 }

@@ -681,7 +681,8 @@
       "IMAGE": "Slika",
       "MARK_CORRECT": "označite tačne",
       "TESTS": "Testovi za vježbu",
-      "TEST_META": "Pitanja: {{count}} · prolaz {{pass}} %"
+      "TEST_META": "Pitanja: {{count}} · prolaz {{pass}} %",
+      "DROP_WRONG_TYPE": "Ovdje možete prevući samo MP4 ili WEBM video i PDF dokument."
     }
   },
   "TRAINING_PACKAGES": {
@@ -734,5 +735,25 @@
     "DELETED": "Lekcija je obrisana.",
     "DELETE_TITLE": "Brisanje lekcije",
     "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati lekciju „{{title}}”? Briše se i njen video."
+  },
+  "LEARNING_DOCUMENTS": {
+    "TITLE": "Dokumenti",
+    "ADD_TITLE": "Novi dokument",
+    "DOCUMENT_TITLE": "Naziv",
+    "CATEGORY": "Oblast",
+    "CHOOSE_CATEGORY": "Odaberite oblast",
+    "ALL_CATEGORIES": "Sve oblasti",
+    "DESCRIPTION": "Opis (opcionalno)",
+    "FILE": "PDF dokument",
+    "CHOOSE_FILE": "Odaberi PDF",
+    "CLEAR_FILE": "Poništi odabir",
+    "FILE_RULES": "Odaberite ili prevucite PDF, najviše {{mb}} MB.",
+    "FILE_REQUIRED": "Dokument je obavezan.",
+    "WRONG_TYPE": "Dozvoljeni su samo PDF dokumenti.",
+    "TOO_LARGE": "Dokument može imati najviše {{mb}} MB.",
+    "UPLOADING": "Slanje dokumenta…",
+    "OPEN": "Otvori",
+    "CREATED": "Dokument je dodan.",
+    "NO_DATA": "Nema dokumenata."
   }
 }

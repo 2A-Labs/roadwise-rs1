@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, HostListener, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, Input, OnInit } from '@angular/core';
 import { HttpEvent, HttpEventType } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
@@ -31,18 +31,14 @@ function notBlank(control: AbstractControl): ValidationErrors | null {
 }
 
 /**
- * Video lessons of the owner (/admin/materials, #48): list with search and category filter,
+ * Video lessons of the owner, on the materials page (#48): list with search and category filter,
  * and a form that uploads a new lesson or edits an existing one (#49).
  */
 @Component({
   selector: 'app-video-lessons',
   standalone: false,
   templateUrl: './video-lessons.component.html',
-  styleUrls: [
-    '../../../../../styles/portal.scss',
-    '../learning-content/learning-content.component.scss',
-    './video-lessons.component.scss'
-  ],
+  styleUrls: ['../../../../../styles/portal.scss', './video-lessons.component.scss'],
 })
 export class VideoLessonsComponent
   extends BaseListPagedComponent<ListVideoLessonsQueryDto, ListVideoLessonsRequest>
@@ -55,6 +51,9 @@ export class VideoLessonsComponent
   private confirmPrompt = inject(ConfirmPromptService);
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
   private destroyRef = inject(DestroyRef);
+
+  /** a video is being dragged over the page */
+  @Input() isDragOver = false;
 
   readonly constraints = VIDEO_LESSON_CONSTRAINTS;
   readonly accept = ACCEPTED_TYPES.join(',');
@@ -91,8 +90,6 @@ export class VideoLessonsComponent
   isReadingFile = false;
   /** number of the last chosen file; a slower, older one is ignored */
   private pickId = 0;
-  /** a file is being dragged over the page */
-  isDragOver = false;
   /** 0–100 while the file is being sent */
   uploadPercent = 0;
 
@@ -161,34 +158,8 @@ export class VideoLessonsComponent
     }
   }
 
-  /**
-   * A video can be dropped anywhere on the page, not only on the form.
-   * preventDefault is needed for every dragged file: without it the browser would leave the page and open the file.
-   */
-  @HostListener('document:dragover', ['$event'])
-  onDragOver(event: DragEvent): void {
-    if (event.dataTransfer?.types.includes('Files')) {
-      event.preventDefault();
-      this.isDragOver = !this.isSaving;
-    }
-  }
-
-  /** dragleave also fires between elements of the page; without relatedTarget the file has left the window. */
-  @HostListener('document:dragleave', ['$event'])
-  onDragLeave(event: DragEvent): void {
-    if (!event.relatedTarget) {
-      this.isDragOver = false;
-    }
-  }
-
-  @HostListener('document:drop', ['$event'])
-  onDrop(event: DragEvent): void {
-    const file = event.dataTransfer?.files[0];
-    if (!file) {
-      return; // e.g. dragged text
-    }
-    event.preventDefault();
-    this.isDragOver = false;
+  /** Called by the materials page when a video is dropped anywhere on it. */
+  dropFile(file: File): void {
     if (this.isSaving || this.isReadingFile) {
       return;
     }
@@ -196,6 +167,7 @@ export class VideoLessonsComponent
       this.toggleForm();
     }
     this.pickFile(file);
+    this.host.nativeElement.scrollIntoView({ behavior: 'smooth' });
   }
 
   /** Checks the file like the backend does and reads its duration, before anything is sent. */
