@@ -1,0 +1,16 @@
+<div class="dashboard rw-theme">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'OWNER.NAV.LEARNING' | translate }}</h1>
+      <p>{{ 'OWNER.LEARNING.SUBTITLE' | translate }}</p>
+    </div>
+    <nav class="tabs">
+      <a routerLink="/admin/theory-tests">{{ 'OWNER.LEARNING.TAB_TESTS' | translate }}</a>
+      <a routerLink="/admin/question-categories">{{ 'ADMIN_PANEL.MENU.QUESTION_CATEGORIES' | translate }}</a>
+      <a routerLink="/admin/materials" class="active">{{ 'OWNER.LEARNING.TAB_MATERIALS' | translate }}</a>
+    </nav>
+  </header>
+
+  <app-video-lessons [isDragOver]="dragged === 'video'" />
+  <app-learning-documents [isDragOver]="dragged === 'document'" />
+</div>

@@ -9,7 +9,7 @@ import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.
 import { LicenseCategoriesComponent } from './training/license-categories/license-categories.component';
 import { QuestionCategoriesComponent } from './theory-tests/question-categories/question-categories.component';
 import { LearningContentComponent } from './theory-tests/learning-content/learning-content.component';
-import { VideoLessonsComponent } from './theory-tests/video-lessons/video-lessons.component';
+import { MaterialsComponent } from './theory-tests/materials/materials.component';
 import { BlankPageComponent } from '../shared/components/blank-page/blank-page.component';
 
 // Rute ispod /admin (guard u app-routing-module.ts: samo administrator).
@@ -41,10 +41,10 @@ const routes: Routes = [
         path: 'theory-tests/:id/questions',
         component: LearningContentComponent,
       },
-      // video lekcije (dokumenti dolaze u #50)
+      // video lekcije i dokumenti
       {
         path: 'materials',
-        component: VideoLessonsComponent,
+        component: MaterialsComponent,
       },
       {
         path: 'question-categories',

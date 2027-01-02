@@ -1,0 +1,137 @@
+<section class="card" [class.drag-over]="isDragOver && !isSaving">
+  <div class="card-header">
+    <h2>{{ 'LEARNING_DOCUMENTS.TITLE' | translate }}</h2>
+    <button class="button primary" type="button" [attr.aria-expanded]="isFormOpen" (click)="toggleForm()">+ {{ 'LEARNING_DOCUMENTS.ADD_TITLE' | translate }}</button>
+  </div>
+
+  <!-- always in the page, so opening and closing can be animated; inert = closed form cannot be reached with Tab -->
+  <div class="collapse" [class.open]="isFormOpen" [attr.inert]="isFormOpen ? null : ''">
+    <div class="collapse-body">
+      <form class="lesson-form" [formGroup]="form" (ngSubmit)="save()">
+        <h3 (click)="toggleForm()">{{ 'LEARNING_DOCUMENTS.ADD_TITLE' | translate }}</h3>
+
+        @if (formError) {
+          <p class="error" role="alert">{{ formError }}</p>
+        }
+
+        <div class="field">
+          <label for="document-title">{{ 'LEARNING_DOCUMENTS.DOCUMENT_TITLE' | translate }}</label>
+          <input id="document-title" type="text" formControlName="title" [maxlength]="constraints.titleMaxLength" />
+          @if (form.controls.title.touched) {
+            <span class="field-error"><app-fit-field-error [control]="form.controls.title" /></span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="document-category">{{ 'LEARNING_DOCUMENTS.CATEGORY' | translate }}</label>
+          <select id="document-category" formControlName="questionCategoryId">
+            <option [ngValue]="null">{{ 'LEARNING_DOCUMENTS.CHOOSE_CATEGORY' | translate }}</option>
+            @for (c of enabledCategories; track c.id) {
+              <option [ngValue]="c.id">{{ c.name }}</option>
+            }
+          </select>
+          @if (form.controls.questionCategoryId.touched) {
+            <span class="field-error"><app-fit-field-error [control]="form.controls.questionCategoryId" /></span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="document-description">{{ 'LEARNING_DOCUMENTS.DESCRIPTION' | translate }}</label>
+          <textarea id="document-description" rows="2" formControlName="description" [maxlength]="constraints.descriptionMaxLength"></textarea>
+          @if (form.controls.description.touched) {
+            <span class="field-error"><app-fit-field-error [control]="form.controls.description" /></span>
+          }
+        </div>
+
+        <div class="field">
+          <span class="label">{{ 'LEARNING_DOCUMENTS.FILE' | translate }}</span>
+          <div class="file-row">
+            <button class="button" type="button" [disabled]="isSaving" (click)="fileInput.click()">
+              {{ 'LEARNING_DOCUMENTS.CHOOSE_FILE' | translate }}
+            </button>
+            @if (file) {
+              <span class="file-name">{{ file.name }} · {{ formatSize(file.size) }}</span>
+            }
+            @if ((file || fileErrorKey) && !isSaving) {
+              <button class="button" type="button" (click)="clearFile()">{{ 'LEARNING_DOCUMENTS.CLEAR_FILE' | translate }}</button>
+            }
+          </div>
+          <input #fileInput type="file" hidden [accept]="accept" (change)="onFileChosen(fileInput)" />
+          <span class="note">{{ 'LEARNING_DOCUMENTS.FILE_RULES' | translate: { mb: maxMegabytes } }}</span>
+          @if (fileErrorKey) {
+            <span class="field-error" role="alert">{{ fileErrorKey | translate: { mb: maxMegabytes } }}</span>
+          }
+        </div>
+
+        @if (isSaving) {
+          <span class="note">{{ 'LEARNING_DOCUMENTS.UPLOADING' | translate }}</span>
+        }
+
+        <div class="form-actions">
+          <button class="button" type="button" [disabled]="isSaving" (click)="closeForm()">{{ 'COMMON.CANCEL' | translate }}</button>
+          <button class="button primary" type="submit" [disabled]="isSaving">{{ 'COMMON.SAVE' | translate }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="search">
+      <input
+        type="search"
+        [formControl]="searchControl"
+        [placeholder]="'COMMON.SEARCH' | translate"
+        [attr.aria-label]="'COMMON.SEARCH' | translate"
+      />
+      <mat-icon>search</mat-icon>
+    </div>
+    <select [formControl]="categoryFilter" [attr.aria-label]="'LEARNING_DOCUMENTS.CATEGORY' | translate">
+      <option [ngValue]="null">{{ 'LEARNING_DOCUMENTS.ALL_CATEGORIES' | translate }}</option>
+      @for (c of categories; track c.id) {
+        <option [ngValue]="c.id">{{ c.name }}</option>
+      }
+    </select>
+  </div>
+
+  @if (errorMessage) {
+    <p class="error" role="alert">
+      {{ errorMessage }}
+      <button class="button" type="button" (click)="loadPagedData()">{{ 'COMMON.RETRY' | translate }}</button>
+    </p>
+  }
+
+  <ul class="lessons" [class.loading]="isLoading">
+    @for (document of items; track document.id) {
+      <li>
+        <!-- the whole row is a link: the browser opens the PDF in a new tab -->
+        <a class="lesson-row" [href]="document.fileUrl | apiUrl" target="_blank" rel="noopener">
+          <mat-icon class="lesson-icon">description</mat-icon>
+          <div class="info">
+            <strong>{{ document.title }}</strong>
+            <span class="note">
+              {{ document.questionCategoryName }} · {{ formatSize(document.sizeBytes) }} · {{ document.createdAtUtc | date: 'dd.MM.yyyy.' }}
+            </span>
+            @if (document.description) {
+              <span class="note">{{ document.description }}</span>
+            }
+          </div>
+          <span class="button">{{ 'LEARNING_DOCUMENTS.OPEN' | translate }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+
+  @if (items.length === 0 && !errorMessage) {
+    <p class="note no-data">{{ (isLoading ? 'COMMON.LOADING' : 'LEARNING_DOCUMENTS.NO_DATA') | translate }}</p>
+  }
+
+  @if (totalPages > 1) {
+    <footer class="list-footer">
+      <span class="note">{{ 'PAGINATION.PAGE' | translate }} {{ paging.page }} {{ 'PAGINATION.OF' | translate }} {{ totalPages }}</span>
+      <div class="pages">
+        <button class="button" type="button" (click)="prevPage()" [disabled]="paging.page <= 1 || isLoading">{{ 'PAGINATION.PREVIOUS' | translate }}</button>
+        <button class="button" type="button" (click)="nextPage()" [disabled]="paging.page >= totalPages || isLoading">{{ 'PAGINATION.NEXT' | translate }}</button>
+      </div>
+    </footer>
+  }
+</section>
